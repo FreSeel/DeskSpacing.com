@@ -26,16 +26,6 @@ export const dependencies = {
   'vendor/BOOTSTRAP-LICENSE.txt': 'bootstrap/LICENSE',
 };
 
-export const retiredScripts = new Set([
-  'js/jquery-3.2.1.slim.min.js',
-  'js/popper.min.js',
-  'js/bootstrap.min.js',
-  'js/TweenMax.min.js',
-  'js/ScrollMagic.min.js',
-  'js/debug.addIndicators.min.js',
-  'js/animation.gsap.min.js',
-]);
-
 export async function copySite(root, outDir) {
   // Planner CSS is owned separately from the retained legacy page themes.
   try {
@@ -53,15 +43,11 @@ export async function copySite(root, outDir) {
     ...siteMounts,
   };
   for (const [target, source] of Object.entries(mounts)) {
-    if (
-      target === 'js/share-url.js' ||
-      retiredScripts.has(target) ||
-      Object.hasOwn(dependencies, target)
-    )
-      continue;
+    if (target === 'js/share-url.js') continue;
     await mkdir(path.dirname(path.join(outDir, target)), { recursive: true });
     await cp(path.join(root, source), path.join(outDir, target), {
       recursive: true,
+      filter: (source) => path.basename(source) !== '.DS_Store',
     });
   }
   for (const [target, source] of Object.entries(dependencies)) {

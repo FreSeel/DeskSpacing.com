@@ -7,13 +7,13 @@ import { disposeResources } from './resources.js';
 
 export const importLimits = Object.freeze({
   maxBytes: 32 * 1024 * 1024,
-  maxVertices: 250_000,
-  maxIndices: 750_000,
-  maxPrimitives: 512,
+  maxVertices: 500_000,
+  maxIndices: 1_500_000,
+  maxPrimitives: 1024,
   maxEntries: 4096,
   maxImages: 32,
-  maxTextureSide: 4096,
-  maxTexturePixels: 16_777_216,
+  maxTextureSide: 8192,
+  maxTexturePixels: 67_108_864,
   timeoutMs: 30_000,
 });
 

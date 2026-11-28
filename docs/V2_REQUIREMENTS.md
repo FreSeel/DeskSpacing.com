@@ -1,7 +1,7 @@
 # DeskSpacing v2.0 proposed requirements baseline
 
-Date: 2026-11-07. Based on commit
-`4936418f30add3a39e2908c4e8899de8ce7f570e`, the
+Rerun: 2026-11-16. Based on commit
+`bc50661601b47f12262b7e46c9e0422078a85f21`, the
 [feature inventory](FEATURE_INVENTORY.md) and [v1 audit](V1_RELEASE_AUDIT.md).
 
 ## Product direction and decision status
@@ -21,6 +21,27 @@ The code is vanilla JavaScript, not React/TypeScript. Existing state/history,
 renderer lifecycle and UI-adapter boundaries already support incremental growth.
 Neither React, TypeScript, ShadCN nor another renderer is a default requirement.
 
+## Changes since the November 7 baseline
+
+Stable IDs V2-001–V2-022 are retained. Delivered work is credited rather than
+reintroduced as new scope. The [v1 audit](V1_RELEASE_AUDIT.md) records fresh
+189-unit/15-browser-test and production-build evidence; it does not approve v2.
+
+| Existing requirement | Delivered in current code                                                                          | Remaining proposed scope                                                        |
+| -------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| V2-001               | Inspector/spacing follow CM/IN; unit switching cancels unfinished drafts without changing geometry | Nominal monitor-diagonal policy and any explicitly approved draft-UX refinement |
+| V2-002               | More → Projects exposes named save/list/open/overwrite/delete; inline quota and Share errors       | Missing-file retry/relink UI and clear project/dirty-state semantics            |
+| V2-004               | Flat keyboard object list with selection/deselection and focus handling                            | Search, richer navigation, frame-selected and assistive/device validation       |
+| V2-006               | Shared 500-object capacity enforced for modern adds/imports/restores                               | Measured aggregate active/history resource budgets                              |
+| V2-019               | Bounded legacy parser and hash-guarded r116 security backport                                      | Async restore/lifetime convergence, route policy and eventual runtime upgrade   |
+| V2-020               | Graphics startup/loss/recovery handling and regressions                                            | Full release evidence, visual CI and scoped device/assistive matrix             |
+
+These are partial deliveries within broader candidate IDs, not reasons to rewrite
+working services. Autosave, portable export, API-only import editing/relinking and
+new room/product/rendering capabilities remain proposals. Publication rights,
+security acceptance, supported-scope decisions, full release checks and staging
+remain v1 gates; they cannot be postponed by labeling them v2 work.
+
 ## Roadmap provenance
 
 ### Ideas verified as present in repository planning
@@ -28,13 +49,13 @@ Neither React, TypeScript, ShadCN nor another renderer is a default requirement.
 These sources confirm that an idea was discussed, **not that it is approved for
 v2 or still unimplemented**:
 
-| Repository source                                                 | Relevant existing idea                                                                                                                               | Current disposition                                                                                                               |
-| ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `docs/MODERNIZATION_PLAN.md`                                      | Incremental modules, validated sharing, resource lifecycle, demand rendering; optional JSDoc/checkJs                                                 | Much is already delivered. Carry contract typing forward only where useful (V2-011). Do not repeat completed modernization.       |
-| `docs/PERFORMANCE.md`, suggested next improvements                | Hardware/browser profiling, more verified asset optimization, GPU texture experiments, quality/shadow tradeoffs, possible instancing, tutorial media | Evidence-led candidates in V2-005/V2-006/V2-009. No speedups promised.                                                            |
-| `docs/ENGINEERING_AUDIT.md`, follow-up                            | Local autosave, import/export, legacy migration, graphics/browser/accessibility work                                                                 | Import and explicit local-project APIs now exist; user workflow, portability and recovery still need work (V2-002/V2-003/V2-021). |
-| `docs/design/UI_UX_REDESIGN_SPEC.md`, `UI_IMPLEMENTATION_PLAN.md` | Consistent responsive UI, keyboard access, real-device review, preserving scene lifetime                                                             | Substantial implementation exists; extend actual remaining gaps (V2-004/V2-020).                                                  |
-| `docs/CUSTOM_MODEL_IMPORTS.md`, `CUSTOM_MODEL_IMPORT_REVIEW.md`   | Supported format boundary, future loader adapters, missing UI for project/scale/duplicate/recovery, no portable export                               | Use the implemented services; avoid a parallel persistence/import architecture (V2-002/V2-003/V2-018/V2-022).                     |
+| Repository source                                                 | Relevant existing idea                                                                                                                               | Current disposition                                                                                                         |
+| ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `docs/MODERNIZATION_PLAN.md`                                      | Incremental modules, validated sharing, resource lifecycle, demand rendering; optional JSDoc/checkJs                                                 | Much is already delivered. Carry contract typing forward only where useful (V2-011). Do not repeat completed modernization. |
+| `docs/PERFORMANCE.md`, suggested next improvements                | Hardware/browser profiling, more verified asset optimization, GPU texture experiments, quality/shadow tradeoffs, possible instancing, tutorial media | Evidence-led candidates in V2-005/V2-006/V2-009. No speedups promised.                                                      |
+| `docs/ENGINEERING_AUDIT.md`, follow-up                            | Local autosave, import/export, legacy migration, graphics/browser/accessibility work                                                                 | Import and explicit local-project UI now exist; portability, asset recovery UI and autosave remain (V2-002/V2-003/V2-021).  |
+| `docs/design/UI_UX_REDESIGN_SPEC.md`, `UI_IMPLEMENTATION_PLAN.md` | Consistent responsive UI, keyboard access, real-device review, preserving scene lifetime                                                             | Substantial implementation exists; extend actual remaining gaps (V2-004/V2-020).                                            |
+| `docs/CUSTOM_MODEL_IMPORTS.md`, `CUSTOM_MODEL_IMPORT_REVIEW.md`   | Supported format boundary, future loader adapters, scale/duplicate/recovery and portable export; project-UI notes are now stale                      | Use the implemented services; avoid a parallel persistence/import architecture (V2-002/V2-003/V2-018/V2-022).               |
 
 ### User-supplied candidates requiring decisions
 
@@ -47,20 +68,20 @@ the spikes; this audit did not perform a web/market survey.
 
 ### New audit-derived proposals
 
-Unified measurement semantics, imported-work protection, accessible scene
-selection, aggregate budgets and broader editing affordances are derived from
+Remaining monitor-label policy, imported-work recovery, richer accessible scene
+navigation, aggregate budgets and broader editing affordances are derived from
 current implementation gaps. Their individual origins are recorded below. None
 requires postponing v1 fixes until v2.
 
 ## Milestones and implementation order
 
-| Milestone                                 | Proposed scope/order                                                                                                                             | Exit evidence                                                                                                         |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
-| **M0 — v1 prerequisite**                  | Close A-001/A-002; resolve or accept P1 issues; establish current candidate checks and staging evidence                                          | v1 audit checklist signed off. v2 cannot substitute for fixing known parser/capacity/desk races.                      |
-| **M1 — dependable editing and ownership** | V2-020 baseline; V2-001 units; V2-002 project UI; V2-004 accessible scene list; V2-003 portable backups; V2-021 recovery after project semantics | Ordinary user can select/edit/save/reopen/export a mixed scene and understand persistence; failure paths retain work. |
-| **M2 — evidence and architecture**        | V2-005 benchmark first; V2-011 contract/UI spike; V2-006 resource work; V2-007 and V2-008 comparative research; V2-019 legacy plan               | Recorded measurements, technical decisions and compatibility tests; no mandatory renderer/framework migration.        |
-| **M3 — visual quality and productivity**  | V2-009 quality; V2-010 Photo Mode; V2-018 editing tools; V2-022 import expansion only after evidence                                             | Visual references and export/edit workflows pass with idle/resource behavior preserved.                               |
-| **M4 — environment and product context**  | V2-012 rooms → V2-014 supports → V2-013 artwork; V2-015 catalog metadata → V2-016 specifications → optional V2-017 suggestions                   | Versioned persistence, exact placement, attribution and useful product context tested end to end.                     |
+| Milestone                                 | Proposed scope/order                                                                                                                          | Exit evidence                                                                                                         |
+| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| **M0 — v1 prerequisite**                  | Close A-002 rights gate; resolve or accept remaining P1 issues; establish full candidate checks, artifact identity and staging evidence       | v1 checklist signed off. Preserve the now-fixed parser/capacity/desk regressions.                                     |
+| **M1 — dependable editing and ownership** | V2-020 evidence; V2-002 asset recovery; V2-004 richer navigation; V2-003 portable backups; V2-021 autosave/dirty state; V2-001 monitor policy | Ordinary user can select/edit/save/reopen/export a mixed scene and understand persistence; failure paths retain work. |
+| **M2 — evidence and architecture**        | V2-005 benchmark first; V2-011 contract/UI spike; V2-006 resource work; V2-007 and V2-008 comparative research; V2-019 legacy plan            | Recorded measurements, technical decisions and compatibility tests; no mandatory renderer/framework migration.        |
+| **M3 — visual quality and productivity**  | V2-009 quality; V2-010 Photo Mode; V2-018 editing tools; V2-022 import expansion only after evidence                                          | Visual references and export/edit workflows pass with idle/resource behavior preserved.                               |
+| **M4 — environment and product context**  | V2-012 rooms → V2-014 supports → V2-013 artwork; V2-015 catalog metadata → V2-016 specifications → optional V2-017 suggestions                | Versioned persistence, exact placement, attribution and useful product context tested end to end.                     |
 
 M4 can be independently prioritized after M1 and architecture decisions. Do not
 make room modeling wait on WebGPU. The dependency chain is conceptual, not an
@@ -68,42 +89,47 @@ instruction to run parallel agents or projects.
 
 ## M1 — dependable editing and ownership
 
-### V2-001 — Coherent units and monitor dimensions
+### V2-001 — Nominal monitor dimensions and measurement policy
 
-- **Problem:** A-011/A-012: inspector/spacing stay in cm while other UI follows
-  CM/IN; nominal monitor sizes convert like any dimension text.
-- **Proposed behavior:** one physical measurement preference for creation,
-  inspector, spacing, annotations and snap spacing. Keep rotations in degrees
-  and scale unitless. Proposed product policy: nominal monitor diagonals always
-  show inches; physical enclosure W/D/H follows the chosen unit. Confirm that
-  policy before implementation.
-- **Rationale:** consistent editing and recognizable product sizes without
-  changing real geometry or IDs.
-- **Priority:** Must. **Dependencies:** approved measurement policy; existing
-  canonical inch actions. **Complexity:** M.
-- **Acceptance criteria:** repeated toggles with focused partial/invalid drafts
-  do not mutate transforms, lose user text unexpectedly or create history;
-  committed edits round-trip through undo, share and projects; monitor size/search
-  labels remain consistent with the approved policy; sphere radius/diameter is
-  explicitly labeled.
-- **Origin:** audit A-011/A-012; user investigation target; new proposed policy.
+- **Problem:** A-011 is closed: numeric and spacing controls now follow CM/IN.
+  A-012 remains a product decision: nominal monitor diagonals still convert with
+  generic dimension text, without a separately approved always-inch convention.
+- **Proposed behavior:** decide whether nominal screen diagonals always use inches,
+  while physical enclosure W/D/H follows the global unit. Keep rotations in degrees
+  and scale unitless. Preserve current unit-switch cancellation of unfinished
+  inspector/spacing drafts unless a separate UX change is explicitly approved.
+- **Rationale:** recognizable product labels and consistent measurement semantics
+  without rebuilding working controls or changing real geometry/IDs.
+- **Priority:** Should (remaining scope; physical-unit editing already delivered).
+  **Dependencies:** approved monitor/draft policy; canonical inch actions.
+  **Complexity:** S–M.
+- **Acceptance criteria:** labels, search and annotations follow the chosen
+  diagonal policy; distinguish nominal screen size from enclosure bounds; repeated
+  toggles preserve transforms/history and follow the documented draft policy;
+  edits round-trip through undo, share and projects; sphere radius/diameter labels
+  stay explicit.
+- **Origin:** audit A-012; delivered A-011; user investigation target; new policy.
 
-### V2-002 — Reachable local projects and asset recovery
+### V2-002 — Local project asset recovery and status
 
-- **Problem:** A-003: save/open/list/delete, retry and relink are API capabilities,
-  while the ordinary imported-scene user has no complete persistence workflow.
-- **Proposed behavior:** add named local projects with save/open/list/delete,
-  saved/unsaved status, overwrite/delete confirmation, missing-model retry/relink,
-  and storage/error feedback. Separate local save from catalog-link sharing.
-- **Rationale:** turns the existing IndexedDB service into useful user protection.
-- **Priority:** Must. **Dependencies:** v1's chosen import scope; project APIs;
-  clear unsaved-change semantics. **Complexity:** M.
-- **Acceptance criteria:** via visible UI, save a mixed scene with duplicate local
-  assets, reload and reopen identical transforms/IDs; failed/quota save preserves
-  prior project; cancelled open preserves live state; relink preserves object
-  pose/identity and can be undone; deleting one project leaves another intact;
-  explain origin/profile scope and potential browser eviction.
-- **Origin:** audit A-003; existing custom-import docs and earlier local-save roadmap.
+- **Problem:** explicit named local saving/opening/deleting is now reachable and
+  tested. Missing-model retry/relink remains API-only; no durable active-project
+  identity or saved/unsaved indicator is exposed.
+- **Proposed behavior:** extend More → Projects with missing-asset recovery,
+  actionable retry/relink and accurate save status, using existing project/import
+  services. Define active-project identity and dirty-state semantics jointly with
+  V2-021. Retain confirmations and inline storage errors.
+- **Rationale:** complete recovery for locally saved imported work; do not replace
+  the now-working IndexedDB/UI workflow with parallel persistence.
+- **Priority:** Must. **Dependencies:** existing local-project/import APIs;
+  approved identity, recovery and unsaved-change contracts. **Complexity:** M.
+- **Acceptance criteria:** visible retry/relink preserves object identity/pose and
+  supports undo; failures leave the live scene and saved project intact; retain
+  mixed-scene reload, overwrite/delete, quota and invalid-open regressions; save
+  status reflects successful writes rather than button clicks; explain browser
+  origin/profile scope and eviction risk without implying portable backup.
+- **Origin:** remaining custom-import recovery roadmap; F-036; A-003 closed for
+  explicit local save/open UI; new status design.
 
 ### V2-003 — Portable, versioned project bundles
 
@@ -123,32 +149,36 @@ instruction to run parallel agents or projects.
   missing remote assets produce actionable recovery.
 - **Origin:** existing engineering-audit import/export roadmap; audit F-039.
 
-### V2-004 — Accessible scene object navigation
+### V2-004 — Richer accessible scene navigation
 
-- **Problem:** A-013: keyboard users cannot reliably choose an existing object
-  without canvas picking; larger scenes are difficult to navigate.
-- **Proposed behavior:** searchable DOM scene list with accessible names,
-  select/deselect, inspect and delete; stable focus after deletion/undo and a
-  frame-selected command. Retain the current selection service as authority.
-- **Rationale:** unlocks existing numerical editing for more users and improves
-  precision workflows without replacing the canvas.
-- **Priority:** Must. **Dependencies:** selection/store subscriptions; V2-020
+- **Problem:** the new flat keyboard list resolves basic object selection, but
+  larger scenes lack search/frame-selected and assistive/device validation remains
+  open. Spatial relationships and repetitive object names are hard to navigate.
+- **Proposed behavior:** extend the existing DOM list with search, clear identity
+  and state, inspect/delete affordances and frame-selected. Validate announcements
+  and focus with assistive technology; retain the selection service as authority.
+- **Rationale:** make the delivered keyboard entry point useful in complex scenes
+  without adding another scene model.
+- **Priority:** Must. **Dependencies:** current list/store subscriptions; V2-020
   accessibility review. **Complexity:** M.
-- **Acceptance criteria:** complete add → select an earlier object → numeric edit
-  → delete → undo using keyboard only; screen reader announces identity and
-  state; locked desks and missing imports expose appropriate actions; list does
-  not recreate scene objects; test focus at desktop and narrow layouts.
-- **Origin:** audit A-013/F-005; existing UI accessibility goals; new scene-list proposal.
+- **Acceptance criteria:** keyboard-only add → find earlier object → edit → delete
+  → undo preserves coherent focus; screen reader announces identity/state; locked
+  desks, floors and missing imports expose appropriate actions; filtering does not
+  recreate scene objects or silently mutate selection; frame-selected only changes
+  the camera; test desktop and narrow layouts.
+- **Origin:** remaining A-013/F-005; existing UI accessibility goals; extension
+  of the delivered flat scene list.
 
 ### V2-021 — Explicit recovery and unsaved-work protection
 
-- **Problem:** F-040: preferences persist but scene edits do not; local storage
-  eviction and interrupted work are not surfaced as recovery workflows.
+- **Problem:** F-040: preferences and explicitly saved projects persist, but unsaved
+  scene edits have no automatic recovery; local storage eviction and interrupted
+  work are not surfaced as recovery workflows.
 - **Proposed behavior:** dirty-state tracking tied to successful scene edits and
   saves, a disclosed recoverable local draft, and a restore/discard prompt after
   interruption. Define retention and treatment of large imported files before
   enabling autosave. Never upload assets implicitly.
-- **Rationale:** protect substantial planning work once persistence is usable.
+- **Rationale:** protect unsaved planning work alongside the delivered explicit saving workflow.
 - **Priority:** Should. **Dependencies:** V2-002/V2-003; quota/retention design.
   **Complexity:** M.
 - **Acceptance criteria:** recovery survives reload; failed autosave does not
@@ -181,12 +211,12 @@ instruction to run parallel agents or projects.
 
 - **Problem:** a per-import limit and 32 MiB idle cache do not bound active or
   history-retained memory; many valid assets can still overwhelm the session.
-- **Proposed behavior:** enforce a common object-capacity policy and introduce
+- **Proposed behavior:** retain the delivered common 500-object limit and introduce
   measured aggregate resource accounting, warnings and predictable history/cache
   retention. Optimize bounds/signature work or move parsing off the main thread
   only where V2-005 proves value.
 - **Rationale:** reliable complex scenes matter more than an unmeasured engine change.
-- **Priority:** Must. **Dependencies:** v1 A-004 fix, V2-005. **Complexity:** L.
+- **Priority:** Must. **Dependencies:** delivered A-004 capacity guard; V2-005. **Complexity:** L.
 - **Acceptance criteria:** publish declared budgets/workloads; over-budget actions
   fail or request an explicit tradeoff before mutation; undo remains correct after
   eviction; exact-once release and cancelled-load tests pass; no geometry sharing
@@ -234,7 +264,7 @@ instruction to run parallel agents or projects.
 - **Proposed behavior:** document and incrementally type scene records, capabilities,
   action/history results and resource leases using JSDoc/checkJs first. Evaluate
   shared native components versus a framework/library only using a concrete new
-  workflow such as project management. Assess TypeScript migration boundaries,
+  workflow such as asset recovery. Assess TypeScript migration boundaries,
   renderer lifetime and ShadCN or alternatives only if they improve that workflow.
 - **Rationale:** strengthen maintainability without duplicating scene state.
 - **Priority:** Should. **Dependencies:** M1 workflow needs. **Complexity:** M.
@@ -246,19 +276,22 @@ instruction to run parallel agents or projects.
 
 ### V2-019 — Legacy route convergence
 
-- **Problem:** old/mobile inline planners retain independent unsafe/obsolete
-  behavior, a vulnerable engine and duplicate maintenance effort.
-- **Proposed behavior:** after the v1 parser fix, inventory actual compatibility
+- **Problem:** old/mobile inline planners retain independent async loading,
+  disposal and rendering behavior, a pinned backported engine and duplicate
+  maintenance effort. Their parser/security defects now have scoped fixes.
+- **Proposed behavior:** build on the delivered parser/backport, inventory compatibility
   obligations and migrate retained route handling incrementally toward validated
   services/current planner. Any retirement needs an explicit route/link policy.
 - **Rationale:** reduces divergent behavior and enables eventual removal of the
   legacy runtime after consumers are gone.
-- **Priority:** Should. **Dependencies:** A-001/A-009 decisions, rights inventory,
+- **Priority:** Should. **Dependencies:** closed A-001 regressions, A-009 ownership decision, rights inventory,
   stable legacy-link fixtures. **Complexity:** L.
 - **Acceptance criteria:** historical URLs and both primitive delimiters remain
   supported or have an explicitly approved migration; authored transforms/IDs
   survive fixtures; no legacy dependency is removed while a shipped consumer
-  remains; security scan and route tests verify the resulting distribution.
+  remains; security scan and route tests verify the resulting distribution; valid-input
+  asset failures have an explicit transactional/retry policy (A-020); historical
+  demo sidecars and packaging consumers are checked before exclusions (A-021).
 - **Origin:** existing engineering/dependency/modernization roadmap; audit A-001/A-009.
 
 ### V2-020 — Release, browser and visual evidence pipeline
@@ -273,7 +306,8 @@ instruction to run parallel agents or projects.
 - **Acceptance criteria:** current candidate has archived green check evidence;
   flaky cases are investigated, not silently skipped; visual changes require
   review; scoped browser/device/assistive-tech outcomes are recorded; actual fork
-  subpath links and failed graphics startup are tested; publish only cleared
+  subpath links and existing graphics startup/loss/recovery tests remain covered;
+  validate real devices separately from simulated events; publish only cleared
   `dist/` content with owner-approved settings.
 - **Origin:** existing development/UI validation roadmap; audit A-006/A-007/A-015/A-016.
 
@@ -488,10 +522,11 @@ instruction to run parallel agents or projects.
 
 ## Decisions needed before scope approval
 
-Approve a realistic subset after M0: the proposed highest-value core is local
-projects/recovery, portable backups, consistent units, accessible selection and
-performance evidence. Confirm the monitor-diagonal policy and whether v1 exposes
-project saving or explicitly limits imports to the session. Choose supported
-browsers/devices and quality budgets from evidence. Assign owners for publication
-rights, deployment and product metadata. Only then select environment, Photo Mode
-and product-context milestones; renderer/framework spikes remain evidence gates.
+Approve a realistic subset after M0: the highest-value remaining core is asset
+recovery, portable backups, richer accessible navigation, dirty-state/recovery and
+performance evidence. Explicit project saving, physical-unit controls and basic
+keyboard selection are delivered foundations. Confirm monitor-diagonal policy;
+choose supported devices and quality budgets from evidence. Assign publication,
+security-maintenance, deployment and product-metadata owners. Only then select
+room, Photo Mode and product-context milestones; renderer/framework spikes remain
+evidence gates. No candidate priority constitutes implementation approval.

@@ -92,7 +92,7 @@ function harness({ load, storage } = {}) {
 
 describe('custom glTF validation', () => {
   it('accepts a large index array within the production triangle budget', async () => {
-    const model = gltfFile(indexedGltf(300_000));
+    const model = gltfFile(indexedGltf(900_000));
     const asset = await createImportLoader()(
       localModelSource(model),
       model,
@@ -100,7 +100,7 @@ describe('custom glTF validation', () => {
     );
     expect(
       asset.root.getObjectsByProperty('isMesh', true)[0].geometry.index.count,
-    ).toBe(300_000);
+    ).toBe(900_000);
     asset.dispose();
   });
   it('uses the triangle-index budget independently of the vertex budget', async () => {
@@ -227,6 +227,22 @@ describe('custom glTF validation', () => {
       ),
     ).rejects.toThrow(/texture size limit/);
     expect(decodeImage).toHaveBeenCalledOnce();
+    expect(image.close).toHaveBeenCalledOnce();
+  });
+
+  it('accepts an 8192-pixel texture within the production decode budget', async () => {
+    const png = pixelPng();
+    png.writeUInt32BE(8192, 16);
+    png.writeUInt32BE(8192, 20);
+    const json = selfContainedGltf();
+    json.images = [{ uri: `data:image/png;base64,${png.toString('base64')}` }];
+    const image = { width: 8192, height: 8192, close: vi.fn() };
+    const model = gltfFile(json);
+    const asset = await createImportLoader({
+      decodeImage: vi.fn(async () => image),
+    })(localModelSource(model), model, signal());
+
+    asset.dispose();
     expect(image.close).toHaveBeenCalledOnce();
   });
 

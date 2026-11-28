@@ -197,45 +197,26 @@
             }
             deleteObject() {
                 if (this.pickedObject) {
-                    console.log("IN DELETE FUNCTION");
 
                     var objectName = this.pickedObject.parent.parent.name;
                     if (objectName == '') { //Some meshes don't have the name stored at parent.parent? This addresses that issue
                         objectName = this.pickedObject.parent.name;
                     }
-                    console.log(objectName);
                     var objectNoDigits = objectName.replace(/[0-9]/g, '');
-                    console.log(objectNoDigits);
                     var pickedObjectIndex = indexDictionary[objectNoDigits];
-                    console.log(objectsArrayOfArrays);
                     var arrayOfObjects = objectsArrayOfArrays[pickedObjectIndex];
-                    console.log(arrayOfObjects);
                     for (var i = 0; i < arrayOfObjects.length; i++) {
-                        console.log("Finding object to delete");
                         if (arrayOfObjects[i].name == objectName) {
-                            console.log("FOUND THE OBJECT TO DELETE");
                             scene.remove(objectsArrayOfArrays[pickedObjectIndex][i]);
                             objectsArrayOfArrays[pickedObjectIndex].splice(i, 1);
                             transformControls.detach();
                         }
                     }
-                } else {
-                    console.log("No object selected");
                 }
             }
             pick(normalizedPosition, scene, camera, noDeskArr, transformControls, objectsArrayOfArrays) {
                 // restore the color if there is a picked object
-                console.log("POSITION = " + normalizedPosition);
-                console.log("PICKED CALLED");
 
-                /*if (this.pickedObject) {
-                    console.log("Entered this.pickedObject");
-                    console.log(this.pickedObject);
-                    this.pickedObject = undefined;
-                    transformControls.detach();
-                    //controls.enabled = true;
-                }*/
-                //console.log(noDeskArr);
                 //if (!fillNoDeskArrBool) {
                 //    noDeskArr.push(transformControls);
                 //    noDeskArr.shift();
@@ -246,51 +227,21 @@
                 this.raycaster.setFromCamera(normalizedPosition, camera);
                 // get the list of objects the ray intersected
 
-                //console.log("ARRAY BEFORE");
-                //console.log(objectsArrayOfArrays);
                 //var tempArr = [...objectsArrayOfArrays]; //this was just objectsArray WARNING WARNING
                 var tempArr = [];
                 for (var i = 1; i < objectsArrayOfArrays.length; i++) {
                     tempArr = tempArr.concat(objectsArrayOfArrays[i]);
                 }
-                /*console.log("objectsArrayOfArrays AFTER");
-                console.log(objectsArrayOfArrays);
-                console.log("tempArr AFTER");
-                console.log(tempArr);
-                console.log("OFF WHITE");
-                console.log("OFF WHITE");
-                console.log("OFF WHITE");
-                console.log("OFF WHITE");*/
 
                 //tempArr.shift();
                 tempArr.push(transformControls);
-                console.log("NEW TEMP ARR DEBUGGGINGGIGNGINGINI");
-                console.log(tempArr);
                 const intersectedObjects = this.raycaster.intersectObjects(tempArr, true);
-                console.log("ARRAY OF INTERSECTS");
-                console.log(intersectedObjects);
-                console.log("Passed first if");
 
-                var meshExists = intersectedObjects.findIndex(i => i.object.type === "Mesh");
-                var gizmoExists = intersectedObjects.findIndex(i => i.object.parent.parent.type === "TransformControlsGizmo");
-                var planeExists = intersectedObjects.findIndex(i => i.object.type === "TransformControlsPlane");
-                var controlsExist = intersectedObjects.findIndex(i => i.object.type === "Object3D");
-                console.log("gizmoExists = " + gizmoExists + " planeExists = " + planeExists + " controlsExist = " + controlsExist);
-
-
-
-                console.log("MESH EXISTS = " + meshExists);
                 for (var i = 0; i < intersectedObjects.length; i++) {
-                    console.log("IN FOR LOOP " + i);
-                    console.log(intersectedObjects[i].object);
 
                     if (intersectedObjects[i].object.type == "Mesh" && intersectedObjects[i].object.parent.parent.type != "TransformControlsGizmo") {
                         this.pickedObject = intersectedObjects[i].object;
-                        console.log("PARENT TYPE");
-                        console.log(intersectedObjects[i].object.type);
                         transformControls.detach();
-                        console.log("ATTATCHED OBJECT TO ");
-                        console.log(this.pickedObject.parent.parent);
                         transformControls.attach(this.pickedObject.parent);
                         //transformControls.attach(this.pickedObject.children[0]);
                         return; //WAS BREAK BEFORE
@@ -378,11 +329,6 @@
         cube.position.set(36, 100, -100);
         scene.background = new THREE.Color(0x2A363B);
         //scene.fog = new THREE.Fog(0xa0a0a0, 75, 450);
-        /*var mesh = new THREE.Mesh(new THREE.PlaneBufferGeometry(1000, 1000), new THREE.MeshPhongMaterial({ color: 0x999999, depthWrite: false }));
-        mesh.rotation.x = - Math.PI / 2;
-        mesh.position.y = 1;
-        mesh.receiveShadow = true;
-        scene.add(mesh);*/
 
         controls.disabled = true;
         controls.enableZoom = true;
@@ -400,8 +346,6 @@
         //SETS WHERE THE ORBIT CONTROLS ORBIT AROUND
         controls.target = new THREE.Vector3(45 - 10.8, 30.55, -60);
 
-        var savedVector = controls.object.getWorldDirection();
-        console.log(savedVector);
 
 
 
@@ -434,10 +378,6 @@
 
         //objectsArrayCopy.shift();
 
-        /*var noDeskArr = objectsArray;
-        noDeskArr.shift();
-        console.log("FIRST NO DESK ARR");
-        console.log(noDeskArr);*/
         var objectsStringsArray = ["", "", "", "", ""];
         var objectsTypeArray = ["desk", "monitor", "keyboard", "mousepad", "mouse", "speaker", "laptop", "computer", "misc"];
         var dragControlArrays = Array(objectsTypeArray.length);
@@ -451,7 +391,6 @@
         scene.add(transformControls);
 
         transformControls.addEventListener('mouseDown', function () {
-            console.log("HIT TRANSFORM CONTROLS");
             pickObject = true;
             controls.enabled = false;
         });
@@ -460,12 +399,10 @@
         });
 
         window.addEventListener('mousedown', function (event) {
-            console.log("WINDOW MOUSE DOWN");
             if (pickObject) {
                 pickObject = false
                 return;
             }
-            console.log("RUNNING SET PICK POSITION");
             setPickPosition(event);
             pickObject = false
         });
@@ -529,32 +466,6 @@
                         rotateActive = true;
                     }
                     break;
-                /*
-            case 67: // C
-                const position = camera.position.clone();
-
-                camera = camera.isPerspectiveCamera ? cameraOrtho : cameraPersp;
-                camera.position.copy(position);
-
-                transformControls.object = camera;
-                transformControls.camera = camera;
-
-                camera.lookAt(controls.target.x, controls.target.y, controls.target.z);
-                onWindowResize();
-                break;*/
-                /*
-            case 86: // V
-                const randomFoV = Math.random() + 0.1;
-                const randomZoom = Math.random() + 0.1;
-
-                cameraPersp.fov = randomFoV * 160;
-                cameraOrtho.bottom = - randomFoV * 500;
-                cameraOrtho.top = randomFoV * 500;
-
-                cameraPersp.zoom = randomZoom * 5;
-                cameraOrtho.zoom = randomZoom * 5;
-                onWindowResize();
-                break;*/
 
                 case 187:
                 case 107: // +, =, num+
@@ -753,19 +664,6 @@
             }
         }
 
-        //Loader for the room
-        /*loader.load('rooms/room_2_no_roof.glb', function (gltf) {
-            var theModel = gltf.scene;
-            theModel.traverse((o) => {
-                if (o.isMesh) {
-                    o.castShadow = true;
-                    o.receiveShadow = true;
-                }
-            });
-            scene.add(gltf.scene);
-        }, undefined, function (error) {
-            console.error(error);
-        });*/
 
 
         window.addEventListener('resize', onWindowResize, false);
@@ -787,9 +685,6 @@
             camera.updateProjectionMatrix();
             controls.update();
             renderer.render(scene, camera);
-            //Commented out logs below print the current rotation and position of camera
-            //console.log("CAMERA POSITION X,Y,Z: " + camera.position.x + ", " + camera.position.y + ", " + camera.position.z);
-            //console.log("CAMERA ROTATION X,Y,Z: " + camera.rotation.x + ", " + camera.rotation.y + ", " + camera.rotation.z);
         }
         animate();
         var x = 10;
@@ -819,13 +714,10 @@
 
                 }
                 var selectedObject = scene.getObjectByName(objectType);
-                //console.log(selectedObject);
                 scene.remove(selectedObject);
                 //objectsStringsArray[indexDictionary[objectType]] = objectName;
-                console.log(objectsStringsArray[indexDictionary[objectType]]);
                 heightDiff = deskHeightDiff[objectName];
                 //Desk Loader
-                console.log("GOT HERE");
                 loader.load(deskDictionary[objectName][4], function (gltf) {
                     //Set dictionary for currentDesk arrays? 
                     objectsArray[indexDictionary[objectType]] = gltf.scene;
@@ -841,12 +733,6 @@
                         deskDictionary[objectName][2]);
                     gltf.scene.rotation.y = deskDictionary[objectName][3];
                     gltf.name = "desk";
-                    for (var i = 0; i < gltf.scenes[0].children.length; i++) {
-                        console.log("DESK ITEM " + i);
-                        console.log(gltf.scene.children[i].parent);
-                        //objectsArray[indexDictionary[objectType]].add(gltf.scene.children[i].parent);
-                        console.log(objectsArray);
-                    }
                     scene.add(gltf.scene);
                     x = x + 1;
                 }, undefined, function (error) {
@@ -855,30 +741,13 @@
                 //Changing all the other objects on desk to fit new desk \/
                 for (var i = 1; i < objectsArrayOfArrays.length; i++) {
                     for (var inner = 0; inner < objectsArrayOfArrays[i].length; inner++) {
-                        //console.log(objectsArrayOfArrays[i][inner].name);
                         var object = scene.getObjectByName(objectsArrayOfArrays[i][inner].name)
-                        console.log(object.userData.objectName);
-                        console.log(object.userData.objectName);
-                        console.log(object.userData.objectName);
-                        console.log(object.userData.objectName);
                         //object.position.y += heightDiff;
                         object.position.set(coordinateDictionary[objectsStringsArray[0]][objectsTypeArray[i]][object.userData.objectName][0],
                             coordinateDictionary[objectsStringsArray[0]][objectsTypeArray[i]][object.userData.objectName][1] + heightDiff,
                             coordinateDictionary[objectsStringsArray[0]][objectsTypeArray[i]][object.userData.objectName][2]
                         );
                     }
-                    /*console.log(objectsStringsArray[0]);
-                    console.log(objectsTypeArray[i]);
-                    console.log(objectsStringsArray[i]);
-                    console.log(objectsStringsArray);
-                    //console.log(coordinateDictionary[objectsStringsArray[0]][objectsTypeArray[i]][objectsStringsArray[i]]);
-                    if (objectsStringsArray[i] != "") {
-                        console.log(objectsArrayOfArrays);
-                        objectsArray[indexDictionary[objectsTypeArray[i]]].position.set(coordinateDictionary[objectsStringsArray[0]][objectsTypeArray[i]][objectsStringsArray[i]][0],
-                            coordinateDictionary[objectsStringsArray[0]][objectsTypeArray[i]][objectsStringsArray[i]][1] + heightDiff,
-                            coordinateDictionary[objectsStringsArray[0]][objectsTypeArray[i]][objectsStringsArray[i]][2]
-                        );
-                    }*/
                 }
                 //animate();
             } else { //Object is being changed (on desk)
@@ -887,23 +756,17 @@
                 if (objectType == "monitor" && customOrNot == "custom") {
                     var monitorForm = document.getElementById(objectName + "Form");
                     //Leaves us with only the number, takes out the / and "
-                    console.log(monitorForm);
                     var monitorSize = monitorForm.options[monitorForm.selectedIndex].value.replace(/[^0-9]/g, '');
                     var standOrNot = document.getElementById(objectName + "Stand");
                     objectName = objectName + monitorSize;
                     if (standOrNot.value == "on") {
                         objectName = objectName + "NoStand";
                     }
-                    console.log(objectName);
-                    console.log(objectName);
-                    console.log(objectName);
-                    console.log(objectName);
                 } else if (objectType == "speaker" && customOrNot == "custom") {
                     var monitorForm = document.getElementById(objectName + "Form");
                     //Leaves us with only the number, takes out the / and "
                     var monitorSize = monitorForm.options[monitorForm.selectedIndex].value;
 
-                    console.log(objectName);
                 } else if (objectType == "keyboard" && customOrNot == "custom") {
                     var keyboardForm = document.getElementById(objectName + "Form");
                     //document.getElementById(objectName + "Image").src = "Model thumbnails/" + objectName + keyboardForm.value + ".jpg";
@@ -915,19 +778,14 @@
 
 
                 var selectedObject = scene.getObjectByName(objectType);
-                console.log(selectedObject);
                 scene.remove(selectedObject);
 
                 objectsStringsArray[indexDictionary[objectType]] = objectName;
 
-                console.log(coordinateDictionary[objectsStringsArray[0]][objectType][objectName]);
-                //console.log(objectsStringsArray[indexDictionary[objectType]]);
                 var coordinateDictionaryArr = coordinateDictionary[objectsStringsArray[0]][objectType][objectName];
                 //var currentObject = objectsArray[indexDictionary[objectType]];
                 loader.load(coordinateDictionaryArr[4], function (gltf) {
                     //Set dictionary for currentDesk arrays? 
-                    console.log("gltf.scenes[0].children[0].parent of " + objectType);
-                    console.log(gltf.scenes[0].children[0].parent);
                     objectsArray[indexDictionary[objectType]] = gltf.scenes[0].children[0].parent;
 
                     objectsArray[indexDictionary[objectType]].name = objectType + objectsCountDict[objectType];
@@ -947,15 +805,11 @@
                             object.receiveShadow = true;
                         }
                     });
-                    console.log(gltf.name);
                     objectsCountDict[objectType]++;
-                    console.log(objectsCountDict[objectType]);
                     scene.add(gltf.scene);
                     pickHelper.setPickedObject(gltf.scene.children[0]);
                     transformControls.detach();
                     transformControls.attach(gltf.scene.children[0]);
-                    console.log(transformControls.object);
-                    console.log(objectsArray);
                     x = x + 1;
                 }, undefined, function (error) {
                     console.error(error);
@@ -970,12 +824,6 @@
             selectNew3DObject(objectType, objectName, event);
         }
 
-        /*scene = remove3DObject("currentDesk");
-        function remove3DObject(id) {
-            console.log("REMOVING THE 3D OBJECT");
-            scene.remove(scene.getObjectByName(id));
-            return scene;
-        }*/
 
     </script>
 

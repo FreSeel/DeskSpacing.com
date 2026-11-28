@@ -35,6 +35,7 @@
   for behavior fixes, not tests that merely mirror implementation.
 - For asset changes run `npm run assets:audit`; optimized copies additionally need
   `npm run assets:optimize` verification and visual inspection. Benchmark with
-  the documented harness without concurrent tests; do not invent speedups.
+  the harness in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) without concurrent
+  tests; do not invent speedups.
 - Document limitations: the missing `drawerDesk` asset and legacy npm advisory
   remain open; passing Chromium tests does not certify mobile, Safari or Firefox.

@@ -1,6 +1,5 @@
 // Repository paths are independent of historical public URLs. Keep this map shared
-// by development, production copying, asset tools and path tests. Values never
-// contain generated output; vendor/three and legacy SCSS are intentionally absent.
+// by development, production copying, asset tools and path tests.
 export const siteMounts = {
   'src/theme/bootstrap.js': 'src/theme/bootstrap.js',
   '16x9Monitors': 'public/models/16x9Monitors',
@@ -44,22 +43,10 @@ export const siteMounts = {
   'services - Copy.html': 'legacy/pages/services - Copy.html',
   'GLTFLoader.js': 'vendor/legacy/GLTFLoader.js',
   'OrbitControls.js': 'vendor/legacy/OrbitControls.js',
-  'three.min.js': 'vendor/legacy/three.min.js',
-  'three.module.js': 'vendor/legacy/three.module.js',
-  'app.js': 'legacy/scripts/app.js',
-  'js/animation.gsap.min.js': 'legacy/scripts/js/animation.gsap.min.js',
   'js/ui.js': 'src/legacy/ui.js',
-  'js/ScrollMagic.min.js': 'legacy/scripts/js/ScrollMagic.min.js',
   'js/share-url.js': 'src/legacy/share-url.js',
   'js/share-setup.js': 'src/legacy/share-setup.js',
-  'js/debug.addIndicators.min.js':
-    'legacy/scripts/js/debug.addIndicators.min.js',
   'js/main.js': 'src/legacy/main.js',
-  'js/bootstrap.min.js': 'legacy/scripts/js/bootstrap.min.js',
-  'js/jquery-3.2.1.slim.min.js': 'legacy/scripts/js/jquery-3.2.1.slim.min.js',
-  'js/imageLooper.js': 'legacy/scripts/js/imageLooper.js',
-  'js/TweenMax.min.js': 'legacy/scripts/js/TweenMax.min.js',
-  'js/popper.min.js': 'legacy/scripts/js/popper.min.js',
 };
 
 export function siteSourcePath(urlPath) {

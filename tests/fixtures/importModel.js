@@ -1,3 +1,5 @@
+import { Buffer } from 'node:buffer';
+
 export function triangleBytes() {
   const bytes = new ArrayBuffer(36);
   const view = new DataView(bytes);
@@ -47,10 +49,8 @@ export function indexedGltf(count = 6) {
   const indices = new DataView(bytes.buffer, 36);
   for (let index = 0; index < count; index++)
     indices.setUint16(index * 2, index % 3, true);
-  let binary = '';
-  for (const byte of bytes) binary += String.fromCharCode(byte);
   const json = modelJson(
-    `data:application/octet-stream;base64,${globalThis.btoa(binary)}`,
+    `data:application/octet-stream;base64,${Buffer.from(bytes).toString('base64')}`,
   );
   json.buffers[0].byteLength = bytes.length;
   json.bufferViews.push({ buffer: 0, byteOffset: 36, byteLength: count * 2 });

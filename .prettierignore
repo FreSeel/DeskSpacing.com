@@ -10,7 +10,6 @@
 !/docs/
 /docs/*
 !/docs/DEVELOPMENT.md
-!/docs/DEPENDENCIES.md
 node_modules/
 dist/
 package-lock.json
@@ -24,10 +23,6 @@ package-lock.json
 !/public/styles/css/bootstrap-compat.css
 
 !/src/
-!/docs/ARCHITECTURE.md
-
-!/docs/PERFORMANCE.md
 
 !/AGENTS.md
 !/THIRD_PARTY_NOTICES.md
-!/docs/ENGINEERING_AUDIT.md

@@ -263,28 +263,12 @@
         //SETS WHERE THE ORBIT CONTROLS ORBIT AROUND
         controls.target = new THREE.Vector3(45 - 10.8, 30.55, -60);
 
-        var savedVector = controls.object.getWorldDirection();
-        console.log(savedVector);
 
         var currentDesk = new THREE.Object3D();
         var testArr = [];
 
         //dragControls = new THREE.DragControls(testArr, camera, renderer.domElement);
 
-        /*dragControls.addEventListener('drag', function (event) {
-            console.log('drag');
-            console.log(event.object);
-            controls.enabled = false;
-            //event.object.position.y = 0;
-        });
-
-        dragControls.addEventListener('dragstart', function (event) {
-            controls.enabled = false;
-        });
-
-        dragControls.addEventListener('dragend', function (event) {
-            controls.enabled = true;
-        });*/
         transformControls = new THREE.TransformControls(camera, renderer.domElement);
         transformControls.enabled = true;
         transformControls.size = 1;
@@ -397,20 +381,6 @@
 
         });
 
-        /*transformControls.addEventListener('change', function (event) {
-            console.log('TRANSFORM');
-            console.log(event.object);
-            //controls.enabled = false;
-            //event.object.position.y = 0;
-        });
-
-        transformControls.addEventListener('mouseDown', function (event) {
-            controls.enabled = false;
-        });
-
-        transformControls.addEventListener('mouseUp', function (event) {
-            controls.enabled = true;
-        });*/
 
         //load desk
         loader.load('keyboards/60_Keyboard_1newnew.glb', function (gltf) {
@@ -423,32 +393,13 @@
                 }
             });
             currentDesk.position.set(29, 31.35, -50);
-            console.log(gltf);
             transformControls.attach(gltf.scene.children[0]);
-            console.log("CHILDREN");
             scene.add(gltf.scene.children[0]);
         }, undefined, function (error) {
             console.error(error);
         });
 
-        console.log(transformControls.object);
         //var deskArr = [];
-        /*var deskControls = new THREE.DragControls(deskArr, camera, renderer.domElement);
-        deskControls.transformGroup = true;
-        deskControls.addEventListener('drag', function (event) {
-            console.log('drag');
-            console.log(event.object);
-            controls.enabled = false;
-            //event.object.position.y = 0;
-        });
-
-        deskControls.addEventListener('dragstart', function (event) {
-            controls.enabled = false;
-        });
-
-        deskControls.addEventListener('dragend', function (event) {
-            controls.enabled = true;
-        });*/
 
         loader.load('desks/standing_desk_1.glb', function (gltf) {
             var theModel = gltf.scene;
@@ -460,7 +411,6 @@
                 }
             });
             currentDesk.position.set(29, 31.35, -50);
-            console.log(gltf);
             testArr.push(gltf.scene);
             transformControls.attach(gltf.scene.children[0]);
             scene.add(gltf.scene);

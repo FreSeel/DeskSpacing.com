@@ -10,37 +10,6 @@
         integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">-->
     <link rel="stylesheet" href="css/icomoon.css">
     <script language="Javascript">
-        /*var isMobile = {
-            Android: function () {
-                return navigator.userAgent.match(/Android/i);
-            },
-            BlackBerry: function () {
-                return navigator.userAgent.match(/BlackBerry/i);
-            },
-            iOS: function () {
-                return navigator.userAgent.match(/iPhone|iPad|iPod/i);
-            },
-            Opera: function () {
-                return navigator.userAgent.match(/Opera Mini/i);
-            },
-            Windows: function () {
-                return navigator.userAgent.match(/IEMobile/i);
-            },
-            any: function () {
-                return (isMobile.Android() || isMobile.BlackBerry() || isMobile.iOS() || isMobile.Opera() || isMobile.Windows());
-            }
-        };
-        window.onload = function () {
-            var mobile = (/iphone|ipad|ipod|android|blackberry|mini|windows\sce|palm/i.test(navigator.userAgent.toLowerCase()));
-
-            if (isMobile.any()) {
-                alert("This is a retained legacy planner. For the DeskSpacing v1.0 editor, open mainApp.html in a desktop browser with WebGL2 support.");
-            }
-            /*if (mobile) {
-                alert("This is a retained legacy planner. For the DeskSpacing v1.0 editor, open mainApp.html in a desktop browser with WebGL2 support.");
-            } else {
-
-            }*/
         //} 
     </script>
     <link href="https://fonts.googleapis.com/css?family=Raleway" rel="stylesheet">
@@ -2484,16 +2453,12 @@
 
                     this.pickedObject = null;
 
-                    console.log("objectsArr");
-                    console.log(objectsArr);
                 }
                 return objectsArr;
             }
 
             mouseSelect(normalizedPosition) {
                 // restore the color if there is a picked object
-                console.log("POSITION = " + normalizedPosition);
-                console.log("PICKED CALLED");
 
                 // cast a ray through the frustum
                 this.raycaster.setFromCamera(normalizedPosition, camera);
@@ -2505,23 +2470,16 @@
                 let index = intersectedObjects.length - 1;
                 let interObj;
 
-                console.log("INTERSECTED OBJECTS ARRAY");
-                console.log(intersectedObjects)
                 while (0 <= index) {
-                    console.log("WE MADE IT THIS FAR");
                     interObj = intersectedObjects[index].object.parent;
 
                     // prevents selection of objects we don't want to select
                     if (!interObj.userData.type.includes("NoSelect")) {
                         // check what type of object the element is
                         if (interObj.type == "Group") {
-                            console.log("WE'RE A GROUP")
                             this.pick(interObj);
                         } else if (interObj.type == "Mesh") {
-                            console.log("WE'RE A MESH")
                             this.pick(interObj);
-                        } else {
-                            console.log("No object selected");
                         }
                     }
                     index--;
@@ -2530,8 +2488,6 @@
 
             pick(object) {
                 if (this.pickEnabled) {
-                    console.log("Object just picked: ");
-                    console.log(object);
 
                     transformControls.detach();
                     // attach controls if the object type allows it
@@ -2556,11 +2512,9 @@
 
         function disablePicking() {
             pickHelper.pickEnabled = false;
-            console.log("Picking disabled");
         }
         function enablePicking() {
             pickHelper.pickEnabled = true;
-            console.log("Picking enabled");
         }
 
         function clearPickPosition() {
@@ -2738,7 +2692,6 @@
 
         // event listener for a click on the controls
         transformControls.addEventListener('mouseDown', function () {
-            console.log("HIT TRANSFORM CONTROLS");
             pickObject = true;
             controls.enabled = false; // makes it so the camera doesn't rotate when you're trying to drag an object
         });
@@ -2749,7 +2702,6 @@
         // eventListener for a click in the window
         var rightmousemove;
         window.addEventListener('mousedown', function (event) {
-            console.log("WINDOW MOUSE DOWN");
             rightmousemove = false;
             if (event.button == 2) {
                 rightmousemove = true;
@@ -2758,7 +2710,6 @@
             if (pickObject) {
                 pickObject = false
             } else {
-                console.log("RUNNING SET PICK POSITION");
                 setPickPosition(event);
                 pickObject = false
             }
@@ -3059,19 +3010,6 @@
 
 
 
-        //Loader for the room
-        /*loader.load('rooms/room_2_no_roof.glb', function (gltf) {
-            var theModel = gltf.scene;
-            theModel.traverse((o) => {
-                if (o.isMesh) {
-                    o.castShadow = true;
-                    o.receiveShadow = true;
-                }
-            });
-            scene.add(gltf.scene);
-        }, undefined, function (error) {
-            console.error(error);
-        });*/
 
         function render() {
             renderer.render(scene, camera);
@@ -3082,9 +3020,6 @@
             camera.updateProjectionMatrix();
             controls.update();
             renderer.render(scene, camera);
-            //Commented out logs below print the current rotation and position of camera
-            //console.log("CAMERA POSITION X,Y,Z: " + camera.position.x + ", " + camera.position.y + ", " + camera.position.z);
-            //console.log("CAMERA ROTATION X,Y,Z: " + camera.rotation.x + ", " + camera.rotation.y + ", " + camera.rotation.z);
         }
         animate();
         var x = 10;
@@ -3231,8 +3166,6 @@
             objectsArr.push(object);
             scene.add(object);
 
-            console.log("New primitive just added to the scene: ");
-            console.log(object);
 
             return object;
         }
@@ -3320,8 +3253,6 @@
                 object = callBack(object);
 
 
-                console.log(objectName + " was just added to the scene. Object: ");
-                console.log(object);
 
                 //createShareableString();
                 x = x + 1; // idk what this is
@@ -3367,8 +3298,6 @@
 
         // add an object with position and rotation as inputs
         function addDefaultPosRot(objectType, objectName, posi, roti) {
-            console.log("OBJECT NAME");
-            console.log(objectName);
 
             addObject(objectName, function (object) {
                 let pos = posi;
@@ -3490,16 +3419,12 @@
         // clears the scene of all objects
         function resetScene() {
             for (let i = objectsArr.length - 1; i >= 0; i--) {
-                console.log("REMOVED:");
-                console.log(objectsArr[i]);
 
                 enablePicking();
 
                 pickHelper.pick(objectsArr[i]);
                 pickHelper.deletePicked();
             }
-            console.log("OBJECTS ARRAY AFTER RESET:");
-            console.log(objectsArr);
         }
 
         // Validate the complete payload before selection, height or scene changes.
@@ -3560,7 +3485,6 @@
             }
 
             shareableString += "]";
-            console.log(shareableString);
             return shareableString;
         }
 

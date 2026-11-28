@@ -5,16 +5,16 @@ not grant a license or establish ownership of inherited content. No root license
 for the original application was found. Do not apply a blanket MIT or Creative
 Commons license to the repository without establishing the relevant rights.
 
-| Material                                         | Evidence retained / required follow-up                                                                                                                                                                                                           |
-| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Modern Three.js and legacy r116                  | Package LICENSE files are copied to `dist/vendor/THREE-LICENSE.txt` and `THREE-LEGACY-LICENSE.txt`; historical `vendor/three/LICENSE` remains in the checkout.                                                                                   |
-| Bootstrap and Popper JS                          | Package licenses copied to `dist/vendor/BOOTSTRAP-LICENSE.txt` and `POPPER-LICENSE.txt`. Retained Bootstrap CSS includes its MIT notice.                                                                                                         |
-| Meshopt decoder                                  | `dist/vendor/MESHOPT-LICENSE.txt` accompanies the bundled decoder.                                                                                                                                                                               |
-| GSAP / ScrollTrigger                             | Distributed script headers and `dist/vendor/GSAP-README.md` preserve the package's license reference. Do not describe this as MIT.                                                                                                               |
-| uiCookies template, demo imagery                 | Existing page footers credit uiCookies and Unsplash. Preserve those credits. Generic “Under CC 3.0 License” template text does not identify exact terms or establish model rights. Original acquisition/license evidence still needs collection. |
-| Open Iconic / IcoMoon fonts                      | Font binaries and existing stylesheet references remain. Exact distributions, license notices and icon-set provenance need confirmation.                                                                                                         |
-| Models, textures, thumbnails and tutorial media  | No complete per-asset source/author/license ledger was found. Branded product names are not evidence of redistribution permission. Confirm rights for original and optimized copies before wider publication.                                    |
-| Historical Three.js examples and retired scripts | Retained in the checkout with their existing notices. Example assets may have their own licenses; the engine license is not a blanket license for them. Most vendor example content is excluded from the build.                                  |
+| Material                                        | Evidence retained / required follow-up                                                                                                                                                                                                           |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Modern Three.js and legacy r116                 | Package LICENSE files are copied to `dist/vendor/THREE-LICENSE.txt` and `THREE-LEGACY-LICENSE.txt`; `vendor/legacy/LICENSE` remains in the checkout.                                                                                             |
+| Bootstrap and Popper JS                         | Package licenses copied to `dist/vendor/BOOTSTRAP-LICENSE.txt` and `POPPER-LICENSE.txt`. Retained Bootstrap CSS includes its MIT notice.                                                                                                         |
+| Meshopt decoder                                 | `dist/vendor/MESHOPT-LICENSE.txt` accompanies the bundled decoder.                                                                                                                                                                               |
+| GSAP / ScrollTrigger                            | Distributed script headers and `dist/vendor/GSAP-README.md` preserve the package's license reference. Do not describe this as MIT.                                                                                                               |
+| uiCookies template, demo imagery                | Existing page footers credit uiCookies and Unsplash. Preserve those credits. Generic “Under CC 3.0 License” template text does not identify exact terms or establish model rights. Original acquisition/license evidence still needs collection. |
+| Open Iconic / IcoMoon fonts                     | Font binaries and existing stylesheet references remain. Exact distributions, license notices and icon-set provenance need confirmation.                                                                                                         |
+| Models, textures, thumbnails and tutorial media | No complete per-asset source/author/license ledger was found. Branded product names are not evidence of redistribution permission. Confirm rights for original and optimized copies before wider publication.                                    |
+| Retained classic Three.js addons                | `vendor/legacy/GLTFLoader.js` and `vendor/legacy/OrbitControls.js` retain their author headers. `vendor/legacy/LICENSE` preserves the Three.js notice. The exact derivation of the retained addon bytes still needs verification.                |
 
 For each newly added or subsequently verified asset, record its repository path,
 creator/rightsholder, original source URL, exact license and version, acquisition
@@ -23,12 +23,14 @@ Keep any required license files alongside the asset and ensure the build copies
 them. If rights cannot be established, track the asset for replacement rather than
 silently claiming permission or stripping its attribution.
 
-The audit preserved existing author/template credits and did not delete original
-3D assets, textures, legacy pages or the historical vendor tree. The fork
-removes inherited analytics, upstream support links and legacy product-link
-affiliate parameters for v1.0. Original
-creator, template and asset attribution remains. The fork has no
-published direct support email or social account.
+Original creator, template and asset credits are retained in the application.
+Before public distribution, establish permission for the inherited application
+code and design, the undocumented models and their optimized derivatives,
+fonts and media. Verify the terms applicable to the shipped GSAP scripts.
+
+The PNGs in `docs/screenshots/` are Chromium captures of the v1 planner. They
+show the inherited starter setup and catalog, including the Apple Studio Display
+and Apple Pro Display XDR thumbnails credited below.
 
 ## Legacy Three.js color-parser security backport
 
@@ -40,11 +42,21 @@ published direct support email or social account.
   (including [4a582355216b620176a291ff319d740e619d583e](https://github.com/mrdoob/three.js/commit/4a582355216b620176a291ff319d740e619d583e))
   to the r116 RGB/HSL expressions, retaining their original alpha captures.
 - Distribution: generated `three.min.js` and `three.module.js`, with a modification
-  header, through the shared development/build pipeline. Archived originals and
-  installed dependency bytes remain intact. This notice accompanies `dist/`.
-- Review date: 2026-11-08. See
-  [LEGACY_SECURITY_REVIEW.md](docs/LEGACY_SECURITY_REVIEW.md) in the source
-  repository for evidence, tests and the pending release-owner acceptance.
+  header, through the shared development/build pipeline. The installed package
+  supplies the unmodified inputs. This notice accompanies `dist/`.
+- Review date: 2026-11-08. The installed r116 package remains in the affected
+  range and release-owner acceptance of the backport is pending.
+  [GitHub advisory GHSA-fq6p-x6j3-cmmq](https://github.com/advisories/GHSA-fq6p-x6j3-cmmq)
+
+## Historical desk demo
+
+- Files: `public/models/demo/scene.gltf`, `public/models/demo/scene.bin`,
+  `public/textures/Desk_Diffuse_baseColor.png` and `public/models/3d/scene.gltf`.
+- Credit in both glTF files: “Desk 3D | [FREE] | Agustin Honnun” by Agustín
+  Hönnun. The metadata names [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+  and the [original Sketchfab upload](https://sketchfab.com/3d-models/desk-3d-free-agustin-honnun-0dc0699cf28c4a1684bf0f9ebf58f8bf),
+  which Sketchfab now reports as deleted. Confirm the sidecar provenance before
+  public distribution.
 
 ## Custom-import QA fixtures
 

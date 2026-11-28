@@ -1,245 +1,290 @@
 # DeskSpacing v1.0 release audit
 
-Date: 2026-11-07. Audited commit:
-`4936418f30add3a39e2908c4e8899de8ce7f570e`.
-Related deliverables: [feature inventory](FEATURE_INVENTORY.md) and
-[v2 requirements baseline](V2_REQUIREMENTS.md).
+Audit rerun: **2026-11-16**, commit
+`bc50661601b47f12262b7e46c9e0422078a85f21`.
+Previous baseline: 2026-11-07, `4936418f30add3a39e2908c4e8899de8ce7f570e`.
+This document supersedes the earlier assessment while preserving finding IDs.
+See [feature inventory](FEATURE_INVENTORY.md), [v2 requirements](V2_REQUIREMENTS.md),
+[release scope](V1_RELEASE_SCOPE.md), [security review](LEGACY_SECURITY_REVIEW.md),
+[provenance ledger](RELEASE_ASSET_PROVENANCE.md) and
+[packaging review](RELEASE_PACKAGING.md).
 
 ## Readiness decision
 
-**NOT READY** for a stable public release of the current complete distribution.
+**NOT READY for public release of the complete distribution.**
 
-The modern editor has credible architecture and substantial functional coverage.
-This audit's five focused unit files passed **74 tests**. Three small probes also
-established defects: malformed setup strings do not terminate in both published
-legacy planners; normal catalog creation can exceed the save limit; and two desk
-loads started without an existing desk can both commit. Separately, the repository
-explicitly records unresolved redistribution provenance. The shipped legacy hang
-and publication-rights evidence are P0 release gates for the current package.
+The previous reproduced parser hang, 500-object capacity mismatch and concurrent
+empty-scene desk race are fixed in the inspected code and covered by passing
+regressions. Local-project saving is now reachable through More → Projects;
+graphics failure/recovery, unit-aware property/spacing controls and keyboard
+object selection are implemented. Inherited analytics and upstream support/
+affiliate destinations were removed from the reviewed published page sources.
 
-This conclusion is not a claim that the modern editor is generally broken. Its
-transactional editing, resource ownership, numeric controls and snapping are
-strong. It is also not a claim that inherited assets are unlicensed: permission
-is **unestablished in this checkout**. Publication requires evidence/authorization
-or appropriately cleared replacements, not an invented license.
+Fresh evidence: **189 unit tests in seven focused files passed, production build
+passed, and 15 selected production Chromium tests passed**. No reproducible
+failure was found in this selected verification. This is substantially stronger
+technical readiness than November 7; it is not a full release-candidate sign-off.
 
-After the P0 gates are closed, release is conditional on resolving or explicitly
-accepting the P1 items below, obtaining a current clean release-candidate check,
-and validating the chosen host. No feature implementation or deployment occurred
-during this audit. Version `1.0.0` in `package.json` is not release evidence.
+The remaining P0 is **A-002: publication authorization/provenance**. The new ledger
+explicitly leaves inherited code/design and asset rights unresolved. A ledger is
+not authorization, and this audit does not assert that the assets are unlawful
+or unlicensed. It records the absence of sufficient publication evidence.
+
+After A-002 closes, release remains conditional on a current full check and
+hosted CI result, legacy security-backport acceptance/maintenance, a suitable host
+and staging verification, and explicit acceptance or remediation of the missing
+drawer asset and documented device/accessibility limits. Version `1.0.0` and
+passing focused checks alone do not establish those decisions.
 
 ## Scope, method and evidence boundaries
 
-Read the active app composition, catalog/configuration/presentation, actions,
-membership/history, model factories/import validation/cache, measurements,
-snapping, renderer, interaction/UI adapters, themes/styles, HTML entrypoints,
-project/sharing services, tests, build mappings and CI. Inspected retained legacy
-parser/rendering paths and distribution boundaries. Reviewed recent Git history,
-including `19e2dc5` (shared history), `81b6f8e` (imports/projects), `b4a3123`
-(Import dialog) and HEAD's loader/QA changes. No file-by-file certification of
-historical vendor archives or visual inspection of every binary asset is claimed.
+Compared all changes since the prior baseline, inspected new services/adapters,
+security transformation, legacy parser integration, affected tests, entrypoints,
+styles, build mappings and new release documents. Reassessed the unchanged
+architecture, catalog, import, history, snapping, resource and persistence contracts
+against their implementation and existing coverage. This is not a line-by-line
+certification of historical vendor archives or visual certification of every model.
 
-The user requested a read-only, resource-conscious audit. That instruction narrows
-the repository's usual full-check/install workflow: no dependency installation,
-production/test edits, broad fixes, full suite, build or browser installation was
-performed. Existing dependencies and the already-present exact Node 24.22.1
-binary were used. No current registry version/advisory claim is made.
+Evidence labels:
 
-Evidence labels used below:
+- **Fresh:** executed during this rerun, using existing dependencies and Node 24.22.1.
+- **Source:** established by current code/configuration/file inspection.
+- **Recorded:** earlier work's results; not automatically a fresh pass.
+- **Unverified:** requires runtime/device, external-service or owner evidence.
 
-- **Confirmed source:** directly traceable implementation/configuration fact.
-- **Reproduced:** focused tests or disposable probes executed during this audit.
-- **Historical:** results recorded by earlier work, not independently rerun here.
-- **Unverified:** a runtime/device/operational outcome requiring more validation.
+The original audit constraints remain: no production/test edits, dependency
+installation/upgrades, broad fixes or automatic full suite. Only the three audit
+Markdown deliverables were edited. A fresh build and selected existing browser
+tests materially checked the new user flows. Generated `dist/` and ignored test
+outputs were refreshed. No deployment, performance benchmark or fresh advisory
+registry query was performed. Missing tests are not proof of broken behavior.
 
-Missing coverage alone is never treated as proof of broken behavior. Existing
-documents are dated evidence: for example, the old modernization plan's proposed
-undo/redo is now implemented, while the menu refinement's historical statement
-that it introduced no dark mode does not describe today's theme support.
+## Change and closure register
 
-## Architecture and maintainability assessment
+“Closed” below applies to the identified scoped defect, not every possible related
+workflow. “Pending acceptance” does not mean the user has already accepted it.
 
-| Area               | Evidence and assessment                                                                                                                                                                                                                                                                                           |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Actual stack       | `package.json`: vanilla JavaScript, Three.js `0.186.1`, legacy alias `0.116.1`, Bootstrap `5.3.8`, Popper `2.11.8`, GSAP `3.15.0`; Vite/Vitest/Playwright/ESLint/Prettier. Versions are repository facts, not claims of current latest releases.                                                                  |
-| Composition        | `src/main.js` exports one app from `src/app/createApp.js`; services receive collaborators explicitly. There is no React lifecycle, hook or reconciliation layer to audit.                                                                                                                                         |
-| State authority    | `src/state/objectStore.js` owns membership; live Three transforms are authoritative. Snapshot records, UI drafts and geometry caches are derived data, not a competing scene-state store. Preserve this boundary.                                                                                                 |
-| Mutations          | DOM adapters read forms; actions validate and commit. `actions.restoreRecords` stages loads before replacement and releases failed/stale objects. `state.invalidate()` provides generation-based cancellation.                                                                                                    |
-| History            | `src/state/history.js` retains instance identities and bounded before/after values, prepares fallible resize geometry before restoring and coalesces gestures. Raw membership changes invalidate history. One history serves imports and built-ins.                                                               |
-| Resource ownership | Catalog loader shares immutable geometry/textures but clones materials/skeletons; imported registry shares static immutable resources with leases. `resources.js` deduplicates disposal and closes ImageBitmaps. History deliberately keeps detached instances alive. No reproduced leak found in reviewed paths. |
-| Renderer lifecycle | Demand scheduler, visibility suspension, resize observer, camera-only versus scene invalidation and explicit teardown are substantial strengths. `createScene` creates one WebGL renderer; panel/theme edits preserve it.                                                                                         |
-| UI state           | Selection subscriptions, history notifications and rendered-frame reads synchronize fields. Focused drafts preserve text/caret and reject stale edits. Browser tests exercise camera and layout stability. A renderer-frame-driven UI read is still work on every active frame; measure before replacing it.      |
-| Complexity         | Long catalog files are declarative data, not reasons to split. Behavioral complexity is concentrated in snapping gesture coordination, numeric/spacing draft adapters and the restricted importer. Those boundaries have meaningful tests. Avoid a new generic event bus/state framework.                         |
-| Type safety        | No TypeScript/compiler/typecheck script. Runtime guards protect record, URL, numeric and imported-file boundaries; internal contracts are informal JavaScript. Incremental JSDoc/checkJs is a reasonable proposal, not a reason to rewrite.                                                                       |
-| Engine coupling    | `src/scene/appearance.js` modifies a Three shader chunk by matching source text. `src/models/importLoader.js` wraps GLTFLoader parser methods for validated resource assembly. Pinned versions limit drift, but upgrades require focused compatibility/cleanup/visual tests.                                      |
-| Duplication        | Old/mobile planners duplicate rendering, input and serialization behavior in HTML. Modern fixes do not automatically reach them. Bootstrap 5 JS coexists with retained older CSS/compatibility rules. Treat legacy retirement/migration as explicit work.                                                         |
-| Startup failure    | Feedback is created after renderer construction; a constructor failure escapes `createApp` before normal feedback/cleanup registration. Context-loss handling is not owned by the app. See A-006.                                                                                                                 |
+| ID    | Previous priority | Current disposition                                     | Evidence and remaining boundary                                                                                                                                                                                                                                                                                                                                              |
+| ----- | ----------------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A-001 | P0                | **Closed for bounded shared-input validation**          | `8134592`; `src/legacy/share-setup.js` validates length/count/shape/finite vectors/IDs before either inline planner mutates. Fresh `legacy-planners.test.js` covers both delimiters, truncated inputs, malformed query keys and preservation of scene/selection/height. The old `[ ` hang no longer reproduces in these tests. Async asset failure remains separate (A-020). |
+| A-002 | P0                | **Open**                                                | New `RELEASE_ASSET_PROVENANCE.md` inventories shipped groups but explicitly withholds authorization pending evidence/owner decisions.                                                                                                                                                                                                                                        |
+| A-003 | P1                | **Closed for explicit local save/open UI**              | `0f8a676`; `projectsDialog.js` binds named save/list/open/overwrite/delete with confirmations and inline errors. Fresh browser tests cover catalog/imported reload and quota/invalid-open rollback; Share now explains the local-project path in its own dialog. Autosave/export/relink are not implied.                                                                     |
+| A-004 | P1                | **Closed**                                              | `bdf9855`; shared `requireCapacity` in `actions.js` checks modern add/import at commit. Fresh regressions cover 500/501 objects, racing adds, replacements at capacity, restores and release on failure. Capacity is not a performance guarantee.                                                                                                                            |
+| A-005 | P1                | **Closed**                                              | `01fc1f5`; monotonically increasing desk-request token gives latest valid intent priority, plus generation/target checks and stale release. Fresh tests cover both load orders, latest failure, superseded failure, invalid requests, undo, delete and capacity.                                                                                                             |
+| A-006 | P1                | **Closed for tested failure paths**                     | `661b19c`, `cb9a793`; guarded app/scene initialization and reverse cleanup, accessible fallback, loss suspension and recovery after a valid rendered frame. All nine graphics-failure browser tests passed. Physical GPU recovery remains unverified.                                                                                                                        |
+| A-007 | P1                | **Open**                                                | Focused checks now pass, but no current full `npm run check` or hosted CI result was established. Block 03 and packaging checks are explicitly scoped.                                                                                                                                                                                                                       |
+| A-008 | P1                | **Closed for inherited tracking/support configuration** | `ddc8dbe`; `pageSetup.js` removed, current HTML/source scan finds none of the old analytics IDs/loader calls, upstream support links or `tag=` parameters checked. About/contact now describe the fork while preserving attribution. No deployed-network claim.                                                                                                              |
+| A-009 | P1                | **Mitigated; owner acceptance pending**                 | `8861c61`; hash-guarded whitespace backport in both canonical legacy engine files, same dev/build path. Fresh security/build tests pass. Original installed/vendor r116 and version-based advisory remain; release-owner decision/maintainer/follow-up not recorded.                                                                                                         |
+| A-010 | P1                | **Mitigated; compatibility acceptance pending**         | Missing `drawerDesk` now gives an explicit modern error and is rejected before legacy mutation. Fresh tests verify preservation. The original asset is still absent; `V1_RELEASE_SCOPE.md` asks owner to accept that exact historical-link limit or restore it.                                                                                                              |
+| A-011 | P1                | **Closed**                                              | `cb9a793`; numerical positions/dimensions and spacing now follow CM/IN. Fresh browser unit-switch tests verify no transform drift. Unfinished inspector/spacing drafts intentionally cancel on switching; this is the current explicit contract.                                                                                                                             |
+| A-012 | P2                | **Open candidate/policy decision**                      | Monitor diagonals still convert with global measurement text; no always-inch exception. Existing measurement tests expect that conversion. Not an approved promise retroactively treated as a defect.                                                                                                                                                                        |
+| A-013 | P1                | **Partially addressed; scope/review pending**           | `sceneObjectList.js` adds keyboard selection and deselection; fresh browser test passed. Mobile alert removed. No scene hierarchy/spatial descriptions or screen-reader/real-device acceptance; scope document records limits rather than granting acceptance.                                                                                                               |
+| A-014 | P2                | **Open, impact unmeasured**                             | Aggregate active/history memory and main-thread/gesture work remain; no new benchmark or demonstrated leak.                                                                                                                                                                                                                                                                  |
+| A-015 | P1                | **Local package verified; hosting pending**             | Fresh build produces 463 files / 1,214,206,675 bytes. Packaging record includes representative root/subpath checks. No selected capacity-compatible host, staging URL, production headers or promotion evidence.                                                                                                                                                             |
+| A-016 | P2                | **Open**                                                | Linux CI still skips macOS baseline comparison or captures without comparing. Functional tests are not pixel approval.                                                                                                                                                                                                                                                       |
+| A-017 | P2                | **Open**                                                | JavaScript contracts, shader text replacement and loader-parser integration remain; new legacy backport adds another deliberate pinned-source upgrade boundary.                                                                                                                                                                                                              |
+| A-018 | P2                | **Closed for identified product/contributor copy**      | Welcome/tutorial now describe v1, units and local projects; questionable MX Master copy removed; README product-authoring guidance points to generated presentation cards. This is not certification of every product specification.                                                                                                                                         |
+| A-019 | P3                | **Partially addressed by this rerun**                   | Three principal docs now describe HEAD. Older phase/import documents remain dated or stale; see residual documentation finding below.                                                                                                                                                                                                                                        |
 
-There is no justification in the inspected code for a React/TypeScript rewrite,
-renderer migration or state library as a v1 stabilization prerequisite.
+The prior audit's three functional probes are now represented by permanent
+regression tests. They were not rerun as deliberately failing probes against old
+code. The security test separately reproduces the unpatched vendor-library defect
+inside a bounded child process; that expected assertion is a passing regression,
+not a failure in the generated patched distribution.
 
-## Findings and prioritization
+## Architecture and code quality
 
-Complexity: **S** = localized change/verification; **M** = several boundaries or
-workflow work; **L** = broad migration, external evidence collection or substantial
-product work. These are relative estimates, not delivery commitments.
+| Area                     | Current assessment                                                                                                                                                                                                                                                                                                   |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Stack                    | Vanilla JavaScript ES modules, modern Three.js 0.186.1 plus legacy 0.116.1 alias, Bootstrap/Popper and GSAP; Vite, Vitest, Playwright, ESLint and Prettier. No React, hooks, TypeScript/compiler or state framework. Pinned repository versions are not assertions of latest upstream releases.                      |
+| State and transactions   | Store owns membership, live Three transforms own scene values, actions own mutations. History stores bounded checkpoints/retained identities, not a separate live scene-state system. New guards extend this design instead of introducing parallel state.                                                           |
+| Boundaries               | Catalog/configuration and record validation stay independent of DOM/renderer. Projects dialog and object list are DOM adapters over existing services. `currentName` is dialog bookkeeping, not a durable project/dirty-state model.                                                                                 |
+| Startup/cleanup          | Resources/services now register reverse cleanup progressively; partial failures release prior owners. Main entry presents readable failure state. Tests verify representative injected failures, not every potential mid-binder exception.                                                                           |
+| Resource lifetime        | Immutable cached geometry/textures, independent catalog materials/skeletons, imported asset leases and exact release remain. History retains detached instances by design. No new leak established by this review.                                                                                                   |
+| Rendering                | Idle/visibility scheduling, DPR cap 2, scene-vs-camera invalidation and renderer identity are preserved. Context loss now suspends scheduling across visibility changes and restoration waits for a valid frame. Hardware recovery is still unverified.                                                              |
+| UI synchronization       | Numerical/spacing UI reads live values, guards stale drafts and uses canonical inches. Unit-switch policy intentionally discards unfinished inspector/spacing drafts; catalog draft conversion has its own preservation policy. Object-list membership follows store events.                                         |
+| Complexity               | `createApp.js` and `createScene.js` grew cleanup/error paths; numeric panel grew unit/draft coordination; project dialog adds async storage/confirmation state. These are useful boundaries, but focused tests and explicit contracts matter more than speculative splitting. Long catalog files remain declarative. |
+| Type safety and coupling | Runtime boundary validators are strong; internal contracts are informal JS. Shader chunk text matching, GLTFLoader parser wrapping and whole-file hash guarded r116 patching require focused upgrade checks. Incremental JSDoc/checkJs is sensible; a framework/renderer rewrite is not justified.                   |
+| Legacy duplication       | Bounded input validation now protects both inline parsers. Legacy loading/disposal/rendering remain independent; modern transactional restore and demand rendering were not backported wholesale. Bootstrap compatibility CSS remains an intentional transition.                                                     |
 
-### P0 — release blockers
+## Remaining findings and release actions
 
-#### A-001 — Published legacy parsers can hang on malformed shared input (M)
+Priority meanings remain P0 blocker, P1 important unless explicitly accepted,
+P2 normally deferrable, P3 optional cleanup. S/M/L express relative complexity,
+not time commitments. Resolved findings above keep their IDs for traceability.
 
-- **Evidence: Reproduced.** `legacy/pages/mainAppMobile.html`,
-  `parseShareableString` at line 3536, and `legacy/pages/mainAppOld.html` at line
-  3605 loop until `]` without checking end-of-string. Their `index > 10000`
-  checks are after the loop. `loadCustomSetup` passes the URL parameter directly.
-  `scripts/site-layout.js` and `scripts/legacy-site.js` still publish both routes.
-- **Trigger/result:** extract each actual parser into a Node VM, stub only
-  `THREE.Vector3`, selection/reset and console, call `parseShareableString('[ ')`.
-  Both hit `ERR_SCRIPT_EXECUTION_TIMEOUT` under a 100 ms execution limit. The
-  extracted loop has no termination path after input exhaustion. This safely
-  establishes the parser defect without hanging a live browser.
-- **Impact:** a malformed link can lock the page's main thread; the parser also
-  clears the existing scene before validating input. The modern bounded codec is
-  unaffected, but it does not protect these published routes.
-- **Resolution:** add bounded validation before legacy mutation, preferably
-  reusing the modern compatibility codec through a deliberate adapter. Preserve
-  historical route and delimiter behavior. Add timeout/rollback regressions for
-  truncated, oversized and malformed links. Route removal is not authorized by
-  this audit and would require a separate compatibility decision.
-- **Release condition:** both retained routes reject malformed inputs promptly
-  without scene destruction, with valid historical-link fixtures still passing.
+### A-002 — Publication evidence and authorization (P0, L)
 
-#### A-002 — Publication provenance is incomplete (L)
+**Source:** `THIRD_PARTY_NOTICES.md` and `docs/RELEASE_ASSET_PROVENANCE.md`.
+The ledger identifies inherited application/design rights, many models/textures,
+font distributions and imagery without sufficient per-file authorization. Some
+newer named models/icons have specific evidence; that does not clear the remainder.
 
-- **Evidence: Confirmed source.** `THIRD_PARTY_NOTICES.md` records missing blanket
-  application-license evidence and incomplete provenance for inherited models,
-  textures, template imagery and icon/font assets. Newer model entries do not
-  clear the entire inherited collection. `copySite` publishes broad asset mounts.
-- **Impact:** there is no complete evidence-based authorization ledger for the
-  exact proposed public release. Technical success cannot close this gate.
-- **Resolution:** release owner inventories the distributed files and records
-  acquisition/permission, exact license, required notices and modifications;
-  obtain appropriate review and replace unresolved material when needed. Preserve
-  originals and historical compatibility while preparing cleared alternatives.
-- **Release condition:** an accountable publication decision and complete rights
-  evidence for what ships. This is a repository-evidence gate, not a legal finding
-  about ownership or infringement.
+**Impact:** the exact public distribution still lacks an accountable publication
+basis. **Resolution:** obtain/record source, creator, permission/license, notices
+and modifications for shipped content, or approve cleared alternatives/exclusions
+with compatibility review. Do not infer licenses or silently remove originals.
+**Release condition:** owner-approved file set with sufficient rights evidence;
+this audit offers no legal ownership/infringement conclusion.
 
-### P1 — resolve before v1 or record explicit acceptance
+### A-007 — Full release-candidate verification (P1, M)
 
-| ID / complexity                                                                | Problem, evidence and user impact                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | Proposed resolution and release acceptance                                                                                                                                                                                                                                                                                                                                                                          |
-| ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **A-003 / M — Import persistence is not an end-user workflow**                 | **Confirmed source.** `src/projects/localProjects.js` implements save/open/list/delete, but `src/app/createApp.js` returns these services without a project UI. `src/ui/bindPlannerUI.js` invokes `sharing.createLink()`; `src/sharing/createSharing.js` rejects imported records. `mainApp.html` tells users local saves can reopen, but supplies no way to do so. The error is sent to workspace feedback while the Share modal opens with an empty field. Imports can become significant unsaved work. | Before advertising persistent imported scenes, expose a minimal explicit Save/Open project flow and useful inline Share error/recovery. A narrower v1 may explicitly label imports session-only and remove implications of accessible saving; record this acceptance. Rich recovery/export can follow in V2-002/V2-003. Verify import → save → reload → reopen through UI, plus quota failure retaining prior save. |
-| **A-004 / S — Catalog capacity exceeds persistence capacity**                  | **Reproduced.** `src/state/actions.js:add` validates one record, but never caps total membership. `addImported` does check the count. `legacyCodec.js` and `projectRecords.js` reject more than 500 records. Probe: add 501 `defaultMouse` instances with lightweight factory groups; all commit, then `sharing.createLink()` throws `Invalid setup: too many objects`. This proves action/codec mismatch, not real-GPU performance at 501 meshes.                                                        | Enforce one capacity policy at commit across add/import/duplicate/restore, with replacement permitted at capacity and pending-load races covered. Show feedback before users create an unsaveable scene. A conscious small-scene v1 limitation needs explicit acceptance, not a claim the boundary is already enforced.                                                                                             |
-| **A-005 / M — Concurrent desk creation violates the single-desk model**        | **Reproduced.** `actions.add` captures the current desk before awaiting load. If none exists, two requests capture no target and both commit. Probe: `Promise.all([add('modernDesk'), add('standingDesk')])` leaves both desks and one shared `deskOffset` (`-0.62`). `bindPlannerUI.js` disables only the same card, so it does not serialize desk cards. Possible after deleting the desk or during initial loading.                                                                                    | Serialize desk intent or revalidate a desk-specific request/version at commit; preserve failed-replacement rollback and dispose superseded loads. Test both completion orders, empty/initial scenes, failure and undo. Define latest-intent behavior rather than whichever request happens to finish first.                                                                                                         |
-| **A-006 / S–M — Renderer startup failure has no usable fallback**              | **Confirmed source; browser outcome unverified.** `createScene.js` constructs `WebGLRenderer` synchronously; `createApp.js` creates feedback afterward; `main.js` has no catch. HTML canvas fallback text does not handle a failed WebGL context in a canvas-capable browser. There is no app context-loss/recovery UI.                                                                                                                                                                                   | Catch unsupported/failed startup, release partially initialized services and show a readable retry/support message. Verify disabled WebGL2 and simulated context loss/restoration without asserting that Three's internal restoration always fails. At minimum define/retest the supported desktop-WebGL2 contract.                                                                                                 |
-| **A-007 / M — Clean release-candidate verification is still required**         | **Historical + Unverified.** `docs/CUSTOM_MODEL_IMPORT_REVIEW.md` records 222 unit passes, successful build and 111/114 browser passes followed by three passing reruns, but explicitly says the aggregate command exited nonzero. This audit ran only 74 selected units. No current hosted CI result, clean-install reproducibility or release browser run was inspected.                                                                                                                                | On the release candidate, run the repository checks under Node 24.22.1 with the lockfile, capture one complete result and investigate repeatable timeouts. Review hosted Linux CI and supported-device smoke checks. Earlier passing reruns are valuable evidence but do not equal a green final aggregate run.                                                                                                     |
-| **A-008 / S–M — Fork ownership and external-service configuration unresolved** | **Confirmed source.** `index.html`, `mainApp.html` and `src/app/pageSetup.js` retain `UA-172455339-1`; homepage/contact/footer links still lead to upstream email/social/repository destinations. Browser tests block external requests. No inference is made that the analytics service currently accepts data.                                                                                                                                                                                          | Make an explicit owner-approved analytics/contact/attribution decision; test the actual allowed production network behavior and publish accurate disclosures/support links. Preserve required creator attribution separately from fork support destinations.                                                                                                                                                        |
-| **A-009 / M–L — Shipped legacy engine advisory remains open**                  | **Historical advisory + confirmed pinned package.** `package.json` keeps `three-legacy@0.116.1`; build maps it to classic routes. `docs/DEPENDENCIES.md` records high-severity GHSA-fq6p-x6j3-cmmq and an intentionally failing audit. This task did not refresh npm advisories or establish exploitability.                                                                                                                                                                                              | Refresh the dependency/security scan at release, document exposure and accountable acceptance if retained; upgrade/adapt legacy routes with compatibility tests. Do not suppress the advisory or substitute the modern engine blindly. A-001 is a separate application parser bug, not this advisory.                                                                                                               |
-| **A-010 / S–M — Missing historical drawerDesk asset**                          | **Confirmed source/filesystem.** `products.drawerDesk.modelPath` maps through `siteSourcePath()` to absent `public/models/desks/regular_desk_1.glb`; only this declared model path was missing in the current probe. `tests/unit/catalog.test.js` allows the exception. It is hidden from the visible catalog, but older links can fail.                                                                                                                                                                  | Recover the authorized original or define an explicit compatibility fallback preserving intended dimensions/meaning. Alternatively accept the exact unsupported historical ID in release notes. Do not substitute a differently sized product silently.                                                                                                                                                             |
-| **A-011 / M — Global measurement preference is incomplete**                    | **Confirmed source/intended local contract.** `measurementUI.js` and annotations follow CM/IN; `numericalTransformPanel.js` hard-codes cm reads/writes/labels, and `preciseSpacingPanel.js` hard-codes cm. Help explicitly documents that choice. This is a product consistency gap, not evidence of conversion drift.                                                                                                                                                                                    | Prefer sharing the measurement preference while preserving canonical drafts/positions, exact spacing and degree rotations. If deferred, label the scope of the selector and accept the cm-only inspector limitation explicitly. Validate repeated switching while editing, undo/redo and serialization.                                                                                                             |
-| **A-013 / M — Keyboard-only scene access remains incomplete**                  | **Confirmed source; assistive-technology outcome unverified.** `selection.js`/`pointer.js` select existing objects by raycast, with no DOM scene list. Numeric controls improve editing after selection, but do not provide a complete object-navigation workflow. Responsive focus and shortcut coverage is substantial. `pageSetup.js` also retains a desktop-only alert despite touch-oriented help.                                                                                                   | Define v1 accessibility/device scope and disclose limitations; preferably provide an accessible object list with select/deselect/delete and visible focus. Perform keyboard/screen-reader review and reconcile mobile messaging. A full compliance claim is not supported by current tests.                                                                                                                         |
-| **A-015 / M — Hosting/package release has not been demonstrated**              | **Historical + Unverified.** `scripts/site-layout.js` copies originals and legacy collections; `README.md` and prior audit report a distribution exceeding 1 GB. No fresh build-size measurement or live hosting check here. CI verifies but does not deploy.                                                                                                                                                                                                                                             | Build the release package, measure its actual size, confirm chosen-host limits and validate root/subpath assets, compression/cache headers and share links on fork staging. Publish only `dist/`; do not restore upstream CNAME. Any asset exclusions require reference/sidecar/rights review.                                                                                                                      |
+**Evidence:** fresh targeted checks pass, but `.github/workflows/ci.yml` was only
+inspected locally; no current hosted run/full aggregate was verified. The earlier
+full browser run in `CUSTOM_MODEL_IMPORT_REVIEW.md` had timeouts and passing reruns;
+`V1_BLOCK03_QA.md` explicitly did not run the full suite. Its then-uncommitted-work
+warning is historical: the unit/graphics changes are now committed in `cb9a793`.
 
-### P2 — improvements normally deferred to v2
+**Impact:** regressions outside selected paths are not ruled out. **Resolution:**
+run the repository's pinned clean-install release workflow, full lint/format/unit/
+production e2e checks and inspect the hosted result. Investigate recurring timeouts
+without hiding failures or refreshing visual baselines blindly. Record exact
+candidate commit, platform, outputs and accepted exceptions.
 
-| ID / complexity                                                                          | Problem, evidence and user impact                                                                                                                                                                                                                                                                                                                                                                                           | Proposed resolution and verification                                                                                                                                                                                                                                  |
-| ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **A-012 / S–M — Monitor diagonal policy absent**                                         | **Confirmed source.** `catalogRenderer.js` marks every option as measurement text; `measurementUI.js` converts it generically. `tests/e2e/measurements.spec.js` explicitly expects `31.5"` to become `80.01 cm`. No always-inch monitor exception exists, despite the investigation target. Product IDs are preserved.                                                                                                      | Decide the product policy explicitly, then distinguish nominal inch diagonals from physical W/D/H and other measurements. Update search, inspector copy and tests together (V2-001). Do not classify a previously unapproved exception as a broken delivered promise. |
-| **A-014 / M–L — Aggregate resource and interaction cost unbounded by per-asset limits**  | **Confirmed design; performance impact Unverified.** `history.js` captures all objects for each edit and retains instances up to 100 entries; `modelLoader.js` limits only idle templates. `importLoader.js` limits each asset but parses on the main thread. `interactions/snapping.js` scans structural signatures; surface preparation expands real vertices, and numeric/spacing adapters read on active render frames. | Benchmark representative many-object scenes, unique assets and sustained edits on real hardware, then add aggregate budgets/warnings and targeted optimizations. Avoid claiming a leak or a speedup without measurements (V2-005/V2-006).                             |
-| **A-016 / M — Linux CI is not pixel-regression approval**                                | **Confirmed source.** `responsive.spec.js` explicitly skips its macOS pixel test elsewhere; `theme.spec.js` captures screenshots without comparing on non-darwin. `.github/workflows/ci.yml` runs Ubuntu. This avoids missing-baseline failures, but a green Linux run cannot certify appearance.                                                                                                                           | Add approved Linux baselines or a macOS visual job, with stable browser/fonts and deliberate image review. Keep geometry/interaction checks on Linux; do not loosen assertions to get green results.                                                                  |
-| **A-017 / M — Internal contracts and engine-extension coupling need upgrade protection** | **Confirmed source.** No static typecheck; `appearance.js` string-replaces shader code and `importLoader.js` wraps parser methods. A dependency upgrade could bypass assumptions without a helpful type/compiler failure.                                                                                                                                                                                                   | Add incremental JSDoc/checkJs at service/record boundaries and focused shader/import contract tests when upgrading. Retain the current renderer and state ownership unless a measured need justifies a change (V2-011).                                               |
-| **A-018 / S — Product/release copy is inconsistent**                                     | **Confirmed source.** `mainApp.html` welcome says Update 1.03, tutorial specifies inches, and `presentation.js` retains an implausible MX Master width that `selectionPanel.js` explicitly suppresses in the inspector. `README.md` still tells authors to add cards directly to HTML although cards are generated from presentation data.                                                                                  | Align release/help/contributor copy with actual behavior and validate product specifications before presenting them as authoritative. Keep historical notes dated; do not silently rewrite old validation results.                                                    |
+### A-009 — Legacy advisory mitigation and ownership (P1, M)
 
-### P3 — optional cleanup
+**Fresh + source:** `scripts/legacy-three-security.js` validates whole-source
+hashes and exactly one match for four replacements, then patches both engine URLs
+through `scripts/legacy-site.js`. The fresh bounded security/semantic tests and
+build tests pass. This is a concrete mitigation, not an unmodified vulnerable
+runtime simply being declared safe.
 
-| ID / complexity                                                           | Problem, evidence and user impact                                                                                                                                                                             | Proposed resolution and verification                                                                                                                                                   |
-| ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **A-019 / S — Reference documentation is scattered across phase records** | **Confirmed source.** `docs/MODERNIZATION_PLAN.md`, UI design docs and prior engineering/QA records mix past proposals with later updates. Readers can misinterpret old checklists as current feature status. | Use this inventory/audit as the dated current baseline and add an index/archive convention in later documentation work. Preserve useful history rather than deleting earlier evidence. |
+**Residual:** npm/vendor originals remain r116; the recorded version advisory is
+unsuppressed. A raw-checkout deployment or direct import of original files bypasses
+the protected path. No new advisory scan or exhaustive consumer audit here.
+**Resolution:** record acceptance of the narrow backport, an accountable maintainer,
+upgrade follow-up and the requirement to publish fresh `dist/` and replace cached
+engine URLs. `LEGACY_SECURITY_REVIEW.md` explicitly says acceptance is pending.
+Do not treat passing tests as the owner's security decision.
 
-## Critical-workflow conclusions
+### A-010 — Missing historical Drawer Desk (P1, S–M)
 
-| Workflow            | Established behavior                                                                                                                                          | Remaining qualification                                                                                                                          |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Add/replace/delete  | Captured replacement target, staging, failed-load preservation and stale release have focused passing coverage. Removal uses shared history.                  | A-004 capacity and A-005 concurrent empty-scene desks. Authored Y/rotation replacement semantics are intentional.                                |
-| Numeric edit/resize | Validates a complete candidate before mutation; exact canonical transforms, read-only capability guards, primitive resize ownership and rollback are covered. | Arbitrary catalog resizing/import scale UI is absent; cm-only UI is A-011.                                                                       |
-| Selection/camera    | Nested root selection, locked desk inspection and accessory priority; camera/renderer identity stability have existing coverage.                              | Empty clicks retain selection; no multiselect/scene list. Browser evidence not rerun here.                                                       |
-| History             | Mixed edits, bounded retention, discarded redo release, rollback and stale load cancellation passed focused tests.                                            | Camera/preferences not undoable; history is not persisted; memory is entry-count bounded, not byte bounded.                                      |
-| Snapping            | Grid, magnetic and surface strategies compose through one adapter; Alt, gesture cancellation and exact numeric bypass have extensive existing tests.          | No general physics/collision/stacking. Surface support uses contact center, allowing overhang; real-hardware interaction performance unverified. |
-| Units               | Canonical inches, cm conversion at UI boundaries and draft preservation protect scene dimensions; numeric no-op tests passed.                                 | Monitor inch exception absent; numeric/spacing preference mismatch is intentional but incomplete product behavior.                               |
-| Save/restore/import | Modern codec rejects malformed records; project imports have guarded loads, missing placeholders and atomic storage services.                                 | Most project/recovery tests call APIs directly; end-user persistence UI is missing. Legacy parsers remain separately broken.                     |
-| Keyboard/dialogs    | Native input undo, composition guards, workspace edit scoping and modal isolation are implemented and tested.                                                 | Full non-pointer scene navigation and assistive-technology acceptance remain open.                                                               |
+**Source + fresh tests:** the file `public/models/desks/regular_desk_1.glb` remains
+missing. `modelLoader.js` reports it explicitly; the legacy validator rejects the
+ID before scene mutation; modern staged restore preserves the previous scene.
 
-## Performance evidence and limits
+**Impact:** the exact historical ID still cannot be restored, although failure is
+now safe and clearer. **Resolution:** restore the authorized original and validate
+its dimensions/appearance or explicitly accept/document the unsupported ID for v1.
+Do not substitute a differently sized model or interpret a scope note as approval.
 
-No benchmark was run and no new speedup, FPS, startup time, VRAM use or maximum
-scene-size guarantee is claimed. Historical `docs/PERFORMANCE.md` and raw
-`docs/performance/baseline.json`, `after.json`, `baseline-vs-after.json` report
-earlier optimization work, including five startup GLBs shrinking from 29,054,820
-to 14,606,836 bytes and demand rendering eliminating the measured idle work.
-Those artifacts predate recent editor/import features and do not certify HEAD's
-large-scene performance. Model bytes are not decoded GPU memory.
+### A-013 — Accessibility/device scope after keyboard selection (P1, M)
 
-Current source retains useful safeguards: DPR cap 2, explicit shadow invalidation,
-hidden-tab suspension, cached bounds/resources, import byte/geometry/texture
-budgets and exact cleanup. The 4096² shadow map, detailed optional assets,
-main-thread parsing, all-object history snapshots and support-geometry preparation
-are investigation targets. Optimize only after the documented harness and
-representative hardware workloads identify the actual bottleneck.
+**Fresh + source:** `sceneObjectList.js` exposes named pressed-state buttons and
+deselection; browser selection/membership regression passed. Numerical editing,
+removal and history now have an accessible selection entry. Desktop-only mobile
+alert is gone. **Remaining:** no spatial/hierarchy descriptions, screen-reader
+acceptance, physical mobile, Safari/Firefox or hardware-GPU certification.
+
+**Impact:** basic keyboard capability is improved, but broad accessibility/device
+claims remain unsupported. **Resolution:** perform scoped assistive/device review
+or obtain explicit acceptance of the documented Chromium/WebGL2 and flat-list
+limits in `V1_RELEASE_SCOPE.md`. No complete compliance claim is warranted.
+
+### A-015 — Host capacity, staging and artifact identity (P1, M)
+
+**Fresh:** build passes with **463 files / 1,214,206,675 bytes (1,157.96 MiB)**,
+including originals and historical collections. `RELEASE_PACKAGING.md` documents
+representative local root/subpath behavior, not a configured deployment. This audit
+also exercises `/DeskSpacing.com/` through the selected browser tests.
+
+**Impact:** local success does not establish capacity, cache/MIME/compression or
+live share behavior on the eventual host. **Resolution:** choose a host that
+accepts the exact package, or approve carefully reviewed reductions; stage the
+same cleared artifact and verify live paths, notices, engine cache replacement,
+headers and sharing. Publish only `dist/`, with no upstream CNAME.
+
+Fresh tree SHA-256: `c24e82c2f30b5ea554baf5ea63419838d17e0994dd6e63956c24cc30ef6f37d2`
+using the packaging document's path/NUL/file-hash/LF algorithm. Both pre-existing
+output and this rebuild had that fingerprint. It differs from the recorded
+`b55a405c...` despite matching file count/size; the historical discrepancy was not
+explained here. Use the newly measured fingerprint for these test results and
+reconcile the package record before promotion. No provider-limit claim was freshly
+researched during this rerun; inspect the chosen provider's current terms/limits.
+
+### Deferred findings
+
+| ID / priority / complexity                                                        | Current evidence, impact and proposed resolution                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **A-012 / P2 / S–M — Monitor diagonal policy**                                    | `catalogRenderer.js`, `measurementUI.js` and E/measurements still use generic conversion, including nominal monitor diagonals. Decide always-inch versus globally converted presentation explicitly; distinguish screen diagonal from physical model W/D/H and update search/copy/tests together. V2-001 now contains this remaining decision, not already-delivered unit controls.                                                                                                                                         |
+| **A-014 / P2 / M–L — Aggregate resources/performance**                            | `history.js` snapshots all objects and retains assets for up to 100 entries; idle cache excludes active/history memory; importer parses on main thread; snapping prepares real geometry/signatures and UI reads on active frames. Source-level concerns, not measured regressions/leaks. Run documented workloads on real hardware before budgets/optimization (V2-005/V2-006).                                                                                                                                             |
+| **A-016 / P2 / M — Visual CI coverage**                                           | `responsive.spec.js` skips its macOS pixel test elsewhere; `theme.spec.js` only captures non-darwin screenshots. Ubuntu CI does not compare approved pixels. Add reviewed Linux baselines or a macOS visual job; retain functional assertions. No fresh visual comparison in this audit.                                                                                                                                                                                                                                    |
+| **A-017 / P2 / M — Informal contracts/engine coupling**                           | No compiler/static typecheck; renderer shader source matching, loader parser wrapping and new legacy whole-file patch guards need explicit compatibility ownership. Add focused contract/upgrade tests and optional JSDoc/checkJs without a second scene store or speculative rewrite.                                                                                                                                                                                                                                      |
+| **A-019 / P3 / S — Stale phase/API documentation**                                | README import paragraph still directs local saving through the API; `CUSTOM_MODEL_IMPORTS.md` still calls project management API-only; Block 03's uncommitted warning is historical. This rerun updates only the requested three docs. Later refresh current usage guidance to More → Projects and label old QA records as dated evidence without rewriting their past results.                                                                                                                                             |
+| **A-020 / P2 / M — Legacy async restore still lacks modern transactional parity** | `parseShareableString` now validates before reset, then clears and starts legacy `addDefaultPosRot`/primitive loads without staging/awaiting all resources. The repaired malformed-input boundary does not promise rollback on a valid record whose asset fetch later fails. User may get a partial legacy scene; native browser failure reproduction not run here. Add focused legacy failure/retry/rollback coverage and deliberate service convergence. This is retained design debt, not evidence A-001 remains broken. |
+| **A-021 / P2 / S–M — Historical/demo packaging defects and extras**               | `public/models/3d/scene.gltf` declares relative `scene.bin` and `textures/Desk_Diffuse_baseColor.png`; those paths are missing under the `3d/` mount. Main catalog is unaffected; direct historical demo load can fail. Ledger also identifies `.DS_Store`/authoring files in output. Review references, sidecars, historical URL promises and rights before repair/exclusion. Do not bulk-delete model duplicates.                                                                                                         |
+
+## Functional, UX and performance assessment
+
+| Workflow                       | Result and limits                                                                                                                                                                                                                                                                                                                       |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Add/replace/delete             | Captured target/placement and failure rollback remain. Capacity and latest-desk checks now cover original races. Catalog models retain authored positioning; no generic support constraints. Replacing at capacity is supported.                                                                                                        |
+| Numeric editing and dimensions | Position/dimensions/clearance follow selected CM/IN; rotations remain degrees. Canonical scene values and history survive switching. Unfinished numeric/spacing drafts cancel explicitly; catalog drafts preserve canonical entries. Monitor policy remains separate. Catalog GLB resizing still read-only; import scaling is API-only. |
+| Selection and camera           | Existing raycast/root/locked-desk behavior plus flat keyboard list; same live renderer/camera. Floors are now selectable through list, even though excluded from picking. No hierarchy, multiselect or frame-selected.                                                                                                                  |
+| Undo/redo                      | Shared bounded history covers add/delete/replace/resize/spacing/import/restore. Scene objects are retained, not cloned into an independent state model. Camera/preferences/project-file deletion are outside scene history; history is session-only.                                                                                    |
+| Snapping                       | Grid, magnetic and desk/floor surface resolver unchanged. Existing tests cover precedence, Alt, cancellation and exact numeric bypass. Not collision/physics/arbitrary stacking. No fresh snapping-specific browser suite in this rerun.                                                                                                |
+| Projects and sharing           | Visible named local save/open/overwrite/delete, modal confirmation, quota/invalid-restore protection and inline sharing errors verified. Missing assets show placeholders; relink/retry remains API-only. No autosave, dirty-state indicator, portable export or cloud sync.                                                            |
+| Graphics failures              | Readable focusable fallback, reverse initialization cleanup and context-loss suspension tested through injected failures/events. Reload is not recovery of unsaved work; physical GPU failures remain unverified.                                                                                                                       |
+| UI/theme/responsiveness        | Modern shared tokens/disclosures/dialogs remain; project panel and object list extend them. Current units/help/support messaging improved. Full theme baselines, narrow device matrix and visual appearance were not rerun.                                                                                                             |
+| Build/package                  | Fresh build succeeds with notices and hash-guarded engine backport; relative-path browser tests pass. Distribution size and rights/host requirements remain operational gates.                                                                                                                                                          |
+
+No new benchmark, startup/FPS speedup, physical VRAM result or large-scene guarantee
+is claimed. Fresh build reports planner bundle **1,021.07 kB / 240.26 kB estimated
+gzip**, which is a build output statistic, not startup performance. Historical
+`docs/PERFORMANCE.md` and raw JSON describe earlier optimization runs, not current
+complex-scene certification. Demand rendering, explicit shadow invalidation,
+DPR cap, caching and import resource budgets remain strengths; fixed 4096² shadows,
+active/history memory and main-thread work remain measurement targets.
 
 ## Validation ledger
 
-| Check                    | Execution/evidence                                                                                                                                                                               | Result and limits                                                                                                                                                                                      |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Worktree baseline        | `git status --short`, `git log`, HEAD diff/stat                                                                                                                                                  | Clean before documentation; audit tied to commit above.                                                                                                                                                |
-| Runtime                  | `/private/tmp/node-v24.22.1-darwin-arm64/bin/node --version`                                                                                                                                     | `v24.22.1`. Existing binary; no install. Default shell Node was not used for validation.                                                                                                               |
-| Focused unit checks      | Exact command below using existing node_modules                                                                                                                                                  | **5 files / 74 tests passed**. Relevant to transactional editing, units and import safety, not the whole application.                                                                                  |
-| Legacy nontermination    | Extracted real parser source from each retained HTML into `node:vm`; 100 ms timeout; input `[ `; stub reset/Vector3/console only                                                                 | Both returned `ERR_SCRIPT_EXECUTION_TIMEOUT`. No browser frozen and no source changed.                                                                                                                 |
-| Capacity boundary        | Real `createActions`, store and sharing; async factory returned lightweight Three Groups; history limit 1; 501 `defaultMouse` adds                                                               | 501 present, share rejected `Invalid setup: too many objects`; disposed afterward. Functional boundary reproduction, not GPU benchmark.                                                                |
-| Concurrent desk boundary | Same lightweight service harness; default history; concurrent modern/standing desk adds into empty store                                                                                         | Both desk IDs present, shared offset `-0.62`; disposed afterward. Native UI click timing not exercised.                                                                                                |
-| Catalog/filesystem       | Imported catalog metadata; checked `existsSync(siteSourcePath(modelPath))`                                                                                                                       | 45 cards, 11 categories, 108 product definitions; one missing declared model path: `drawerDesk`. No asset audit regeneration or visual certification.                                                  |
-| Packaging/CI             | Read configs, mounts, copy script, build test and screenshot platform guards                                                                                                                     | Confirmed dist-only relative-path packaging and intentionally limited Linux visual coverage. No fresh production build or hosted run.                                                                  |
-| Historical broad QA      | `docs/CUSTOM_MODEL_IMPORT_REVIEW.md`                                                                                                                                                             | Reports 222 unit passes, successful build, 111 browser passes plus 3 unchanged passing reruns; aggregate failed due to timeouts. Kept as qualified historical evidence.                                |
-| Documentation validation | Scoped formatter, Markdown link/status/ID checks and `git diff --check` at delivery                                                                                                              | Only the three requested Markdown files changed. Full lint/format suite not rerun.                                                                                                                     |
-| Not performed            | npm ci/install/upgrade, Chromium install, full unit/e2e suite, lint, production build, npm audit, asset optimizer/audit writers, performance harness, live app visual review, staging deployment | Intentionally omitted under this task's rules. Current full green build, external services, real GPU, Safari/Firefox, physical mobile, storage eviction and forced graphics failure remain unverified. |
+| Check                        | Result and boundary                                                                                                                                                                                                                                                         |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Baseline/history             | Clean worktree before audit; nine commits after previous baseline; HEAD `bc506616...`. Inspected changed code/tests and new release documents.                                                                                                                              |
+| Toolchain                    | Existing `/Users/fredericoseelowsantos/.nvm/versions/node/v24.22.1/bin/node` reports `v24.22.1`; no npm ci/install/upgrade in this audit.                                                                                                                                   |
+| Focused units                | **189 passed / 7 files**: legacy planners, legacy security, packaging, actions, history, imports, numerical transforms. Includes bounded malformed-input/security probes and transactional/capacity/concurrency regressions.                                                |
+| Production build             | **Passed** with pinned runtime and existing dependencies. Refreshed ignored `dist/`; 463 files / 1,214,206,675 bytes. Both emitted legacy engines checked against the exact transformer output.                                                                             |
+| Selected production Chromium | **15 passed**, one worker, `/DeskSpacing.com/`, existing installed Chromium/SwiftShader. One keyboard-list case, all nine graphics-failure cases, one numeric unit-switch case, one spacing unit-switch case, three project UI cases.                                       |
+| Browser environment          | First attempt blocked by sandbox `listen EPERM` on localhost:4173; approved outside-sandbox rerun passed. This was an environmental startup failure, not an application test failure. No Chromium installation.                                                             |
+| Source/path review           | Old tracking/support patterns absent from active/retained HTML and src scan; missing drawer still confirmed through mounted path. Historical demo sidecars remain missing. No new asset audit/optimizer writer run.                                                         |
+| Recorded evidence            | Block 03 reports focused UI/graphics/unit integration and visuals; security review records earlier 112 units/11 browser checks; packaging review records eight representative production cases and root MIME checks. These are dated evidence, not extra fresh test counts. |
+| Documentation QA             | Scoped Prettier, stable ID/count/link checks and diff whitespace check. Exactly the three requested Markdown files changed in tracked source.                                                                                                                               |
+| Not performed                | Full npm check, full unit/e2e suites, full lint, npm ci, new dependency advisory scan, benchmark, exhaustive binary/visual/rights review, real GPU/context loss, physical mobile, screen reader, Safari/Firefox, hosted CI inspection or staging/deployment.                |
 
-Focused command:
+Focused commands (select Node 24.22.1 on PATH first):
 
 ```sh
-/private/tmp/node-v24.22.1-darwin-arm64/bin/node node_modules/vitest/vitest.mjs run \
-  tests/unit/state-actions.test.js \
-  tests/unit/history.test.js \
-  tests/unit/numerical-transforms.test.js \
-  tests/unit/model-imports.test.js \
-  tests/unit/legacy-codec.test.js
+node node_modules/vitest/vitest.mjs run \
+  tests/unit/legacy-planners.test.js tests/unit/legacy-three-security.test.js \
+  tests/unit/build.test.js tests/unit/state-actions.test.js \
+  tests/unit/history.test.js tests/unit/model-imports.test.js \
+  tests/unit/numerical-transforms.test.js
+npm run build
+node node_modules/@playwright/test/cli.js test \
+  tests/e2e/graphics-failure.spec.js tests/e2e/projects-ui.spec.js \
+  tests/e2e/numerical-transforms.spec.js tests/e2e/precise-spacing.spec.js \
+  tests/e2e/editor-ui.spec.js \
+  --grep 'graphics-failure|catalog project saves|imported project reopens|invalid data and quota|unit switching cancels|spacing follows|keyboard object list' \
+  --reporter=list
 ```
 
-The inline probes are described precisely above for reproduction; they were not
-added as tests because this task prohibits test-source edits. Future fixes should
-add permanent regressions for the demonstrated failures.
+## Minimum remaining release checklist
 
-## Minimum release checklist
+1. **A-002:** establish rights evidence and owner authorization for the exact file
+   set. This is the remaining P0; no code rewrite closes it.
+2. **A-009/A-010/A-013:** record explicit acceptance or remediation of the r116
+   backport/version advisory and maintenance plan, unavailable historical drawer
+   ID, and device/assistive scope. Existing review notes request decisions; they
+   are not acceptance records.
+3. **A-007:** obtain a clean current full release-candidate check and hosted CI
+   evidence; review approved visual changes and any reproducible failures.
+4. **A-015:** select a capacity-compatible host, reconcile the artifact fingerprint,
+   stage only approved `dist/`, verify live root/subpath assets/notices/MIME/cache/
+   compression and local-project/share flows, then record promotion approval.
+5. Release notes must accurately distinguish explicit browser-local saving from
+   backup/autosave/cloud support and identify remaining legacy/device limits.
 
-1. **Close P0:** repair/validate both shipped legacy parsers (A-001), and complete
-   the release owner's rights/publication decision for distributed material
-   (A-002). Do not solve these by silently breaking legacy routes or declaring an
-   unsupported license.
-2. **Stabilize editing:** fix the catalog/save capacity mismatch and concurrent
-   desk commits (A-004/A-005), with focused regressions and retained transaction,
-   compatibility and resource-release behavior.
-3. **Make the supported scope honest:** resolve or explicitly accept import
-   persistence UI, graphics fallback, cm-only panels, keyboard/mobile limits and
-   the missing historical drawer desk (A-003/A-006/A-010/A-011/A-013). If imports
-   stay session-only in v1, make that unavoidable in the relevant save/import UI.
-4. **Close operational decisions:** refresh security findings and record any
-   accepted legacy advisory exposure; set fork-owned support/analytics behavior;
-   confirm package/host capacity (A-008/A-009/A-015).
-5. **Validate the release candidate:** from the pinned toolchain/lockfile, run
-   lint, formatting, full unit tests, build and Chromium e2e; inspect a current
-   hosted CI result, reproduce actual deployment-path sharing on staging and
-   perform the documented supported-browser/accessibility smoke review (A-007).
-   Record any remaining P1 acceptance with owner, scope and follow-up ID.
-
-Defer walls, Photo Mode, WebGPU, richer product integration, cloud services and
-framework migration to [v2 planning](V2_REQUIREMENTS.md). They do not close the v1
-gates above and should not inflate the stabilization scope.
+The repaired parser, capacity, desk-intent, local-save, graphics, units and
+analytics issues are no longer assigned as unfinished implementation. Defer room
+modeling, Photo Mode, richer products, renderer research and optional framework
+work to the [updated v2 backlog](V2_REQUIREMENTS.md).
