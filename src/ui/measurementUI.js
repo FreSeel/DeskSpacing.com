@@ -5,6 +5,7 @@ import {
   toInches,
 } from '../measurements/units.js';
 import { limits } from '../sharing/legacyCodec.js';
+import { categories } from '../catalog/presentation.js';
 
 export function bindMeasurementUI({ document, measurements }) {
   const selector = document.getElementById('measurementUnit');
@@ -51,7 +52,7 @@ export function bindMeasurementUI({ document, measurements }) {
     for (const [element, source] of copy)
       element.textContent = formatMeasurementText(source, unit);
     document.querySelector('.library-footer').textContent =
-      `11 categories · Configure sizes in ${unit}`;
+      `${categories.length} categories · Configure sizes in ${unit}`;
   });
   return {
     readInches,

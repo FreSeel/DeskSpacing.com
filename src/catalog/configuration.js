@@ -53,9 +53,8 @@ export function isDesk(product) {
   return Object.hasOwn(deskOffsets, product);
 }
 
-// Preserve authored model Y coordinates. Historically these defaults were computed
-// once at startup; only existing accessories and new primitives follow desk changes.
-// Changing that placement convention is deliberately separate from extraction.
+// Preserve authored model Y coordinates for existing products. New models can
+// opt into using the current desk height when placed from the catalog.
 export function createRecord(
   product,
   { type, dimensions, texture, deskOffset = 0 } = {},
@@ -70,6 +69,7 @@ export function createRecord(
     ? primitives[product]
     : null;
   let position = [...(definition.position || [0, 0, -57])];
+  if (definition.deskRelative) position[1] += deskOffset;
   if (product === 'referenceBox' || product === 'referenceSphere') {
     if (!dimensions) throw new Error(`Dimensions are required for ${product}`);
     const halfHeight =

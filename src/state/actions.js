@@ -1,5 +1,5 @@
 import { createRecord, defaults, isDesk } from '../catalog/configuration.js';
-import { deskOffsets } from '../catalog/products.js';
+import { deskOffsets, products } from '../catalog/products.js';
 import { limits, validateRecords } from '../sharing/legacyCodec.js';
 import { createTransformActions } from './transformActions.js';
 import { createSpacingActions } from './spacingActions.js';
@@ -33,6 +33,9 @@ export function createActions({
     history,
   });
   const spacing = createSpacingActions({ state, transforms });
+  const surfaces = createSurfaceGeometry();
+  const findDesk = () =>
+    state.objects.find((object) => isDesk(object.userData.objectName));
   let latestDeskRequest = 0;
   function removeObject(object) {
     if (selection.pickedObject === object) selection.unselectPickedObject();
@@ -73,9 +76,17 @@ export function createActions({
       ...options,
       deskOffset: state.deskOffset,
     });
+    const clampInset = products[product]?.rearClampInset;
     if (target && !desk) {
       record.position[0] = target.position.x;
       record.position[2] = target.position.z;
+    } else if (clampInset !== undefined) {
+      const activeDesk = findDesk();
+      const surface = activeDesk && surfaces.target(activeDesk);
+      if (surface) {
+        record.position[1] = surface.height;
+        record.position[2] = surface.bounds.minZ + clampInset;
+      }
     }
     validateRecords([record]);
     // A newer valid desk request supersedes every older pending desk load.
@@ -126,13 +137,10 @@ export function createActions({
     }
   }
 
-  const surfaces = createSurfaceGeometry();
   function importPosition() {
     const position = { x: 0, y: 0, z: -57 };
     const origin = { x: 0, y: 0, z: 0 };
-    const desk = state.objects.find((object) =>
-      isDesk(object.userData.objectName),
-    );
+    const desk = findDesk();
     const floor = state.objects.find(
       (object) => object.userData.objectName === 'floor',
     );

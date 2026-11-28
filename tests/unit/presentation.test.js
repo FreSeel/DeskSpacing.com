@@ -14,6 +14,7 @@ describe('the preserved desktop library', () => {
     expect(categories.map((c) => c.label)).toEqual([
       'Desks',
       'Monitors',
+      'Multi-Monitor Setups',
       'Keyboards',
       'Mouse',
       'Mousepads',
@@ -24,7 +25,7 @@ describe('the preserved desktop library', () => {
       'Chairs',
       'Miscellaneous',
     ]);
-    expect(cards).toHaveLength(45);
+    expect(cards).toHaveLength(63);
     const ids = cards.flatMap((card) =>
       card.family
         ? card.select.options.flatMap((option) =>
@@ -39,8 +40,8 @@ describe('the preserved desktop library', () => {
       'TKLKeyboardYGB',
       'mediumRGBMousepad',
     ];
-    expect(ids).toHaveLength(107);
-    expect(new Set(ids).size).toBe(107);
+    expect(ids).toHaveLength(125);
+    expect(new Set(ids).size).toBe(125);
     expect(ids.sort()).toEqual(
       [
         ...Object.keys(products).filter(

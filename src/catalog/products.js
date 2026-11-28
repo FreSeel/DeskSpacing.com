@@ -1,5 +1,121 @@
+const metersToInches = 1 / 0.0254;
+const desktopY = 31.2;
+const rearClampZ = -63.5;
+const floorY = 1;
+const gertonBottomY = floorY + 0.7 * metersToInches;
+
+// These metre-scale GLBs share a +Z front and keep their authored mounting pivots.
+function deskSpacingModel(
+  filename,
+  type,
+  position,
+  { deskRelative = false } = {},
+) {
+  return {
+    type,
+    position,
+    rotationY: 0,
+    modelPath: `deskspacing-models/${filename}.glb`,
+    modelTransform: { scale: metersToInches, position: [0, 0, 0] },
+    dimensions: { imperial: '', metric: '' },
+    deskRelative,
+  };
+}
+
+function deskSpacingMonitor(filename, x, y, z) {
+  return deskSpacingModel(filename, 'Monitor', [x, y, z], {
+    deskRelative: true,
+  });
+}
+
+function deskSpacingClamp(filename, x) {
+  return {
+    ...deskSpacingMonitor(filename, x, desktopY, rearClampZ),
+    rearClampInset: 1.4,
+  };
+}
+
 // Stable IDs, authored origins and asset paths are part of the legacy sharing contract.
 export const products = {
+  ikeaGertonBeech: deskSpacingModel(
+    'ikea_gerton_beech_155x75',
+    'FurnitureDeskNoSelect',
+    [0, gertonBottomY, -53],
+  ),
+  blackStandingDeskFrame: deskSpacingModel(
+    'standing_desk_frame_black',
+    'Furniture',
+    [0, floorY, -53],
+  ),
+  ergolutionsPrimusSchwerlast: deskSpacingModel(
+    'ergolutions_primus_schwerlast_black_high_detail',
+    'Furniture',
+    [0, floorY, -53],
+  ),
+  oled32WithStand: deskSpacingMonitor('oled_32_with_stand', 0, desktopY, -57),
+  oled32Panel: deskSpacingMonitor('oled_32_panel_only', 0, desktopY + 5, -57),
+  asusPG32UCWMPanel: deskSpacingMonitor(
+    'asus_pg32ucwm_high_detail_panel_only',
+    0,
+    desktopY + 5,
+    -57,
+  ),
+  asusPG32UCWMPanelCode: deskSpacingMonitor(
+    'asus_pg32ucwm_high_detail_panel_only_code',
+    0,
+    desktopY + 5,
+    -57,
+  ),
+  asusPG32UCWMLXPro: deskSpacingClamp(
+    'asus_pg32ucwm_high_detail_ergotron_lx_pro',
+    0,
+  ),
+  asusPG32UCWMLXProCode: deskSpacingClamp(
+    'asus_pg32ucwm_high_detail_ergotron_lx_pro_code',
+    0,
+  ),
+  lg27GM950BBPanel: deskSpacingMonitor(
+    'lg_27gm950b_b_5k_high_detail_panel_only',
+    0,
+    desktopY + 5,
+    -57,
+  ),
+  dualLG27GM950BBlack: deskSpacingClamp(
+    'dual_lg_27gm950b_ergotron_hx_dual_high_detail_black_screen',
+    0,
+  ),
+  dualLG27GM950BCode: deskSpacingClamp(
+    'dual_lg_27gm950b_ergotron_hx_dual_high_detail_code',
+    0,
+  ),
+  dualLG27GM950BToedIn: deskSpacingClamp(
+    'dual_lg_27gm950b_ergotron_hx_dual_high_detail_black_screen_toed_in_side_mount',
+    -17,
+  ),
+  dualLG27GM950BFolded: deskSpacingClamp(
+    'dual_lg_27gm950b_ergotron_hx_dual_folded_side_arm',
+    -18,
+  ),
+  asusPG32UCWMLG27GM950BPortrait: deskSpacingClamp(
+    'asus_pg32ucwm_lg_27gm950b_portrait_hx_dual_folded_black_screen',
+    -13,
+  ),
+  dualProDisplayXDRFolded: deskSpacingClamp(
+    'dual_pro_display_xdr_ergotron_hx_dual_folded_high_detail',
+    -17.5,
+  ),
+  geonGlare65RawSilver: deskSpacingModel(
+    'geon_glare65_raw_silver_high_detail',
+    'Keyboard',
+    [0, desktopY, -47],
+    { deskRelative: true },
+  ),
+  thorZoneNanoqRMoonstone: deskSpacingModel(
+    'thor_zone_nanoq_r_moonstone',
+    'Computer',
+    [19, desktopY, -52],
+    { deskRelative: true },
+  ),
   appleStudioDisplay: {
     type: 'Monitor',
     position: [0, 31.2, -57],
@@ -1133,6 +1249,7 @@ export const textures = {
 };
 
 export const deskOffsets = {
+  ikeaGertonBeech: gertonBottomY + 0.029 * metersToInches - desktopY,
   modernDesk: 0,
   drawerDesk: 10,
   standingDesk: -0.62,

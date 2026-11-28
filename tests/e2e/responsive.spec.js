@@ -510,12 +510,10 @@ test('every configurable card fits a short phone sheet and image failures retain
     .locator('[data-options]')
     .evaluateAll((nodes) => nodes.map((node) => node.dataset.options));
   expect(ids.length).toBe(17);
-  await expect(
-    page.locator('[data-card="customDesk"] .thumbnail-fallback'),
-  ).toBeVisible();
-  await expect(
-    page.locator('[data-card="customDesk"] .thumbnail-well img'),
-  ).toBeHidden();
+  const customDesk = page.locator('[data-card="customDesk"]');
+  await customDesk.scrollIntoViewIfNeeded();
+  await expect(customDesk.locator('.thumbnail-fallback')).toBeVisible();
+  await expect(customDesk.locator('.thumbnail-well img')).toBeHidden();
   for (const id of ids) {
     const toggle = page.locator(`[data-options="${id}"]`);
     await toggle.click();

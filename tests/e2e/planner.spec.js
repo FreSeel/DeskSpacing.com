@@ -716,3 +716,86 @@ test('Apple Pro Display XDR loads from the catalog at desk scale and survives sh
   await ready(page, 7);
   expect(await snapshot(page)).toEqual(before);
 });
+
+test('model pack desk parts assemble and a dual-monitor setup survives sharing', async ({
+  page,
+}) => {
+  await page.goto('mainApp.html');
+  await ready(page);
+  const category = page.locator('#catalogCategory');
+  await category.selectOption({ label: 'Desks' });
+  await page
+    .getByRole('button', { name: 'Add: Black Standing Desk Frame' })
+    .click();
+  await ready(page, 7);
+  await page
+    .getByRole('button', { name: 'Use desk: IKEA GERTON Beech Tabletop' })
+    .click();
+  await expect
+    .poll(async () => (await snapshot(page)).map((object) => object.product))
+    .toContain('ikeaGertonBeech');
+
+  await category.selectOption({ label: 'Multi-Monitor Setups' });
+  await expect(page.locator('[data-card]:visible')).toHaveCount(6);
+  await expect(
+    page.getByRole('heading', { name: '32″ OLED Panel' }),
+  ).toBeHidden();
+  await page
+    .getByRole('button', { name: 'Add: Dual LG 27GM950B · Code' })
+    .click();
+  await ready(page, 8);
+  const layout = await page.evaluate(() => {
+    const find = (id) =>
+      window.planner.state.objects.find(
+        (object) => object.userData.objectName === id,
+      );
+    const bounds = (object) => {
+      object.updateWorldMatrix(true, true);
+      let box;
+      object.traverse((child) => {
+        if (!child.isMesh) return;
+        const bounds = child.geometry.boundingBox
+          .clone()
+          .applyMatrix4(child.matrixWorld);
+        box = box ? box.union(bounds) : bounds;
+      });
+      return box;
+    };
+    const frame = bounds(find('blackStandingDeskFrame'));
+    const tabletop = bounds(find('ikeaGertonBeech'));
+    const setup = find('dualLG27GM950BCode');
+    const displays = new Set();
+    setup.traverse((child) => {
+      if (child.material?.name.includes('4K code') && child.material.map)
+        displays.add(child.material.name);
+    });
+    const setupBounds = bounds(setup);
+    return {
+      frameBottom: frame.min.y,
+      frameTop: frame.max.y,
+      tabletopBottom: tabletop.min.y,
+      tabletopTop: tabletop.max.y,
+      tabletopRear: tabletop.min.z,
+      clampMount: setup.position.y,
+      clampDepth: setup.position.z,
+      width: setupBounds.max.x - setupBounds.min.x,
+      displays: displays.size,
+    };
+  });
+  expect(layout.frameBottom).toBeCloseTo(1, 2);
+  expect(layout.tabletopBottom).toBeCloseTo(layout.frameTop, 2);
+  expect(layout.clampMount).toBeCloseTo(layout.tabletopTop, 2);
+  expect(layout.clampDepth - layout.tabletopRear).toBeCloseTo(1.4, 2);
+  expect(layout.width).toBeCloseTo(48.56, 1);
+  expect(layout.displays).toBe(2);
+  await page.screenshot({
+    path: test.info().outputPath('deskspacing-model-pack.png'),
+  });
+
+  const before = await snapshot(page);
+  await page.locator('#saveModalButton').click();
+  const link = await page.locator('#customLinkForm').inputValue();
+  await page.goto(link);
+  await ready(page, 8);
+  expect(await snapshot(page)).toEqual(before);
+});

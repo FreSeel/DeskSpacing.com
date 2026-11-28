@@ -1,0 +1,90 @@
+{
+  "oled_32_panel_only.glb": {
+    "bounds_m": [
+      [
+        -0.359,
+        -0.001,
+        -0.03725
+      ],
+      [
+        0.359,
+        0.43,
+        0.03735
+      ]
+    ],
+    "size_m": [
+      0.718,
+      0.431,
+      0.0746
+    ],
+    "triangles": 7460,
+    "bytes": 102604,
+    "embedded_images": 0
+  },
+  "oled_32_with_stand.glb": {
+    "bounds_m": [
+      [
+        -0.359,
+        0.0,
+        -0.1575
+      ],
+      [
+        0.359,
+        0.555,
+        0.0875
+      ]
+    ],
+    "size_m": [
+      0.718,
+      0.555,
+      0.245
+    ],
+    "triangles": 8276,
+    "bytes": 120064,
+    "embedded_images": 0
+  },
+  "ikea_gerton_beech_155x75.glb": {
+    "bounds_m": [
+      [
+        -0.775,
+        0.0,
+        -0.375
+      ],
+      [
+        0.775,
+        0.029,
+        0.375
+      ]
+    ],
+    "size_m": [
+      1.55,
+      0.029,
+      0.75
+    ],
+    "triangles": 12,
+    "bytes": 841364,
+    "embedded_images": 3
+  },
+  "standing_desk_frame_black.glb": {
+    "bounds_m": [
+      [
+        -0.6775,
+        0.0,
+        -0.325
+      ],
+      [
+        0.6775,
+        0.7,
+        0.325
+      ]
+    ],
+    "size_m": [
+      1.355,
+      0.7,
+      0.65
+    ],
+    "triangles": 6096,
+    "bytes": 86716,
+    "embedded_images": 0
+  }
+}

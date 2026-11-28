@@ -31,8 +31,8 @@ now verify the repaired parser, capacity and desk-request behavior.
 ## Summary
 
 There are **56 inventory entries**. Counts are by capability, not by catalog SKU
-or test case. The catalog currently contains **45 cards, 11 categories and 108
-product definitions**. `U/presentation` enumerates 107 selectable choices,
+or test case. The catalog currently contains **63 cards, 12 categories and 126
+product definitions**. `U/presentation` enumerates 125 selectable choices,
 including basic shapes and excluding compatibility-only entries. Product counts
 and filesystem checks do not certify each model's appearance or specifications.
 

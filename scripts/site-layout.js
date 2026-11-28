@@ -7,6 +7,7 @@ export const siteMounts = {
   GLTFs: 'public/models/GLTFs',
   desk0: 'public/models/desk0',
   desks: 'public/models/desks',
+  'deskspacing-models': 'public/models/deskspacing_glb_models',
   keyboards: 'public/models/keyboards',
   lamps: 'public/models/lamps',
   monitors: 'public/models/monitors',

@@ -36,18 +36,20 @@ test('all categories filter locally; variation search retains choices and scene'
   await start(page);
   const before = await page.evaluate(() => window.planner.sharing.createLink());
   const categoryCounts = {
-    desks: 6,
-    monitors: 7,
-    keyboards: 4,
+    desks: 9,
+    monitors: 14,
+    'multi-monitor': 6,
+    keyboards: 5,
     mice: 2,
     mousepads: 4,
     audio: 6,
     laptops: 3,
-    towers: 3,
+    towers: 4,
     shapes: 2,
     chairs: 3,
     miscellaneous: 5,
   };
+  await expect(page.locator('.library-footer')).toContainText('12 categories');
   for (const [category, total] of Object.entries(categoryCounts)) {
     await page.locator('#catalogCategory').selectOption(category);
     await expect(page.locator('[data-card]:visible')).toHaveCount(total);
@@ -65,7 +67,7 @@ test('all categories filter locally; variation search retains choices and scene'
   await page.locator('#catalogSearch').fill('no such item');
   await expect(page.locator('#catalogEmpty')).toBeVisible();
   await page.locator('#clearFilters').click();
-  await expect(page.locator('[data-card]:visible')).toHaveCount(45);
+  await expect(page.locator('[data-card]:visible')).toHaveCount(63);
   await expect(page.locator('#catalogSearch')).toBeFocused();
   await options(page, 'default60PercentKeyboard', 'keyboards');
   await expect(page.locator('#default60PercentKeyboardForm')).toHaveValue(

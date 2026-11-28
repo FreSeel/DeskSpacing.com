@@ -11,6 +11,10 @@ export const categories = [
     label: 'Monitors',
   },
   {
+    id: 'multi-monitor',
+    label: 'Multi-Monitor Setups',
+  },
+  {
     id: 'keyboards',
     label: 'Keyboards',
   },
@@ -47,6 +51,18 @@ export const categories = [
     label: 'Miscellaneous',
   },
 ];
+
+function deskSpacingCard(id, category, name, description, desk = false) {
+  return {
+    id,
+    product: id,
+    category,
+    name,
+    thumbnail: `Model thumbnails/${id}.jpg`,
+    description,
+    desk,
+  };
+}
 
 export const cards = [
   {
@@ -85,6 +101,115 @@ export const cards = [
     description: '32" display',
     desk: false,
   },
+  deskSpacingCard(
+    'ikeaGertonBeech',
+    'desks',
+    'IKEA GERTON Beech Tabletop',
+    '61.02" W × 29.53" D × 1.14" thick',
+    true,
+  ),
+  deskSpacingCard(
+    'blackStandingDeskFrame',
+    'desks',
+    'Black Standing Desk Frame',
+    '53.35" W × 25.59" D × 27.56" H',
+  ),
+  deskSpacingCard(
+    'ergolutionsPrimusSchwerlast',
+    'desks',
+    'Ergolutions Primus Schwerlast Frame',
+    'Black · 59.06" W × 31.50" D × 28.35" H',
+  ),
+  deskSpacingCard(
+    'oled32WithStand',
+    'monitors',
+    '32″ OLED with Stand',
+    'Pedestal stand · 28.27" W',
+  ),
+  deskSpacingCard(
+    'oled32Panel',
+    'monitors',
+    '32″ OLED Panel',
+    'Panel only · 28.27" W',
+  ),
+  deskSpacingCard(
+    'asusPG32UCWMPanel',
+    'monitors',
+    'ASUS ROG Swift PG32UCWM Panel',
+    'Black screen · 28.15" W',
+  ),
+  deskSpacingCard(
+    'asusPG32UCWMPanelCode',
+    'monitors',
+    'ASUS ROG Swift PG32UCWM Panel · Code',
+    'Code on screen · 28.15" W',
+  ),
+  deskSpacingCard(
+    'asusPG32UCWMLXPro',
+    'monitors',
+    'ASUS PG32UCWM on Ergotron LX Pro',
+    'Black screen · 28.15" W',
+  ),
+  deskSpacingCard(
+    'asusPG32UCWMLXProCode',
+    'monitors',
+    'ASUS PG32UCWM on Ergotron LX Pro · Code',
+    'Code on screen · 28.15" W',
+  ),
+  deskSpacingCard(
+    'lg27GM950BBPanel',
+    'monitors',
+    'LG UltraGear 27GM950B-B 5K Panel',
+    'Panel only · 24.19" W',
+  ),
+  deskSpacingCard(
+    'dualLG27GM950BBlack',
+    'multi-monitor',
+    'Dual LG 27GM950B · Black Screens',
+    'Ergotron HX Dual · Flat side-by-side · 48.56" W',
+  ),
+  deskSpacingCard(
+    'dualLG27GM950BCode',
+    'multi-monitor',
+    'Dual LG 27GM950B · Code',
+    'Ergotron HX Dual · Flat side-by-side · 48.56" W',
+  ),
+  deskSpacingCard(
+    'dualLG27GM950BToedIn',
+    'multi-monitor',
+    'Dual LG 27GM950B · Angled Inward',
+    'Ergotron HX Dual · Side mount · 47.60" W',
+  ),
+  deskSpacingCard(
+    'dualLG27GM950BFolded',
+    'multi-monitor',
+    'Dual LG 27GM950B · Folded Side Arm',
+    'Ergotron HX Dual · 47.95" W',
+  ),
+  deskSpacingCard(
+    'asusPG32UCWMLG27GM950BPortrait',
+    'multi-monitor',
+    'ASUS PG32UCWM + LG 27GM950B Portrait',
+    'Folded Ergotron HX Dual · Black screens · 44.13" W',
+  ),
+  deskSpacingCard(
+    'dualProDisplayXDRFolded',
+    'multi-monitor',
+    'Dual Apple Pro Display XDR',
+    'Folded Ergotron HX Dual · 56.26" W',
+  ),
+  deskSpacingCard(
+    'geonGlare65RawSilver',
+    'keyboards',
+    'GEON GLARE65 · Raw Silver',
+    '65% keyboard · 12.44" W',
+  ),
+  deskSpacingCard(
+    'thorZoneNanoqRMoonstone',
+    'towers',
+    'THOR ZONE NANOQ R · Moonstone',
+    '6.46" W × 16.02" D × 9.65" H',
+  ),
   {
     id: 'customDesk',
     product: 'customDesk',

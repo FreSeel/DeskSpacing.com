@@ -156,3 +156,16 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 Mac Studio runtime width is normalized to 19.7 cm, preserving model proportions.
 Dimension reference: https://support.apple.com/en-au/122211.
+
+## DeskSpacing GLB model pack
+
+- Source: user-supplied `deskspacing_glb_models` folder, received 2026-11-28.
+  The original 18 GLBs and the supplied `README.txt` and
+  `model_metadata.json` are under `public/models/deskspacing_glb_models/`.
+- The supplied README describes the two generic OLED displays, IKEA GERTON
+  tabletop and generic standing desk frame as procedural approximations.
+  The GLBs identify trimesh as the exporter. Creator/rightsholder, original
+  source URLs and redistribution terms are unverified for all 18 models.
+- Modifications: the original GLBs are intact. The planner converts metres to
+  inches at runtime, and the matching catalog JPEGs under
+  `public/images/Model thumbnails/` are renders of the supplied models.
