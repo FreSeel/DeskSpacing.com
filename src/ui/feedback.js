@@ -1,8 +1,17 @@
+const successDuration = 5000;
+
 export function createFeedback(document) {
-  const message = document.createElement('p');
+  const message = document.createElement('div');
   message.className = 'planner-feedback';
-  message.setAttribute('role', 'alert');
   message.hidden = true;
+  const notice = document.createElement('span');
+  const dismiss = document.createElement('button');
+  dismiss.type = 'button';
+  dismiss.className = 'icon-button planner-feedback-dismiss';
+  dismiss.setAttribute('aria-label', 'Dismiss notification');
+  dismiss.textContent = '×';
+  dismiss.hidden = true;
+  message.append(notice, dismiss);
   document.getElementById('rightSideContainer').append(message);
   const loading = document.createElement('p');
   loading.className = 'planner-loading';
@@ -18,6 +27,17 @@ export function createFeedback(document) {
   document.getElementById('rightSideContainer').append(empty);
   let isEmpty = false;
   let isLoading = false;
+  let dismissTimer;
+
+  function clear() {
+    window.clearTimeout(dismissTimer);
+    message.hidden = true;
+    message.removeAttribute('data-success');
+    notice.textContent = '';
+    dismiss.hidden = true;
+  }
+
+  dismiss.addEventListener('click', clear);
   return {
     empty(active) {
       isEmpty = active;
@@ -28,24 +48,25 @@ export function createFeedback(document) {
       loading.hidden = !active;
       empty.hidden = !isEmpty || isLoading;
     },
-    clear() {
-      message.hidden = true;
-      message.textContent = '';
-    },
+    clear,
     success(text) {
-      message.setAttribute('role', 'status');
+      clear();
+      notice.setAttribute('role', 'status');
       message.setAttribute('data-success', '');
-      message.textContent = text;
+      notice.textContent = text;
+      dismiss.hidden = false;
       message.hidden = false;
+      dismissTimer = window.setTimeout(clear, successDuration);
     },
     error(error) {
-      message.setAttribute('role', 'alert');
-      message.removeAttribute('data-success');
-      message.textContent =
+      clear();
+      notice.setAttribute('role', 'alert');
+      notice.textContent =
         error.message || 'The setup could not be updated. Please try again.';
       message.hidden = false;
     },
     dispose() {
+      window.clearTimeout(dismissTimer);
       message.remove();
       loading.remove();
       empty.remove();

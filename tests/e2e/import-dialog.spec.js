@@ -150,6 +150,24 @@ test('keeps the source on failure, prevents double submit and closes on success'
   await expect(dialog(page)).toBeHidden();
   await expect(page.getByText('Model imported and selected.')).toBeVisible();
   await expect(page.locator('#openImport')).toBeFocused();
+  await page.getByRole('button', { name: 'Dismiss notification' }).click();
+  await expect(page.getByText('Model imported and selected.')).toBeHidden();
+});
+
+test('automatically dismisses the import confirmation', async ({ page }) => {
+  await page.clock.install();
+  await start(page);
+  await page.locator('#openImport').click();
+  await upload(page).setInputFiles(fixture('confirmation.glb'));
+  await submit(page).click();
+  await page.evaluate(() => window.importMock.succeed());
+  const confirmation = page.getByText('Model imported and selected.');
+  await expect(confirmation).toBeVisible();
+  await page.clock.fastForward(5000);
+  await expect(confirmation).toBeHidden();
+  await expect(
+    page.getByRole('button', { name: 'Dismiss notification' }),
+  ).toBeHidden();
 });
 
 test('cancels a pending upload with Escape and returns focus on a dark phone layout', async ({

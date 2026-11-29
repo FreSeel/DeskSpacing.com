@@ -1046,10 +1046,18 @@
   width: 1rem;
   height: 1rem;
 }
-.planner-app .planner-feedback[data-success] {
+.planner-app .planner-feedback[data-success]:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 8px 4px 16px;
   color: var(--color-text);
   background: var(--color-surface);
   border-color: var(--color-border);
+}
+.planner-app .planner-feedback-dismiss {
+  pointer-events: auto;
 }
 .planner-app #importError:empty {
   padding: 0;
