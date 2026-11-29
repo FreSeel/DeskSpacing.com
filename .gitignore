@@ -1,4 +1,6 @@
 node_modules/
+/three/
+/vendor/three/
 dist/
 .vite/
 .vitest/
@@ -7,3 +9,7 @@ test-results/
 coverage/
 /docs/performance/
 .DS_Store
+._*
+*.blend1
+*.tmp
+npm-debug.log*

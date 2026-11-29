@@ -47,6 +47,12 @@ share restoration in the browser. `npm run assets:optimize` regenerates and
 verifies the five optimized startup GLBs against their originals. Inspect the
 result in the browser before changing which optimized copies are used.
 
+For asset changes, compare the production build's total file bytes before and
+after. Check retained page references and glTF sidecars before removing a
+file. Commit only assets used by the site and the provenance they need. Use
+the lockfile for dependencies and keep generated builds, reports and model
+editor backups out of Git. See the [repository size audit](./REPOSITORY_SIZE.md).
+
 Custom imports accept static glTF triangle meshes. Local glTF files must embed
 their buffers and PNG or JPEG textures. Remote sources and sidecars need
 credential-free CORS access. Browser-local saves store local model bytes and
@@ -67,9 +73,9 @@ HTTP error so clients can report failed loads. The build emits `.nojekyll`.
 CI verifies the build and uploads failure reports. It has no deployment job.
 
 Before publication, confirm the redistribution evidence in the notices and
-verify the chosen host's capacity, routing and headers on staging. The complete
-distribution is approximately 1.21 GB, above the
-[GitHub Pages published site limit](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).
+verify the chosen host's routing and headers on staging. CI checks the
+distribution against the 1 GB published-site limit. The asset cleanup measured
+approximately 873 MB. [GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)
 
 ## Profile rendering
 
