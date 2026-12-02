@@ -169,3 +169,25 @@ Dimension reference: https://support.apple.com/en-au/122211.
 - Modifications: the original GLBs are intact. The planner converts metres to
   inches at runtime, and the matching catalog JPEGs under
   `public/images/Model thumbnails/` are renders of the supplied models.
+
+## Additional desk and monitor models
+
+- Source and acquisition: nine files from the user-supplied `new models`
+  folder, added on 2026-12-01. The GLBs identify trimesh as their exporter.
+- Creator/rightsholder, original source URLs, licenses, redistribution permission
+  and required credits are unverified for the GLBs and their embedded screen
+  artwork. Keep these assets tracked for rights verification or replacement.
+- The GLBs retain their supplied bytes and filenames. The planner converts metres
+  to inches at runtime. Catalog JPEGs are Chromium renders of the supplied models.
+
+| GLB in `public/models/deskspacing_glb_models/`                           | Render in `public/images/Model thumbnails/` |
+| ------------------------------------------------------------------------ | ------------------------------------------- |
+| `caldigit_ts5_plus_space_black_horizontal.glb`                           | `caldigitTS5Plus.jpg`                       |
+| `dual_lg_27gm950b_ergotron_hx_dual_folded_side_arm_ide_agent.glb`        | `dualLG27GM950BFoldedIDEAgent.jpg`          |
+| `dual_pro_display_xdr_ergotron_hx_dual_folded_high_detail_ide_agent.glb` | `dualProDisplayXDRFoldedIDEAgent.jpg`       |
+| `dual_pro_display_xdr_ergotron_hx_dual_macos_workspace.glb`              | `dualProDisplayXDRMacOSWorkspace.jpg`       |
+| `hftek_mp230c_n_triple_32_2x27_20deg.glb`                                | `hftekTripleMP230CN.jpg`                    |
+| `hftek_triple_monitor_stand_v2_refined.glb`                              | `hftekTriple10Deg.jpg`                      |
+| `hftek_triple_monitor_stand_v3_20deg.glb`                                | `hftekTriple20Deg.jpg`                      |
+| `macbook_pro_14_clamshell_vertical_stand.glb`                            | `macBookPro14Clamshell.jpg`                 |
+| `optimum_inspired_soft_grey_deskmat.glb`                                 | `optimumSoftGreyDeskMat.jpg`                |

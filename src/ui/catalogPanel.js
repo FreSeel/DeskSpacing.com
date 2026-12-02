@@ -3,11 +3,11 @@ import { families, resolveProduct } from '../catalog/configuration.js';
 
 // Form naming is confined to this DOM adapter; model/state code only receives data.
 export function readProductChoice(element, document, readInches) {
-  const { product, family, replace } = element.dataset;
+  const { product, productSelect, family, replace } = element.dataset;
   const value = (id) => document.getElementById(id).value;
   const dimension = (id) => readInches(document.getElementById(id));
   const options = { replace: replace === 'true' };
-  let id = product;
+  let id = productSelect ? value(productSelect) : product;
   if (family) {
     const noStand =
       families[family].stand &&
@@ -42,11 +42,15 @@ export function bindCatalogPreviews(document, listen) {
       });
     }
   }
-  const form = document.getElementById('customDeskForm');
-  listen(form, 'change', () => {
-    document.getElementById('customDeskImage').src =
-      form.selectedOptions[0].dataset.image;
-  });
+  for (const select of document.querySelectorAll('#catalogGrid select')) {
+    if (!select.querySelector('[data-image]')) continue;
+    const item = select.closest('[data-card]');
+    const preview = document.getElementById(`${item.dataset.card}Image`);
+    const defaultImage = preview.getAttribute('src');
+    listen(select, 'change', () => {
+      preview.src = select.selectedOptions[0]?.dataset.image || defaultImage;
+    });
+  }
 }
 
 export function bindCatalogDiscovery({

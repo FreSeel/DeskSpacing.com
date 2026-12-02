@@ -38,16 +38,16 @@ test('all categories filter locally; variation search retains choices and scene'
   const categoryCounts = {
     desks: 9,
     monitors: 14,
-    'multi-monitor': 6,
+    'multi-monitor': 4,
     keyboards: 5,
     mice: 2,
-    mousepads: 4,
+    mousepads: 5,
     audio: 6,
-    laptops: 3,
+    laptops: 4,
     towers: 4,
     shapes: 2,
     chairs: 3,
-    miscellaneous: 5,
+    miscellaneous: 6,
   };
   await expect(page.locator('.library-footer')).toContainText('12 categories');
   for (const [category, total] of Object.entries(categoryCounts)) {
@@ -67,7 +67,9 @@ test('all categories filter locally; variation search retains choices and scene'
   await page.locator('#catalogSearch').fill('no such item');
   await expect(page.locator('#catalogEmpty')).toBeVisible();
   await page.locator('#clearFilters').click();
-  await expect(page.locator('[data-card]:visible')).toHaveCount(63);
+  await expect(page.locator('[data-card]:visible')).toHaveCount(
+    Object.values(categoryCounts).reduce((sum, total) => sum + total, 0),
+  );
   await expect(page.locator('#catalogSearch')).toBeFocused();
   await options(page, 'default60PercentKeyboard', 'keyboards');
   await expect(page.locator('#default60PercentKeyboardForm')).toHaveValue(

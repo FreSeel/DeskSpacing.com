@@ -736,13 +736,15 @@ test('model pack desk parts assemble and a dual-monitor setup survives sharing',
     .toContain('ikeaGertonBeech');
 
   await category.selectOption({ label: 'Multi-Monitor Setups' });
-  await expect(page.locator('[data-card]:visible')).toHaveCount(6);
+  await expect(page.locator('[data-card]:visible')).toHaveCount(4);
   await expect(
     page.getByRole('heading', { name: '32″ OLED Panel' }),
   ).toBeHidden();
+  await page.getByRole('button', { name: 'Dual LG 27GM950B options' }).click();
   await page
-    .getByRole('button', { name: 'Add: Dual LG 27GM950B · Code' })
-    .click();
+    .locator('#dualLG27GM950BBlackForm')
+    .selectOption('dualLG27GM950BCode');
+  await page.getByRole('button', { name: 'Add: Dual LG 27GM950B' }).click();
   await ready(page, 8);
   const layout = await page.evaluate(() => {
     const find = (id) =>
@@ -797,5 +799,83 @@ test('model pack desk parts assemble and a dual-monitor setup survives sharing',
   const link = await page.locator('#customLinkForm').inputValue();
   await page.goto(link);
   await ready(page, 8);
+  expect(await snapshot(page)).toEqual(before);
+});
+
+test('catalog options preview and load each new model, and shared setups retain the chosen variants', async ({
+  page,
+}) => {
+  await page.goto('mainApp.html');
+  await ready(page);
+  const search = page.locator('#catalogSearch');
+  const groups = [
+    [
+      'Dual LG 27GM950B',
+      [['dualLG27GM950BFoldedIDEAgent', 'Folded side arm · IDE and agent']],
+    ],
+    [
+      'Dual Apple Pro Display XDR',
+      [
+        ['dualProDisplayXDRFoldedIDEAgent', 'IDE and agent'],
+        ['dualProDisplayXDRMacOSWorkspace', 'macOS workspace'],
+      ],
+    ],
+    [
+      'HFTEK Triple Monitor Setup',
+      [
+        ['hftekTriple10Deg', 'Single clamp · 10° inward'],
+        ['hftekTriple20Deg', 'Single clamp · 20° inward'],
+        ['hftekTripleMP230CN', 'MP230C-N dual clamp · 20° inward'],
+      ],
+    ],
+  ];
+  const checkPreview = async (card, product) => {
+    const image = card.locator('.thumbnail-well img');
+    await expect(image).toHaveAttribute(
+      'src',
+      `Model thumbnails/${product}.jpg`,
+    );
+    await expect
+      .poll(() => image.evaluate((img) => img.complete && img.naturalWidth))
+      .toBe(512);
+  };
+  for (const [name, choices] of groups) {
+    await search.fill(choices.at(-1)[1]);
+    const card = page.locator('[data-card]:visible');
+    await expect(card).toHaveCount(1);
+    await card.getByRole('button', { name: `${name} options` }).click();
+    for (const [index, [product, label]] of choices.entries()) {
+      await card.getByLabel('Configuration').selectOption({ label });
+      await checkPreview(card, product);
+      await card
+        .getByRole('button', {
+          name: `${index ? 'Replace selected' : 'Add'}: ${name}`,
+        })
+        .click();
+      await expect
+        .poll(async () => (await snapshot(page)).map((item) => item.product))
+        .toContain(product);
+      await expect(page.locator('#selectionTitle')).toHaveText(name);
+      await expect(page.locator('#selectionVariation')).toHaveText(label);
+    }
+  }
+  for (const [name, product] of [
+    ['MacBook Pro 14″ in Vertical Stand', 'macBookPro14Clamshell'],
+    ['Optimum-Inspired Soft Grey Desk Mat', 'optimumSoftGreyDeskMat'],
+    ['CalDigit TS5 Plus', 'caldigitTS5Plus'],
+  ]) {
+    await search.fill(name);
+    const card = page.locator('[data-card]:visible');
+    await checkPreview(card, product);
+    await card.getByRole('button', { name: `Add: ${name}` }).click();
+    await expect
+      .poll(async () => (await snapshot(page)).map((item) => item.product))
+      .toContain(product);
+  }
+  const before = await snapshot(page);
+  expect(before).toHaveLength(12);
+  await page.locator('#saveModalButton').click();
+  await page.goto(await page.locator('#customLinkForm').inputValue());
+  await ready(page, 12);
   expect(await snapshot(page)).toEqual(before);
 });

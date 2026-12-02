@@ -28,10 +28,10 @@ function deskSpacingMonitor(filename, x, y, z) {
   });
 }
 
-function deskSpacingClamp(filename, x) {
+function deskSpacingClamp(filename, x, rearClampInset = 1.4) {
   return {
     ...deskSpacingMonitor(filename, x, desktopY, rearClampZ),
-    rearClampInset: 1.4,
+    rearClampInset,
   };
 }
 
@@ -96,6 +96,10 @@ export const products = {
     'dual_lg_27gm950b_ergotron_hx_dual_folded_side_arm',
     -18,
   ),
+  dualLG27GM950BFoldedIDEAgent: deskSpacingClamp(
+    'dual_lg_27gm950b_ergotron_hx_dual_folded_side_arm_ide_agent',
+    -18,
+  ),
   asusPG32UCWMLG27GM950BPortrait: deskSpacingClamp(
     'asus_pg32ucwm_lg_27gm950b_portrait_hx_dual_folded_black_screen',
     -13,
@@ -103,6 +107,47 @@ export const products = {
   dualProDisplayXDRFolded: deskSpacingClamp(
     'dual_pro_display_xdr_ergotron_hx_dual_folded_high_detail',
     -17.5,
+  ),
+  dualProDisplayXDRFoldedIDEAgent: deskSpacingClamp(
+    'dual_pro_display_xdr_ergotron_hx_dual_folded_high_detail_ide_agent',
+    -17.5,
+  ),
+  dualProDisplayXDRMacOSWorkspace: deskSpacingClamp(
+    'dual_pro_display_xdr_ergotron_hx_dual_macos_workspace',
+    -17.5,
+  ),
+  hftekTriple10Deg: deskSpacingClamp(
+    'hftek_triple_monitor_stand_v2_refined',
+    0,
+    0.035 * metersToInches,
+  ),
+  hftekTriple20Deg: deskSpacingClamp(
+    'hftek_triple_monitor_stand_v3_20deg',
+    0,
+    0.035 * metersToInches,
+  ),
+  hftekTripleMP230CN: deskSpacingClamp(
+    'hftek_mp230c_n_triple_32_2x27_20deg',
+    0,
+    0.035 * metersToInches,
+  ),
+  macBookPro14Clamshell: deskSpacingModel(
+    'macbook_pro_14_clamshell_vertical_stand',
+    'Laptop',
+    [-18, desktopY, -60],
+    { deskRelative: true },
+  ),
+  optimumSoftGreyDeskMat: deskSpacingModel(
+    'optimum_inspired_soft_grey_deskmat',
+    'Mousepad',
+    [0, desktopY, -50],
+    { deskRelative: true },
+  ),
+  caldigitTS5Plus: deskSpacingModel(
+    'caldigit_ts5_plus_space_black_horizontal',
+    'Misc',
+    [18, desktopY, -61],
+    { deskRelative: true },
   ),
   geonGlare65RawSilver: deskSpacingModel(
     'geon_glare65_raw_silver_high_detail',

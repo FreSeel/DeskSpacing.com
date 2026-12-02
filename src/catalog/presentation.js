@@ -64,6 +64,28 @@ function deskSpacingCard(id, category, name, description, desk = false) {
   };
 }
 
+function monitorSetupCard(name, description, choices) {
+  const card = deskSpacingCard(
+    choices[0][0],
+    'multi-monitor',
+    name,
+    description,
+  );
+  return {
+    ...card,
+    select: {
+      id: `${card.id}Form`,
+      label: 'Configuration',
+      productChoice: true,
+      options: choices.map(([value, label]) => ({
+        value,
+        label,
+        image: `Model thumbnails/${value}.jpg`,
+      })),
+    },
+  };
+}
+
 export const cards = [
   {
     id: 'appleStudioDisplay',
@@ -162,29 +184,16 @@ export const cards = [
     'LG UltraGear 27GM950B-B 5K Panel',
     'Panel only · 24.19" W',
   ),
-  deskSpacingCard(
-    'dualLG27GM950BBlack',
-    'multi-monitor',
-    'Dual LG 27GM950B · Black Screens',
-    'Ergotron HX Dual · Flat side-by-side · 48.56" W',
-  ),
-  deskSpacingCard(
-    'dualLG27GM950BCode',
-    'multi-monitor',
-    'Dual LG 27GM950B · Code',
-    'Ergotron HX Dual · Flat side-by-side · 48.56" W',
-  ),
-  deskSpacingCard(
-    'dualLG27GM950BToedIn',
-    'multi-monitor',
-    'Dual LG 27GM950B · Angled Inward',
-    'Ergotron HX Dual · Side mount · 47.60" W',
-  ),
-  deskSpacingCard(
-    'dualLG27GM950BFolded',
-    'multi-monitor',
-    'Dual LG 27GM950B · Folded Side Arm',
-    'Ergotron HX Dual · 47.95" W',
+  monitorSetupCard(
+    'Dual LG 27GM950B',
+    'Ergotron HX Dual · 48.56" W flat · 47.60" W angled inward · 47.95" W folded',
+    [
+      ['dualLG27GM950BBlack', 'Flat · Screens off'],
+      ['dualLG27GM950BCode', 'Flat · Code'],
+      ['dualLG27GM950BToedIn', 'Angled inward · Screens off'],
+      ['dualLG27GM950BFolded', 'Folded side arm · Screens off'],
+      ['dualLG27GM950BFoldedIDEAgent', 'Folded side arm · IDE and agent'],
+    ],
   ),
   deskSpacingCard(
     'asusPG32UCWMLG27GM950BPortrait',
@@ -192,11 +201,41 @@ export const cards = [
     'ASUS PG32UCWM + LG 27GM950B Portrait',
     'Folded Ergotron HX Dual · Black screens · 44.13" W',
   ),
-  deskSpacingCard(
-    'dualProDisplayXDRFolded',
-    'multi-monitor',
+  monitorSetupCard(
     'Dual Apple Pro Display XDR',
     'Folded Ergotron HX Dual · 56.26" W',
+    [
+      ['dualProDisplayXDRFolded', 'Screens off'],
+      ['dualProDisplayXDRFoldedIDEAgent', 'IDE and agent'],
+      ['dualProDisplayXDRMacOSWorkspace', 'macOS workspace'],
+    ],
+  ),
+  monitorSetupCard(
+    'HFTEK Triple Monitor Setup',
+    '32" center · Two 27" side displays',
+    [
+      ['hftekTriple10Deg', 'Single clamp · 10° inward'],
+      ['hftekTriple20Deg', 'Single clamp · 20° inward'],
+      ['hftekTripleMP230CN', 'MP230C-N dual clamp · 20° inward'],
+    ],
+  ),
+  deskSpacingCard(
+    'macBookPro14Clamshell',
+    'laptops',
+    'MacBook Pro 14″ in Vertical Stand',
+    'Closed laptop · 12.31" W × 3.70" D',
+  ),
+  deskSpacingCard(
+    'optimumSoftGreyDeskMat',
+    'mousepads',
+    'Optimum-Inspired Soft Grey Desk Mat',
+    '35.43" W × 15.75" D',
+  ),
+  deskSpacingCard(
+    'caldigitTS5Plus',
+    'miscellaneous',
+    'CalDigit TS5 Plus',
+    'Space Black · Horizontal · 6.10" W × 5.04" D',
   ),
   deskSpacingCard(
     'geonGlare65RawSilver',
@@ -944,6 +983,11 @@ export const cards = [
 
 export function describeProduct(product) {
   for (const card of cards) {
+    if (card.select?.productChoice) {
+      const option = card.select.options.find(({ value }) => value === product);
+      if (option)
+        return { ...card, variation: option.label, thumbnail: option.image };
+    }
     if (card.product === product) return { ...card, variation: '' };
     if (!card.family) continue;
     for (const option of card.select.options) {

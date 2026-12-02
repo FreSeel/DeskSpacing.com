@@ -100,6 +100,8 @@ export function renderCatalog(document) {
       button.dataset.action = 'add';
       button.dataset.cardId = card.id;
       if (card.family) button.dataset.family = card.family;
+      else if (card.select?.productChoice)
+        button.dataset.productSelect = card.select.id;
       else button.dataset.product = card.product;
       if (replace) {
         button.dataset.replace = 'true';

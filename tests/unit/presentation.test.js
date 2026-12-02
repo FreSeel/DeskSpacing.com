@@ -25,23 +25,23 @@ describe('the preserved desktop library', () => {
       'Chairs',
       'Miscellaneous',
     ]);
-    expect(cards).toHaveLength(63);
-    const ids = cards.flatMap((card) =>
-      card.family
-        ? card.select.options.flatMap((option) =>
-            (card.stand ? [false, true] : [false]).map((stand) =>
-              resolveProduct(card.family, option.value, stand),
-            ),
-          )
-        : [card.product],
-    );
+    const ids = cards.flatMap((card) => {
+      if (card.select?.productChoice)
+        return card.select.options.map((option) => option.value);
+      if (card.family)
+        return card.select.options.flatMap((option) =>
+          (card.stand ? [false, true] : [false]).map((stand) =>
+            resolveProduct(card.family, option.value, stand),
+          ),
+        );
+      return [card.product];
+    });
     const compatibilityOnly = [
       'drawerDesk',
       'TKLKeyboardYGB',
       'mediumRGBMousepad',
     ];
-    expect(ids).toHaveLength(125);
-    expect(new Set(ids).size).toBe(125);
+    expect(new Set(ids).size).toBe(ids.length);
     expect(ids.sort()).toEqual(
       [
         ...Object.keys(products).filter(
@@ -61,7 +61,7 @@ describe('the preserved desktop library', () => {
       'Sunset',
     );
   });
-  it('uses real mounted thumbnails for every card, material and keyboard preview', () => {
+  it('uses real mounted thumbnails for every card and option preview', () => {
     for (const card of cards) {
       expect(existsSync(siteSourcePath(card.thumbnail)), card.thumbnail).toBe(
         true,
