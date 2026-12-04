@@ -249,3 +249,27 @@ Dimension reference: https://support.apple.com/en-au/122211.
 | `desks/drawer-units/ikea_alex_grey_turquoise.glb`      | `ikeaAlexGreyTurquoise.jpg`                 |
 | `desks/drawer-units/ikea_alex_white.glb`               | `ikeaAlexWhite.jpg`                         |
 | `desks/drawer-units/ikea_alex_white_stained_oak.glb`   | `ikeaAlexWhiteStainedOak.jpg`               |
+
+## Wallhack mousepads, stone-grey desk mats and GOK Lily
+
+- Source: twelve GLBs from the user-supplied `new_models` batch, added on
+  2026-12-04. The embedded metadata identifies trimesh as the exporter.
+- Creator/rightsholder, original source URLs, licenses, redistribution
+  permission and required credits are unverified.
+- The GLBs retain their supplied bytes and filenames. The catalog JPEGs are
+  Chromium renders of those files.
+
+| GLB under `public/models/`                       | Render in `public/images/Model thumbnails/` |
+| ------------------------------------------------ | ------------------------------------------- |
+| `keyboards/gok_lily_blue_gmk_modo_light.glb`     | `gokLilyBlue.jpg`                           |
+| `mousepads/stone_grey_deskmat_490x430.glb`       | `stoneGreyDeskMat490x430.jpg`               |
+| `mousepads/stone_grey_deskmat_500x500.glb`       | `stoneGreyDeskMat500x500.jpg`               |
+| `mousepads/stone_grey_deskmat_600x500.glb`       | `stoneGreyDeskMat600x500.jpg`               |
+| `mousepads/wallhack_sp004_black.glb`             | `wallhackSP004Black.jpg`                    |
+| `mousepads/wallhack_sp004_stone_grey_custom.glb` | `wallhackSP004StoneGrey.jpg`                |
+| `mousepads/wallhack_sp004_white.glb`             | `wallhackSP004White.jpg`                    |
+| `mousepads/wallhack_sp005_black.glb`             | `wallhackSP005Black.jpg`                    |
+| `mousepads/wallhack_sp005_stone_grey_custom.glb` | `wallhackSP005StoneGrey.jpg`                |
+| `mousepads/wallhack_sp005_white.glb`             | `wallhackSP005White.jpg`                    |
+| `mousepads/wallhack_sy001_black.glb`             | `wallhackSY001Black.jpg`                    |
+| `mousepads/wallhack_sy001_stone_grey_custom.glb` | `wallhackSY001StoneGrey.jpg`                |

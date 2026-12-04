@@ -35,6 +35,12 @@ function deskSpacingClamp(filename, x, rearClampInset = 1.4) {
   };
 }
 
+function desktopMousepad(filename) {
+  return deskSpacingModel(filename, 'Mousepad', [0, desktopY, -51.5], {
+    deskRelative: true,
+  });
+}
+
 function alexDrawerUnit(finish) {
   return deskSpacingModel(`ikea_alex_${finish}`, 'Furniture', [
     -18,
@@ -207,6 +213,23 @@ export const products = {
     'optimum_inspired_soft_grey_deskmat',
     'Mousepad',
     [0, desktopY, -50],
+    { deskRelative: true },
+  ),
+  stoneGreyDeskMat490x430: desktopMousepad('stone_grey_deskmat_490x430'),
+  stoneGreyDeskMat500x500: desktopMousepad('stone_grey_deskmat_500x500'),
+  stoneGreyDeskMat600x500: desktopMousepad('stone_grey_deskmat_600x500'),
+  wallhackSP004Black: desktopMousepad('wallhack_sp004_black'),
+  wallhackSP004StoneGrey: desktopMousepad('wallhack_sp004_stone_grey_custom'),
+  wallhackSP004White: desktopMousepad('wallhack_sp004_white'),
+  wallhackSP005Black: desktopMousepad('wallhack_sp005_black'),
+  wallhackSP005StoneGrey: desktopMousepad('wallhack_sp005_stone_grey_custom'),
+  wallhackSP005White: desktopMousepad('wallhack_sp005_white'),
+  wallhackSY001Black: desktopMousepad('wallhack_sy001_black'),
+  wallhackSY001StoneGrey: desktopMousepad('wallhack_sy001_stone_grey_custom'),
+  gokLilyBlue: deskSpacingModel(
+    'gok_lily_blue_gmk_modo_light',
+    'Keyboard',
+    [0, desktopY, -47],
     { deskRelative: true },
   ),
   caldigitTS5Plus: deskSpacingModel(

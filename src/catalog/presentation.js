@@ -278,11 +278,58 @@ export const cards = [
     'MacBook Pro 14″ in Vertical Stand',
     'Closed laptop · 12.31" W × 3.70" D',
   ),
-  deskSpacingCard(
-    'optimumSoftGreyDeskMat',
+  deskSpacingOptionsCard(
     'mousepads',
-    'Optimum-Inspired Soft Grey Desk Mat',
-    '35.43" W × 15.75" D',
+    'Grey Cloth Desk Mats',
+    undefined,
+    [
+      [
+        'optimumSoftGreyDeskMat',
+        'Optimum-Inspired Soft Grey Desk Mat · 35.43" × 15.75"',
+      ],
+      ['stoneGreyDeskMat490x430', 'Stone grey · 19.29" × 16.93"'],
+      ['stoneGreyDeskMat500x500', 'Stone grey · 19.69" × 19.69"'],
+      ['stoneGreyDeskMat600x500', 'Stone grey · 23.62" × 19.69"'],
+    ],
+    'Size and finish',
+  ),
+  deskSpacingOptionsCard(
+    'mousepads',
+    'Wallhack SP-004',
+    'Glass mousepad · 19.29" W × 16.93" D',
+    [
+      ['wallhackSP004Black', 'Black'],
+      ['wallhackSP004White', 'White'],
+      ['wallhackSP004StoneGrey', 'Custom stone grey'],
+    ],
+    'Finish',
+  ),
+  deskSpacingOptionsCard(
+    'mousepads',
+    'Wallhack SP-005',
+    'Glass mousepad · 20.08" W × 17.32" D',
+    [
+      ['wallhackSP005Black', 'Black'],
+      ['wallhackSP005White', 'White'],
+      ['wallhackSP005StoneGrey', 'Custom stone grey'],
+    ],
+    'Finish',
+  ),
+  deskSpacingOptionsCard(
+    'mousepads',
+    'Wallhack SY-001',
+    'Cloth mousepad · 19.29" W × 16.93" D',
+    [
+      ['wallhackSY001Black', 'Black'],
+      ['wallhackSY001StoneGrey', 'Custom stone grey'],
+    ],
+    'Finish',
+  ),
+  deskSpacingCard(
+    'gokLilyBlue',
+    'keyboards',
+    'GOK Lily · Blue',
+    'GMK MoDo Light keycaps · 11.81" W',
   ),
   deskSpacingCard(
     'caldigitTS5Plus',

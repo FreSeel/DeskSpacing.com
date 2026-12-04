@@ -865,9 +865,19 @@ test('catalog options preview and load different monitor configurations and pres
   ];
   for (const [name, choices] of groups)
     await checkCatalogOptions(page, name, choices);
+  await checkCatalogOptions(
+    page,
+    'Grey Cloth Desk Mats',
+    [
+      [
+        'optimumSoftGreyDeskMat',
+        'Optimum-Inspired Soft Grey Desk Mat · 35.43" × 15.75"',
+      ],
+    ],
+    { control: 'Size and finish' },
+  );
   for (const [name, product] of [
     ['MacBook Pro 14″ in Vertical Stand', 'macBookPro14Clamshell'],
-    ['Optimum-Inspired Soft Grey Desk Mat', 'optimumSoftGreyDeskMat'],
     ['CalDigit TS5 Plus', 'caldigitTS5Plus'],
   ]) {
     await search.fill(name);
