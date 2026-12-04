@@ -1,17 +1,6 @@
-// Repository paths are independent of historical public URLs. Keep this map shared
-// by development, production copying, asset tools and path tests.
-export const siteMounts = {
-  'src/theme/bootstrap.js': 'src/theme/bootstrap.js',
-  '16x9Monitors': 'public/models/16x9Monitors',
-  '3d': 'public/models/3d',
-  GLTFs: 'public/models/GLTFs',
-  desk0: 'public/models/desk0',
-  desks: 'public/models/desks',
-  'deskspacing-models': 'public/models/deskspacing_glb_models',
-  keyboards: 'public/models/keyboards',
-  mousepads: 'public/models/mousepads',
-  mouses: 'public/models/mouses',
-  rooms: 'public/models/rooms',
+import { modelMounts } from './model-mounts.js';
+
+const directoryMounts = {
   'optimized-models': 'public/models/optimized-models',
   textures: 'public/textures',
   images: 'public/images/site',
@@ -19,6 +8,16 @@ export const siteMounts = {
   'Click Through Tutorial': 'public/images/Click Through Tutorial',
   fonts: 'public/fonts',
   css: 'public/styles/css',
+};
+
+// Repository paths are independent of historical public URLs. Keep this map shared
+// by development, production copying, asset tools and path tests.
+export const siteMounts = {
+  ...directoryMounts,
+  ...modelMounts,
+  '3d/textures/Desk_Diffuse_baseColor.png':
+    'public/textures/Desk_Diffuse_baseColor.png',
+  'src/theme/bootstrap.js': 'src/theme/bootstrap.js',
   'bootstrap.min.css': 'public/styles/bootstrap.min.css',
   'favicon.ico': 'public/images/favicon.ico',
   'mainAppMobile.html': 'legacy/pages/mainAppMobile.html',
@@ -26,13 +25,10 @@ export const siteMounts = {
   'white_monitor_mockup.png': 'public/images/white_monitor_mockup.png',
   'contact.html': 'legacy/pages/contact.html',
   'website_image.png': 'public/images/website_image.png',
-  'myDeskSETUP.gltf': 'public/models/demo/myDeskSETUP.gltf',
-  'scene.gltf': 'public/models/demo/scene.gltf',
   'favicon.png': 'public/images/favicon.png',
   'website_img.png': 'public/images/website_img.png',
   'styleNew.css': 'public/styles/styleNew.css',
   'style.css': 'public/styles/style.css',
-  'scene.bin': 'public/models/demo/scene.bin',
   'services.html': 'legacy/pages/services.html',
   'laptop_mockup.png': 'public/images/laptop_mockup.png',
   'testHTMLfile.html': 'legacy/pages/testHTMLfile.html',
@@ -53,8 +49,9 @@ export function siteSourcePath(urlPath) {
     urlPath.split('/').some((part) => part === '..' || part === '.')
   )
     throw new Error(`Invalid site path: ${urlPath}`);
-  for (const [url, source] of Object.entries(siteMounts)) {
-    if (urlPath === url || urlPath.startsWith(`${url}/`))
+  if (Object.hasOwn(siteMounts, urlPath)) return siteMounts[urlPath];
+  for (const [url, source] of Object.entries(directoryMounts)) {
+    if (urlPath.startsWith(`${url}/`))
       return source + urlPath.slice(url.length);
   }
   return urlPath;

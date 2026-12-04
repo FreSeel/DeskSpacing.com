@@ -39,10 +39,11 @@ Node tooling. Vite's automatic public copying is disabled to avoid duplicating
 these mounts.
 
 For a catalog addition, record rights in the notices, keep the model and its
-sidecars under `public/models/`, and register its stable ID, position,
-rotation, and model URL in `src/catalog/products.js`. Add its card and verified
-dimensions in `src/catalog/presentation.js`. New asset collections need a URL
-mount. Run `npm run assets:audit` and check model appearance, placement, and
+sidecars in the appropriate category under `public/models/`, and register
+their public URLs under that category in `scripts/model-mounts.js`. Keep existing
+URLs when moving source files. Add the product's stable ID, position, rotation,
+and URL in `src/catalog/products.js`, and its card and verified dimensions in
+`src/catalog/presentation.js`. Run `npm run assets:audit` and check model appearance, placement, and
 share restoration in the browser. `npm run assets:optimize` regenerates and
 verifies the five optimized startup GLBs against their originals. Inspect the
 result in the browser before changing which optimized copies are used.

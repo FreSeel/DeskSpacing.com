@@ -51,8 +51,9 @@ and Apple Pro Display XDR thumbnails credited below.
 ## Historical desk demo
 
 - Files: `public/models/demo/scene.gltf`, `public/models/demo/scene.bin`,
-  `public/textures/Desk_Diffuse_baseColor.png` and `public/models/3d/scene.gltf`.
-- Credit in both glTF files: “Desk 3D | [FREE] | Agustin Honnun” by Agustín
+  and `public/textures/Desk_Diffuse_baseColor.png`. Both historical scene URLs
+  use this same glTF and its sidecars.
+- Credit in the glTF: “Desk 3D | [FREE] | Agustin Honnun” by Agustín
   Hönnun. The metadata names [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
   and the [original Sketchfab upload](https://sketchfab.com/3d-models/desk-3d-free-agustin-honnun-0dc0699cf28c4a1684bf0f9ebf58f8bf),
   which Sketchfab now reports as deleted. Confirm the sidecar provenance before
@@ -107,20 +108,22 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 ## Apple Pro Display XDR
 
-- File: `public/models/GLTFs/monitors/16 9 monitor/apple_pro_display_xdr.glb`.
+- Files: `public/models/monitors/apple_pro_display_xdr.glb` and
+  `public/models/monitors/panel-only/apple_pro_display_xdr_no_stand.glb`.
 - Creator: polyman Studio (https://sketchfab.com/Polyman_3D).
 - Source: https://sketchfab.com/3d-models/apple-pro-display-xdr-7e92cfb7c84d41f886c7748be6c567da.
 - License: CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).
-- Evidence: creator, source and license are embedded in the downloaded GLB's
-  `asset.extras` metadata; supplied by the user on 2026-10-25.
+- Evidence: both files carry the same creator, source and license in
+  `asset.extras`. The user supplied the original on 2026-10-25.
 - Credit: “Apple Pro Display XDR” by polyman Studio, licensed under CC BY 4.0.
-- Modifications: original GLB unchanged; runtime instance converts meters to
-  inches and offsets the stand to the desk surface. `public/images/Model thumbnails/apple_pro_display_xdr.jpg` is a rendered
-  derivative of this model, with the same attribution and license.
+- Modifications: the panel-only variant was supplied with the stand removed.
+  The catalog instance converts meters to inches and offsets the stand to the
+  desk surface. `public/images/Model thumbnails/apple_pro_display_xdr.jpg` is
+  a render of the stand model, with the same attribution and license.
 
 ## Apple Studio Display
 
-- File: `public/models/GLTFs/monitors/16 9 monitor/apple_studio_display.glb`.
+- File: `public/models/monitors/apple_studio_display.glb`.
 - Creator: alboxer2000_ (https://sketchfab.com/alboxer2000_).
 - Source: https://sketchfab.com/3d-models/apple-studio-display-f56b9892c6b941168f64bc8323c98875.
 - License: CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/).
@@ -132,7 +135,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 ## BenQ ScreenBar Halo
 
-- File: `public/models/GLTFs/lamps/benq_screenbar_halo.glb`.
+- File: `public/models/lighting/benq_screenbar_halo.glb`.
 - Creator: Anthony.Ackermans (https://sketchfab.com/Anthony.Ackermans).
 - Source: https://sketchfab.com/3d-models/benq-screenbar-halo-af29991f303748b4a49b06e6e1e07baa.
 - License: CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/).
@@ -144,13 +147,13 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 ## Mac Studio
 
-- File: `public/models/GLTFs/computer towers/mac_studio.glb`.
+- File: `public/models/computers/mac_studio.glb`.
 - Creator: Ibrahim.Bhl (https://sketchfab.com/Ibrahim.Bhl).
 - Source: https://sketchfab.com/3d-models/mac-studio-8ada33e4b51649b9a996e9e630caeb6e.
 - License: CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/).
 - Evidence: attribution embedded in the user-supplied GLB's `asset.extras`.
 - Credit: “Mac Studio” by Ibrahim.Bhl, licensed under CC BY 4.0.
-- Modifications: original GLB unchanged; runtime scale and placement adjusted.
+- Modifications: the planner adjusts scale and placement at runtime.
   `public/images/Model thumbnails/mac_studio.jpg` is a rendered derivative
   of this model, with the same attribution and license.
 
@@ -160,8 +163,9 @@ Dimension reference: https://support.apple.com/en-au/122211.
 ## DeskSpacing GLB model pack
 
 - Source: user-supplied `deskspacing_glb_models` folder, received 2026-11-28.
-  The original 18 GLBs and the supplied `README.txt` and
-  `model_metadata.json` are under `public/models/deskspacing_glb_models/`.
+  The original 18 GLBs are listed under their public `deskspacing-models/` URLs
+  in [the model mounts](scripts/model-mounts.js). The supplied `README.txt` and
+  `model_metadata.json` are under `public/models/provenance/`.
 - The supplied README describes the two generic OLED displays, IKEA GERTON
   tabletop and generic standing desk frame as procedural approximations.
   The GLBs identify trimesh as the exporter. Creator/rightsholder, original
@@ -180,17 +184,17 @@ Dimension reference: https://support.apple.com/en-au/122211.
 - The GLBs retain their supplied bytes and filenames. The planner converts metres
   to inches at runtime. Catalog JPEGs are Chromium renders of the supplied models.
 
-| GLB in `public/models/deskspacing_glb_models/`                           | Render in `public/images/Model thumbnails/` |
-| ------------------------------------------------------------------------ | ------------------------------------------- |
-| `caldigit_ts5_plus_space_black_horizontal.glb`                           | `caldigitTS5Plus.jpg`                       |
-| `dual_lg_27gm950b_ergotron_hx_dual_folded_side_arm_ide_agent.glb`        | `dualLG27GM950BFoldedIDEAgent.jpg`          |
-| `dual_pro_display_xdr_ergotron_hx_dual_folded_high_detail_ide_agent.glb` | `dualProDisplayXDRFoldedIDEAgent.jpg`       |
-| `dual_pro_display_xdr_ergotron_hx_dual_macos_workspace.glb`              | `dualProDisplayXDRMacOSWorkspace.jpg`       |
-| `hftek_mp230c_n_triple_32_2x27_20deg.glb`                                | `hftekTripleMP230CN.jpg`                    |
-| `hftek_triple_monitor_stand_v2_refined.glb`                              | `hftekTriple10Deg.jpg`                      |
-| `hftek_triple_monitor_stand_v3_20deg.glb`                                | `hftekTriple20Deg.jpg`                      |
-| `macbook_pro_14_clamshell_vertical_stand.glb`                            | `macBookPro14Clamshell.jpg`                 |
-| `optimum_inspired_soft_grey_deskmat.glb`                                 | `optimumSoftGreyDeskMat.jpg`                |
+| GLB under `public/models/`                                                               | Render in `public/images/Model thumbnails/` |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------- |
+| `accessories/caldigit_ts5_plus_space_black_horizontal.glb`                               | `caldigitTS5Plus.jpg`                       |
+| `monitors/setups/dual_lg_27gm950b_ergotron_hx_dual_folded_side_arm_ide_agent.glb`        | `dualLG27GM950BFoldedIDEAgent.jpg`          |
+| `monitors/setups/dual_pro_display_xdr_ergotron_hx_dual_folded_high_detail_ide_agent.glb` | `dualProDisplayXDRFoldedIDEAgent.jpg`       |
+| `monitors/setups/dual_pro_display_xdr_ergotron_hx_dual_macos_workspace.glb`              | `dualProDisplayXDRMacOSWorkspace.jpg`       |
+| `monitors/setups/hftek_mp230c_n_triple_32_2x27_20deg.glb`                                | `hftekTripleMP230CN.jpg`                    |
+| `monitors/setups/hftek_triple_monitor_stand_v2_refined.glb`                              | `hftekTriple10Deg.jpg`                      |
+| `monitors/setups/hftek_triple_monitor_stand_v3_20deg.glb`                                | `hftekTriple20Deg.jpg`                      |
+| `laptops/macbook_pro_14_clamshell_vertical_stand.glb`                                    | `macBookPro14Clamshell.jpg`                 |
+| `mousepads/optimum_inspired_soft_grey_deskmat.glb`                                       | `optimumSoftGreyDeskMat.jpg`                |
 
 ## LG UltraFine and Ergotron model additions
 
@@ -202,14 +206,14 @@ Dimension reference: https://support.apple.com/en-au/122211.
 - The GLBs retain their supplied bytes and filenames. The planner converts metres
   to inches at runtime. Catalog JPEGs are Chromium renders of the supplied models.
 
-| GLB in `public/models/deskspacing_glb_models/`                  | Render in `public/images/Model thumbnails/` |
-| --------------------------------------------------------------- | ------------------------------------------- |
-| `dual_asus_pg32ucwm_hx_dual_depth_fixed_macos_workspace.glb`    | `dualASUSPG32UCWMMacOS.jpg`                 |
-| `dual_asus_pg32ucwm_hx_dual_folded_black_screen.glb`            | `dualASUSPG32UCWMOff.jpg`                   |
-| `dual_lg_32u990a_s_ergotron_hx_dual_folded_macos_workspace.glb` | `dualLG32U990ASHXMacOS.jpg`                 |
-| `ergolutions_primus_schwerlast_matte_black_v2.glb`              | `ergolutionsPrimusSchwerlastMatteBlack.jpg` |
-| `ergotron_hx_dual_crossbar_black.glb`                           | `ergotronHXDualCrossbar.jpg`                |
-| `lg_32u990a_s_ergotron_hx_single_off.glb`                       | `lg32U990ASHXSingleOff.jpg`                 |
-| `lg_32u990a_s_ergotron_hx_single_on.glb`                        | `lg32U990ASHXSingleOn.jpg`                  |
-| `lg_32u990a_s_high_detail_panel_only.glb`                       | `lg32U990ASPanel.jpg`                       |
-| `lg_32u990a_s_high_detail_with_stand.glb`                       | `lg32U990ASWithStand.jpg`                   |
+| GLB under `public/models/`                                                      | Render in `public/images/Model thumbnails/` |
+| ------------------------------------------------------------------------------- | ------------------------------------------- |
+| `monitors/setups/dual_asus_pg32ucwm_hx_dual_depth_fixed_macos_workspace.glb`    | `dualASUSPG32UCWMMacOS.jpg`                 |
+| `monitors/setups/dual_asus_pg32ucwm_hx_dual_folded_black_screen.glb`            | `dualASUSPG32UCWMOff.jpg`                   |
+| `monitors/setups/dual_lg_32u990a_s_ergotron_hx_dual_folded_macos_workspace.glb` | `dualLG32U990ASHXMacOS.jpg`                 |
+| `desks/ergolutions_primus_schwerlast_matte_black_v2.glb`                        | `ergolutionsPrimusSchwerlastMatteBlack.jpg` |
+| `monitor-mounts/ergotron_hx_dual_crossbar_black.glb`                            | `ergotronHXDualCrossbar.jpg`                |
+| `monitors/lg_32u990a_s_ergotron_hx_single_off.glb`                              | `lg32U990ASHXSingleOff.jpg`                 |
+| `monitors/lg_32u990a_s_ergotron_hx_single_on.glb`                               | `lg32U990ASHXSingleOn.jpg`                  |
+| `monitors/panel-only/lg_32u990a_s_high_detail_panel_only.glb`                   | `lg32U990ASPanel.jpg`                       |
+| `monitors/lg_32u990a_s_high_detail_with_stand.glb`                              | `lg32U990ASWithStand.jpg`                   |

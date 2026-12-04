@@ -1,5 +1,5 @@
 import { siteMounts, siteSourcePath } from '../../scripts/site-layout.js';
-import { mkdtemp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { expect, it } from 'vitest';
@@ -9,6 +9,8 @@ import { patchLegacyThree } from '../../scripts/legacy-three-security.js';
 it('publishes stable asset paths and pinned dependencies without repository internals or CNAME', async () => {
   const root = await mkdtemp(path.join(os.tmpdir(), 'deskspacing-build-'));
   const output = path.join(root, 'dist');
+  const legacyDesk =
+    'GLTFs/desks/standing desks/standing desk 1 - 23.8Dx51.7Wx30.3H.glb';
   await mkdir(output);
   // Supply every declared mount so a missing source fails production builds.
   for (const source of Object.values(siteMounts)) {
@@ -24,11 +26,12 @@ it('publishes stable asset paths and pinned dependencies without repository inte
     CNAME: 'deskspacing.com',
     'THIRD_PARTY_NOTICES.md': 'asset provenance and notices',
     'vite.config.js': 'private tooling',
-    'GLTFs/model with spaces.glb': 'model',
+    [legacyDesk]: 'model',
     'scene.gltf': 'sidecar model',
     'scene.bin': 'sidecar bytes',
     'about.html': 'retained page',
     'textures/wood.jpg': 'texture',
+    'textures/Desk_Diffuse_baseColor.png': 'desk texture',
     'js/share-url.js': 'unbundled script',
     'js/share-setup.js': 'classic setup validator',
     'mainAppMobile.html': '<script src="js/share-setup.js"></script>',
@@ -61,12 +64,13 @@ it('publishes stable asset paths and pinned dependencies without repository inte
   await mkdir(path.join(output, 'js'));
   await writeFile(path.join(output, 'js/share-url.js'), 'built script');
   await copySite(root, output);
-  expect(
-    await readFile(path.join(output, 'GLTFs/model with spaces.glb'), 'utf8'),
-  ).toBe('model');
+  expect(await readFile(path.join(output, legacyDesk), 'utf8')).toBe('model');
   for (const [file, content] of Object.entries({
     'scene.gltf': 'sidecar model',
     'scene.bin': 'sidecar bytes',
+    '3d/scene.gltf': 'sidecar model',
+    '3d/scene.bin': 'sidecar bytes',
+    '3d/textures/Desk_Diffuse_baseColor.png': 'desk texture',
     'about.html': 'retained page',
     'textures/wood.jpg': 'texture',
     'js/share-setup.js': 'classic setup validator',
@@ -93,7 +97,7 @@ it('publishes stable asset paths and pinned dependencies without repository inte
   }
   for (const file of [
     'CNAME',
-    'public/models/GLTFs/model with spaces.glb',
+    siteSourcePath(legacyDesk),
     'vendor/three/examples/models/unreferenced.glb',
     'legacy/pages/about.html',
     'images/.DS_Store',
@@ -110,4 +114,25 @@ it('publishes stable asset paths and pinned dependencies without repository inte
       code: 'ENOENT',
     });
   }
+});
+
+it('publishes the categorized models and keeps same-name stand variants distinct', async () => {
+  const sources = new Set(Object.values(siteMounts));
+  const generated = siteSourcePath('optimized-models');
+  for (const file of await readdir('public/models', { recursive: true })) {
+    const source = `public/models/${file.split(path.sep).join('/')}`;
+    if (!/\.(glb|gltf|bin|json|txt)$/.test(source)) continue;
+    expect(
+      sources.has(source) || source.startsWith(`${generated}/`),
+      source,
+    ).toBe(true);
+  }
+  const mounted = siteSourcePath(
+    'GLTFs/monitors/32 9 monitors/32_9 monitor 49in.glb',
+  );
+  const panel = siteSourcePath(
+    'GLTFs/monitors/32 9 monitors no stand/32_9 monitor 49in.glb',
+  );
+  expect(mounted).toBe('public/models/monitors/32_9 monitor 49in.glb');
+  expect(panel).toBe('public/models/monitors/panel-only/32_9 monitor 49in.glb');
 });
