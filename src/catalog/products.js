@@ -35,6 +35,23 @@ function deskSpacingClamp(filename, x, rearClampInset = 1.4) {
   };
 }
 
+function alexDrawerUnit(finish) {
+  return deskSpacingModel(`ikea_alex_${finish}`, 'Furniture', [
+    -18,
+    floorY,
+    -53,
+  ]);
+}
+
+function baloloCockpit(finish) {
+  return deskSpacingModel(
+    `balolo_setup_cockpit_large_${finish}`,
+    'Misc',
+    [0, desktopY, -58.5],
+    { deskRelative: true },
+  );
+}
+
 // Stable IDs, authored origins and asset paths are part of the legacy sharing contract.
 export const products = {
   ikeaGertonBeech: deskSpacingModel(
@@ -57,6 +74,14 @@ export const products = {
     'Furniture',
     [0, floorY, -53],
   ),
+  ikeaAlexWhite: alexDrawerUnit('white'),
+  ikeaAlexBlackBrown: alexDrawerUnit('black_brown'),
+  ikeaAlexDarkGrey: alexDrawerUnit('dark_grey'),
+  ikeaAlexGreyTurquoise: alexDrawerUnit('grey_turquoise'),
+  ikeaAlexWhiteStainedOak: alexDrawerUnit('white_stained_oak'),
+  baloloSetupCockpitAllBlack: baloloCockpit('all_black'),
+  baloloSetupCockpitOak: baloloCockpit('oak'),
+  baloloSetupCockpitWalnut: baloloCockpit('walnut'),
   oled32WithStand: deskSpacingMonitor('oled_32_with_stand', 0, desktopY, -57),
   oled32Panel: deskSpacingMonitor('oled_32_panel_only', 0, desktopY + 5, -57),
   asusPG32UCWMPanel: deskSpacingMonitor(
@@ -210,6 +235,18 @@ export const products = {
     modelTransform: { scale: 39.37007874015748, position: [0, 0, 0] },
     dimensions: { imperial: '', metric: '' },
   },
+  appleStudioDisplayFixed: deskSpacingMonitor(
+    'apple_studio_display_fixed',
+    0,
+    desktopY,
+    -57,
+  ),
+  appleStudioDisplayNoStand: deskSpacingMonitor(
+    'apple_studio_display_fixed_no_stand',
+    0,
+    desktopY,
+    -57,
+  ),
   benqScreenBarHalo: {
     type: 'Misc',
     position: [0, 49.7, -57],

@@ -132,6 +132,17 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 - Modifications: original GLB unchanged; runtime scale and placement adjusted.
   `public/images/Model thumbnails/apple_studio_display.jpg` is a rendered derivative
   of this model, with the same attribution and license.
+- Revised files supplied in `new_models` on 2026-12-04:
+  `public/models/monitors/apple_studio_display_fixed.glb` and
+  `public/models/monitors/panel-only/apple_studio_display_fixed_no_stand.glb`.
+  Their mesh names and geometry match the credited source model. They identify
+  trimesh as their exporter and omit the original attribution metadata. The
+  original credit is retained here. The revisions' editor and permission
+  evidence are unverified. The second version removes the stand base and
+  retains a visible rear tab.
+- Matching Chromium renders in `public/images/Model thumbnails/` are
+  `appleStudioDisplayFixed.jpg` and `appleStudioDisplayNoStand.jpg`.
+  The supplied GLB bytes are intact.
 
 ## BenQ ScreenBar Halo
 
@@ -217,3 +228,24 @@ Dimension reference: https://support.apple.com/en-au/122211.
 | `monitors/lg_32u990a_s_ergotron_hx_single_on.glb`                               | `lg32U990ASHXSingleOn.jpg`                  |
 | `monitors/panel-only/lg_32u990a_s_high_detail_panel_only.glb`                   | `lg32U990ASPanel.jpg`                       |
 | `monitors/lg_32u990a_s_high_detail_with_stand.glb`                              | `lg32U990ASWithStand.jpg`                   |
+
+## IKEA ALEX drawer units and Balolo Setup Cockpit
+
+- Source and acquisition: eight files from the user-supplied `new_models`
+  folder, added on 2026-12-04. The GLBs identify trimesh as their exporter.
+- Creator/rightsholder, original source URLs, licenses, redistribution
+  permission and required credits are unverified. Keep these assets tracked for
+  rights verification or replacement.
+- The GLBs retain their supplied bytes and filenames. The planner converts
+  metres to inches at runtime. Catalog JPEGs are Chromium renders of the models.
+
+| GLB under `public/models/`                             | Render in `public/images/Model thumbnails/` |
+| ------------------------------------------------------ | ------------------------------------------- |
+| `accessories/balolo_setup_cockpit_large_all_black.glb` | `baloloSetupCockpitAllBlack.jpg`            |
+| `accessories/balolo_setup_cockpit_large_oak.glb`       | `baloloSetupCockpitOak.jpg`                 |
+| `accessories/balolo_setup_cockpit_large_walnut.glb`    | `baloloSetupCockpitWalnut.jpg`              |
+| `desks/drawer-units/ikea_alex_black_brown.glb`         | `ikeaAlexBlackBrown.jpg`                    |
+| `desks/drawer-units/ikea_alex_dark_grey.glb`           | `ikeaAlexDarkGrey.jpg`                      |
+| `desks/drawer-units/ikea_alex_grey_turquoise.glb`      | `ikeaAlexGreyTurquoise.jpg`                 |
+| `desks/drawer-units/ikea_alex_white.glb`               | `ikeaAlexWhite.jpg`                         |
+| `desks/drawer-units/ikea_alex_white_stained_oak.glb`   | `ikeaAlexWhiteStainedOak.jpg`               |

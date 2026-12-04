@@ -4,6 +4,9 @@ const modelUrlsByDirectory = {
   accessories: [
     'GLTFs/YYadditional decorations/book.glb',
     'GLTFs/YYadditional decorations/coffee cup.glb',
+    'deskspacing-models/balolo_setup_cockpit_large_all_black.glb',
+    'deskspacing-models/balolo_setup_cockpit_large_oak.glb',
+    'deskspacing-models/balolo_setup_cockpit_large_walnut.glb',
     'deskspacing-models/caldigit_ts5_plus_space_black_horizontal.glb',
   ],
   audio: [
@@ -52,6 +55,13 @@ const modelUrlsByDirectory = {
     'deskspacing-models/ergolutions_primus_schwerlast_matte_black_v2.glb',
     'deskspacing-models/ikea_gerton_beech_155x75.glb',
     'deskspacing-models/standing_desk_frame_black.glb',
+  ],
+  'desks/drawer-units': [
+    'deskspacing-models/ikea_alex_black_brown.glb',
+    'deskspacing-models/ikea_alex_dark_grey.glb',
+    'deskspacing-models/ikea_alex_grey_turquoise.glb',
+    'deskspacing-models/ikea_alex_white.glb',
+    'deskspacing-models/ikea_alex_white_stained_oak.glb',
   ],
   'desks/prototype': ['desk0/standing_desk_1_textured.glb'],
   keyboards: [
@@ -125,6 +135,7 @@ const modelUrlsByDirectory = {
     'GLTFs/monitors/21 9 monitors/21 9 monitor 2 non curved 34in.glb',
     'GLTFs/monitors/32 9 monitors/32_9 monitor 43.4in.glb',
     'GLTFs/monitors/32 9 monitors/32_9 monitor 49in.glb',
+    'deskspacing-models/apple_studio_display_fixed.glb',
     'deskspacing-models/asus_pg32ucwm_high_detail_ergotron_lx_pro.glb',
     'deskspacing-models/asus_pg32ucwm_high_detail_ergotron_lx_pro_code.glb',
     'deskspacing-models/lg_32u990a_s_ergotron_hx_single_off.glb',
@@ -153,6 +164,7 @@ const modelUrlsByDirectory = {
     'GLTFs/monitors/21 9 monitors no stand/21 9 monitor 2 non curved 34in no stand.glb',
     'GLTFs/monitors/32 9 monitors no stand/32_9 monitor 43.4in.glb',
     'GLTFs/monitors/32 9 monitors no stand/32_9 monitor 49in.glb',
+    'deskspacing-models/apple_studio_display_fixed_no_stand.glb',
     'deskspacing-models/asus_pg32ucwm_high_detail_panel_only.glb',
     'deskspacing-models/asus_pg32ucwm_high_detail_panel_only_code.glb',
     'deskspacing-models/lg_27gm950b_b_5k_high_detail_panel_only.glb',

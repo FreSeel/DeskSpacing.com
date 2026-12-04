@@ -78,25 +78,33 @@ function deskSpacingOptionsCard(
       id: `${card.id}Form`,
       label,
       productChoice: true,
-      options: choices.map(([value, label]) => ({
-        value,
-        label,
-        image: `Model thumbnails/${value}.jpg`,
-      })),
+      options: choices.map(
+        ([value, label, image = `Model thumbnails/${value}.jpg`]) => ({
+          value,
+          label,
+          image,
+        }),
+      ),
     },
   };
 }
 
 export const cards = [
-  {
-    id: 'appleStudioDisplay',
-    product: 'appleStudioDisplay',
-    category: 'monitors',
-    name: 'Apple Studio Display',
-    thumbnail: 'Model thumbnails/apple_studio_display.jpg',
-    description: '27" display',
-    desk: false,
-  },
+  deskSpacingOptionsCard(
+    'monitors',
+    'Apple Studio Display',
+    '27" display',
+    [
+      ['appleStudioDisplayFixed', 'With stand'],
+      ['appleStudioDisplayNoStand', 'Stand base removed'],
+      [
+        'appleStudioDisplay',
+        'Original with stand',
+        'Model thumbnails/apple_studio_display.jpg',
+      ],
+    ],
+    'Mount',
+  ),
   {
     id: 'benqScreenBarHalo',
     product: 'benqScreenBarHalo',
@@ -130,6 +138,19 @@ export const cards = [
     'IKEA GERTON Beech Tabletop',
     '61.02" W × 29.53" D × 1.14" thick',
     true,
+  ),
+  deskSpacingOptionsCard(
+    'desks',
+    'IKEA ALEX Drawer Unit',
+    '14.17" W × 22.83" D × 27.56" H',
+    [
+      ['ikeaAlexWhite', 'White'],
+      ['ikeaAlexBlackBrown', 'Black-brown'],
+      ['ikeaAlexDarkGrey', 'Dark grey'],
+      ['ikeaAlexGreyTurquoise', 'Grey-turquoise'],
+      ['ikeaAlexWhiteStainedOak', 'White-stained oak'],
+    ],
+    'Finish',
   ),
   deskSpacingCard(
     'blackStandingDeskFrame',
@@ -274,6 +295,17 @@ export const cards = [
     'miscellaneous',
     'Ergotron HX Dual Crossbar',
     'Black mount · 36.22" W',
+  ),
+  deskSpacingOptionsCard(
+    'miscellaneous',
+    'Balolo Setup Cockpit Large',
+    'Desk shelf · 44.88" W × 9.06" D × 4.72" H',
+    [
+      ['baloloSetupCockpitAllBlack', 'All Black'],
+      ['baloloSetupCockpitOak', 'Oak'],
+      ['baloloSetupCockpitWalnut', 'Walnut'],
+    ],
+    'Finish',
   ),
   deskSpacingCard(
     'geonGlare65RawSilver',
