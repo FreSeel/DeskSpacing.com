@@ -37,8 +37,8 @@ test('all categories filter locally; variation search retains choices and scene'
   const before = await page.evaluate(() => window.planner.sharing.createLink());
   const categoryCounts = {
     desks: 9,
-    monitors: 14,
-    'multi-monitor': 4,
+    monitors: 15,
+    'multi-monitor': 5,
     keyboards: 5,
     mice: 2,
     mousepads: 5,
@@ -47,7 +47,7 @@ test('all categories filter locally; variation search retains choices and scene'
     towers: 4,
     shapes: 2,
     chairs: 3,
-    miscellaneous: 6,
+    miscellaneous: 7,
   };
   await expect(page.locator('.library-footer')).toContainText('12 categories');
   for (const [category, total] of Object.entries(categoryCounts)) {

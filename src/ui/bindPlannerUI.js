@@ -91,6 +91,17 @@ export function bindPlannerUI({
     '[data-action="reset-camera"]',
   ))
     listen(button, 'click', resetCamera);
+  listen(document.getElementById('clearAllModal'), 'shown.bs.modal', () => {
+    document.getElementById('cancelClearAll').focus();
+  });
+  listen(document.getElementById('confirmClearAll'), 'click', () => {
+    try {
+      actions.reset({ keepFloor: true });
+      feedback.clear();
+    } catch (error) {
+      feedback.error(error);
+    }
+  });
   listen(document.getElementById('saveModal'), 'show.bs.modal', () => {
     const link = document.getElementById('customLinkForm');
     const panel = document.getElementById('shareLinkPanel');

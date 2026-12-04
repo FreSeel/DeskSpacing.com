@@ -736,7 +736,7 @@ test('model pack desk parts assemble and a dual-monitor setup survives sharing',
     .toContain('ikeaGertonBeech');
 
   await category.selectOption({ label: 'Multi-Monitor Setups' });
-  await expect(page.locator('[data-card]:visible')).toHaveCount(4);
+  await expect(page.locator('[data-card]:visible')).toHaveCount(5);
   await expect(
     page.getByRole('heading', { name: '32″ OLED Panel' }),
   ).toBeHidden();
@@ -802,7 +802,41 @@ test('model pack desk parts assemble and a dual-monitor setup survives sharing',
   expect(await snapshot(page)).toEqual(before);
 });
 
-test('catalog options preview and load each new model, and shared setups retain the chosen variants', async ({
+async function checkCatalogPreview(card, product) {
+  const image = card.locator('.thumbnail-well img');
+  await expect(image).toHaveAttribute('src', `Model thumbnails/${product}.jpg`);
+  await expect
+    .poll(() => image.evaluate((img) => img.complete && img.naturalWidth))
+    .toBe(512);
+}
+
+async function checkCatalogOptions(
+  page,
+  name,
+  choices,
+  { control = 'Configuration', query = choices.at(-1)[0] } = {},
+) {
+  await page.locator('#catalogSearch').fill(query);
+  const card = page.locator('[data-card]:visible');
+  await expect(card).toHaveCount(1);
+  await card.getByRole('button', { name: `${name} options` }).click();
+  for (const [index, [product, label]] of choices.entries()) {
+    await card.getByLabel(control).selectOption({ label });
+    await checkCatalogPreview(card, product);
+    await card
+      .getByRole('button', {
+        name: `${index ? 'Replace selected' : 'Add'}: ${name}`,
+      })
+      .click();
+    await expect
+      .poll(async () => (await snapshot(page)).map((item) => item.product))
+      .toContain(product);
+    await expect(page.locator('#selectionTitle')).toHaveText(name);
+    await expect(page.locator('#selectionVariation')).toHaveText(label);
+  }
+}
+
+test('catalog options preview and load different monitor configurations and preserve them in shared setups', async ({
   page,
 }) => {
   await page.goto('mainApp.html');
@@ -829,36 +863,8 @@ test('catalog options preview and load each new model, and shared setups retain 
       ],
     ],
   ];
-  const checkPreview = async (card, product) => {
-    const image = card.locator('.thumbnail-well img');
-    await expect(image).toHaveAttribute(
-      'src',
-      `Model thumbnails/${product}.jpg`,
-    );
-    await expect
-      .poll(() => image.evaluate((img) => img.complete && img.naturalWidth))
-      .toBe(512);
-  };
-  for (const [name, choices] of groups) {
-    await search.fill(choices.at(-1)[1]);
-    const card = page.locator('[data-card]:visible');
-    await expect(card).toHaveCount(1);
-    await card.getByRole('button', { name: `${name} options` }).click();
-    for (const [index, [product, label]] of choices.entries()) {
-      await card.getByLabel('Configuration').selectOption({ label });
-      await checkPreview(card, product);
-      await card
-        .getByRole('button', {
-          name: `${index ? 'Replace selected' : 'Add'}: ${name}`,
-        })
-        .click();
-      await expect
-        .poll(async () => (await snapshot(page)).map((item) => item.product))
-        .toContain(product);
-      await expect(page.locator('#selectionTitle')).toHaveText(name);
-      await expect(page.locator('#selectionVariation')).toHaveText(label);
-    }
-  }
+  for (const [name, choices] of groups)
+    await checkCatalogOptions(page, name, choices);
   for (const [name, product] of [
     ['MacBook Pro 14″ in Vertical Stand', 'macBookPro14Clamshell'],
     ['Optimum-Inspired Soft Grey Desk Mat', 'optimumSoftGreyDeskMat'],
@@ -866,7 +872,7 @@ test('catalog options preview and load each new model, and shared setups retain 
   ]) {
     await search.fill(name);
     const card = page.locator('[data-card]:visible');
-    await checkPreview(card, product);
+    await checkCatalogPreview(card, product);
     await card.getByRole('button', { name: `Add: ${name}` }).click();
     await expect
       .poll(async () => (await snapshot(page)).map((item) => item.product))
@@ -877,5 +883,60 @@ test('catalog options preview and load each new model, and shared setups retain 
   await page.locator('#saveModalButton').click();
   await page.goto(await page.locator('#customLinkForm').inputValue());
   await ready(page, 12);
+  expect(await snapshot(page)).toEqual(before);
+});
+
+test('Ergolutions, LG UltraFine and ASUS HX options load the expected models and retain their choices in a share link', async ({
+  page,
+}) => {
+  await page.goto('mainApp.html');
+  await ready(page);
+  await checkCatalogOptions(
+    page,
+    'Ergolutions Primus Schwerlast Frame',
+    [
+      ['ergolutionsPrimusSchwerlast', 'Original black'],
+      ['ergolutionsPrimusSchwerlastMatteBlack', 'Matte black'],
+    ],
+    { control: 'Finish', query: 'matte black' },
+  );
+  await checkCatalogOptions(
+    page,
+    'LG UltraFine 32U990A-S 6K',
+    [
+      ['lg32U990ASHXSingleOff', 'Ergotron HX Single · Screen off'],
+      ['lg32U990ASWithStand', 'With stand'],
+      ['lg32U990ASPanel', 'Panel only'],
+      ['lg32U990ASHXSingleOn', 'Ergotron HX Single · Screen on'],
+    ],
+    { query: 'HX Single · Screen on' },
+  );
+  await checkCatalogOptions(page, 'ASUS PG32UCWM on Ergotron HX Dual', [
+    [
+      'asusPG32UCWMLG27GM950BPortrait',
+      'ASUS + LG 27GM950B portrait · Screens off',
+    ],
+    ['dualASUSPG32UCWMOff', 'Dual ASUS · Screens off'],
+    ['dualASUSPG32UCWMMacOS', 'Dual ASUS · macOS workspace'],
+  ]);
+  for (const [name, product] of [
+    ['Dual LG UltraFine 32U990A-S 6K', 'dualLG32U990ASHXMacOS'],
+    ['Ergotron HX Dual Crossbar', 'ergotronHXDualCrossbar'],
+  ]) {
+    await page.locator('#catalogSearch').fill(name);
+    const card = page.locator('[data-card]:visible');
+    await checkCatalogPreview(card, product);
+    await card
+      .getByRole('button', { name: `Add: ${name}`, exact: true })
+      .click();
+    await expect
+      .poll(async () => (await snapshot(page)).map((item) => item.product))
+      .toContain(product);
+  }
+  const before = await snapshot(page);
+  expect(before).toHaveLength(11);
+  await page.locator('#saveModalButton').click();
+  await page.goto(await page.locator('#customLinkForm').inputValue());
+  await ready(page, 11);
   expect(await snapshot(page)).toEqual(before);
 });

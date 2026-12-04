@@ -90,9 +90,14 @@ export function createApp({ THREE, host, document }) {
       disposeObject: factory.dispose,
       onChange: () => {
         view.invalidateScene();
-        feedback.empty(state.objects.length === 0);
+        updateEmptyWorkspace();
       },
     });
+    function updateEmptyWorkspace() {
+      feedback.empty(
+        state.objects.every((object) => object.userData.objectName === 'floor'),
+      );
+    }
     const selection = createSelection({
       THREE,
       camera: view.camera,
@@ -248,7 +253,7 @@ export function createApp({ THREE, host, document }) {
       })
       .finally(() => {
         if (disposed) return;
-        feedback.empty(state.objects.length === 0);
+        updateEmptyWorkspace();
         feedback.loading(false);
         actions.history.setEnabled(true);
         canvas.setAttribute('aria-busy', 'false');

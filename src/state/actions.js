@@ -41,9 +41,9 @@ export function createActions({
     if (selection.pickedObject === object) selection.unselectPickedObject();
     return state.remove(object);
   }
-  function clearObjects() {
+  function clearObjects(keep) {
     selection.unselectPickedObject();
-    state.clear();
+    state.clear(keep);
   }
   // A load can finish during a gesture. Commit its final live transform first;
   // membership notifications then end the native gizmo and clear snap guides.
@@ -55,8 +55,11 @@ export function createActions({
     if (!state.has(object)) return false;
     return edit('Delete object', () => removeObject(object));
   }
-  function reset() {
-    return edit('Clear setup', clearObjects);
+  function reset({ keepFloor = false } = {}) {
+    const keep = keepFloor
+      ? (object) => object.userData.objectName === 'floor'
+      : undefined;
+    return edit('Clear setup', () => clearObjects(keep));
   }
   function requireCapacity(target) {
     if (!target && state.objects.length >= limits.objects)

@@ -61,6 +61,7 @@
                         <button id="undoTransform" type="button" class="history-button" aria-label="Undo" title="Undo (Cmd+Z / Ctrl+Z)" aria-keyshortcuts="Meta+Z Control+Z" data-workspace-shortcuts disabled><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-2"/></svg><span>Undo</span></button>
                         <button id="redoTransform" type="button" class="history-button" aria-label="Redo" title="Redo (Cmd+Shift+Z / Ctrl+Shift+Z / Ctrl+Y)" aria-keyshortcuts="Meta+Shift+Z Control+Shift+Z Control+Y" data-workspace-shortcuts disabled><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h2"/></svg><span>Redo</span></button>
                         <button type="button" data-bs-toggle="modal" data-bs-target="#projectsModal">Projects</button>
+                        <button type="button" aria-haspopup="dialog" data-bs-toggle="modal" data-bs-target="#clearAllModal">Clear all</button>
                     <div class="theme-setting">
                         <label for="themePreference">Appearance</label>
                         <select id="themePreference" data-theme-select aria-describedby="themeStatus"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
@@ -135,6 +136,16 @@
         </main>
     </div>
     <p id="selectionStatus" class="sr-only" role="status" aria-live="polite"></p>
+    <div class="modal fade" id="clearAllModal" tabindex="-1" aria-labelledby="clearAllTitle" aria-describedby="clearAllDescription" aria-hidden="true">
+        <div class="modal-dialog"><div class="modal-content">
+            <div class="modal-header"><h2 class="modal-title" id="clearAllTitle">Clear all objects?</h2></div>
+            <div class="modal-body"><p id="clearAllDescription">This keeps the floor and removes every other object from the current setup, including the desk.</p></div>
+            <div class="modal-footer">
+                <button id="cancelClearAll" type="button" data-bs-dismiss="modal">Cancel</button>
+                <button id="confirmClearAll" type="button" class="button-danger" data-bs-dismiss="modal">Clear all</button>
+            </div>
+        </div></div>
+    </div>
     <div class="modal fade" id="importModal" tabindex="-1" aria-labelledby="importTitle" aria-hidden="true">
         <div class="modal-dialog">
             <form class="modal-content" id="importForm" novalidate>

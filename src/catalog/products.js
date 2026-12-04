@@ -52,6 +52,11 @@ export const products = {
     'Furniture',
     [0, floorY, -53],
   ),
+  ergolutionsPrimusSchwerlastMatteBlack: deskSpacingModel(
+    'ergolutions_primus_schwerlast_matte_black_v2',
+    'Furniture',
+    [0, floorY, -53],
+  ),
   oled32WithStand: deskSpacingMonitor('oled_32_with_stand', 0, desktopY, -57),
   oled32Panel: deskSpacingMonitor('oled_32_panel_only', 0, desktopY + 5, -57),
   asusPG32UCWMPanel: deskSpacingMonitor(
@@ -80,6 +85,30 @@ export const products = {
     desktopY + 5,
     -57,
   ),
+  lg32U990ASWithStand: deskSpacingMonitor(
+    'lg_32u990a_s_high_detail_with_stand',
+    0,
+    desktopY,
+    -57,
+  ),
+  lg32U990ASPanel: deskSpacingMonitor(
+    'lg_32u990a_s_high_detail_panel_only',
+    0,
+    desktopY + 0.1688 * metersToInches,
+    -57,
+  ),
+  lg32U990ASHXSingleOff: deskSpacingClamp(
+    'lg_32u990a_s_ergotron_hx_single_off',
+    -12.8,
+  ),
+  lg32U990ASHXSingleOn: deskSpacingClamp(
+    'lg_32u990a_s_ergotron_hx_single_on',
+    -12.8,
+  ),
+  dualLG32U990ASHXMacOS: deskSpacingClamp(
+    'dual_lg_32u990a_s_ergotron_hx_dual_folded_macos_workspace',
+    -17.5,
+  ),
   dualLG27GM950BBlack: deskSpacingClamp(
     'dual_lg_27gm950b_ergotron_hx_dual_high_detail_black_screen',
     0,
@@ -104,6 +133,18 @@ export const products = {
     'asus_pg32ucwm_lg_27gm950b_portrait_hx_dual_folded_black_screen',
     -13,
   ),
+  dualASUSPG32UCWMOff: deskSpacingClamp(
+    'dual_asus_pg32ucwm_hx_dual_folded_black_screen',
+    -17.5,
+  ),
+  dualASUSPG32UCWMMacOS: deskSpacingClamp(
+    'dual_asus_pg32ucwm_hx_dual_depth_fixed_macos_workspace',
+    -17.5,
+  ),
+  ergotronHXDualCrossbar: {
+    ...deskSpacingClamp('ergotron_hx_dual_crossbar_black', 0),
+    type: 'Misc',
+  },
   dualProDisplayXDRFolded: deskSpacingClamp(
     'dual_pro_display_xdr_ergotron_hx_dual_folded_high_detail',
     -17.5,

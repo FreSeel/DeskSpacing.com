@@ -137,9 +137,10 @@ export function createObjectStore({
       changed();
       return true;
     },
-    clear() {
+    clear(keep = () => false) {
       invalidate();
-      for (const object of [...objects]) this.remove(object);
+      for (const object of [...objects])
+        if (!keep(object)) this.remove(object);
       deskOffset = 0;
       changed();
     },

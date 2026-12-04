@@ -191,3 +191,25 @@ Dimension reference: https://support.apple.com/en-au/122211.
 | `hftek_triple_monitor_stand_v3_20deg.glb`                                | `hftekTriple20Deg.jpg`                      |
 | `macbook_pro_14_clamshell_vertical_stand.glb`                            | `macBookPro14Clamshell.jpg`                 |
 | `optimum_inspired_soft_grey_deskmat.glb`                                 | `optimumSoftGreyDeskMat.jpg`                |
+
+## LG UltraFine and Ergotron model additions
+
+- Source and acquisition: nine files from the user-supplied `new_models` folder,
+  added on 2026-12-04. The GLBs identify trimesh as their exporter.
+- Creator/rightsholder, original source URLs, licenses, redistribution permission
+  and required credits are unverified for the GLBs and embedded screen artwork.
+  Keep the assets tracked for rights verification or replacement.
+- The GLBs retain their supplied bytes and filenames. The planner converts metres
+  to inches at runtime. Catalog JPEGs are Chromium renders of the supplied models.
+
+| GLB in `public/models/deskspacing_glb_models/`                  | Render in `public/images/Model thumbnails/` |
+| --------------------------------------------------------------- | ------------------------------------------- |
+| `dual_asus_pg32ucwm_hx_dual_depth_fixed_macos_workspace.glb`    | `dualASUSPG32UCWMMacOS.jpg`                 |
+| `dual_asus_pg32ucwm_hx_dual_folded_black_screen.glb`            | `dualASUSPG32UCWMOff.jpg`                   |
+| `dual_lg_32u990a_s_ergotron_hx_dual_folded_macos_workspace.glb` | `dualLG32U990ASHXMacOS.jpg`                 |
+| `ergolutions_primus_schwerlast_matte_black_v2.glb`              | `ergolutionsPrimusSchwerlastMatteBlack.jpg` |
+| `ergotron_hx_dual_crossbar_black.glb`                           | `ergotronHXDualCrossbar.jpg`                |
+| `lg_32u990a_s_ergotron_hx_single_off.glb`                       | `lg32U990ASHXSingleOff.jpg`                 |
+| `lg_32u990a_s_ergotron_hx_single_on.glb`                        | `lg32U990ASHXSingleOn.jpg`                  |
+| `lg_32u990a_s_high_detail_panel_only.glb`                       | `lg32U990ASPanel.jpg`                       |
+| `lg_32u990a_s_high_detail_with_stand.glb`                       | `lg32U990ASWithStand.jpg`                   |

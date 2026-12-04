@@ -64,18 +64,19 @@ function deskSpacingCard(id, category, name, description, desk = false) {
   };
 }
 
-function monitorSetupCard(name, description, choices) {
-  const card = deskSpacingCard(
-    choices[0][0],
-    'multi-monitor',
-    name,
-    description,
-  );
+function deskSpacingOptionsCard(
+  category,
+  name,
+  description,
+  choices,
+  label = 'Configuration',
+) {
+  const card = deskSpacingCard(choices[0][0], category, name, description);
   return {
     ...card,
     select: {
       id: `${card.id}Form`,
-      label: 'Configuration',
+      label,
       productChoice: true,
       options: choices.map(([value, label]) => ({
         value,
@@ -136,11 +137,15 @@ export const cards = [
     'Black Standing Desk Frame',
     '53.35" W × 25.59" D × 27.56" H',
   ),
-  deskSpacingCard(
-    'ergolutionsPrimusSchwerlast',
+  deskSpacingOptionsCard(
     'desks',
     'Ergolutions Primus Schwerlast Frame',
-    'Black · 59.06" W × 31.50" D × 28.35" H',
+    '59.06" W × 31.50" D × 28.35" H',
+    [
+      ['ergolutionsPrimusSchwerlast', 'Original black'],
+      ['ergolutionsPrimusSchwerlastMatteBlack', 'Matte black'],
+    ],
+    'Finish',
   ),
   deskSpacingCard(
     'oled32WithStand',
@@ -184,7 +189,19 @@ export const cards = [
     'LG UltraGear 27GM950B-B 5K Panel',
     'Panel only · 24.19" W',
   ),
-  monitorSetupCard(
+  deskSpacingOptionsCard(
+    'monitors',
+    'LG UltraFine 32U990A-S 6K',
+    '32" display · 28.28" W',
+    [
+      ['lg32U990ASWithStand', 'With stand'],
+      ['lg32U990ASPanel', 'Panel only'],
+      ['lg32U990ASHXSingleOff', 'Ergotron HX Single · Screen off'],
+      ['lg32U990ASHXSingleOn', 'Ergotron HX Single · Screen on'],
+    ],
+  ),
+  deskSpacingOptionsCard(
+    'multi-monitor',
     'Dual LG 27GM950B',
     'Ergotron HX Dual · 48.56" W flat · 47.60" W angled inward · 47.95" W folded',
     [
@@ -196,12 +213,26 @@ export const cards = [
     ],
   ),
   deskSpacingCard(
-    'asusPG32UCWMLG27GM950BPortrait',
+    'dualLG32U990ASHXMacOS',
     'multi-monitor',
-    'ASUS PG32UCWM + LG 27GM950B Portrait',
-    'Folded Ergotron HX Dual · Black screens · 44.13" W',
+    'Dual LG UltraFine 32U990A-S 6K',
+    'Folded Ergotron HX Dual · macOS workspace · 56.51" W',
   ),
-  monitorSetupCard(
+  deskSpacingOptionsCard(
+    'multi-monitor',
+    'ASUS PG32UCWM on Ergotron HX Dual',
+    'Folded mount · 44.13" W with LG portrait · 55.58" W with dual ASUS',
+    [
+      [
+        'asusPG32UCWMLG27GM950BPortrait',
+        'ASUS + LG 27GM950B portrait · Screens off',
+      ],
+      ['dualASUSPG32UCWMOff', 'Dual ASUS · Screens off'],
+      ['dualASUSPG32UCWMMacOS', 'Dual ASUS · macOS workspace'],
+    ],
+  ),
+  deskSpacingOptionsCard(
+    'multi-monitor',
     'Dual Apple Pro Display XDR',
     'Folded Ergotron HX Dual · 56.26" W',
     [
@@ -210,7 +241,8 @@ export const cards = [
       ['dualProDisplayXDRMacOSWorkspace', 'macOS workspace'],
     ],
   ),
-  monitorSetupCard(
+  deskSpacingOptionsCard(
+    'multi-monitor',
     'HFTEK Triple Monitor Setup',
     '32" center · Two 27" side displays',
     [
@@ -236,6 +268,12 @@ export const cards = [
     'miscellaneous',
     'CalDigit TS5 Plus',
     'Space Black · Horizontal · 6.10" W × 5.04" D',
+  ),
+  deskSpacingCard(
+    'ergotronHXDualCrossbar',
+    'miscellaneous',
+    'Ergotron HX Dual Crossbar',
+    'Black mount · 36.22" W',
   ),
   deskSpacingCard(
     'geonGlare65RawSilver',
