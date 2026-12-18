@@ -1,3 +1,10 @@
+import {
+  decodePose,
+  encodePose,
+  migrateModel,
+  validatePose,
+  validateDecks,
+} from './poseCodec.js';
 import { validateTabletop } from '../catalog/tabletops.js';
 import { materialById } from '../catalog/materials.js';
 import { products, textures, deskOffsets } from '../catalog/products.js';
@@ -30,12 +37,13 @@ function vector(value, label) {
   return values;
 }
 
-export function validateRecords(records) {
+export function validateRecords(records, { partial = false } = {}) {
   if (!Array.isArray(records) || records.length > limits.objects)
     invalid('too many objects');
   for (const record of records) {
     if (!record || typeof record !== 'object') invalid('record');
     const { type, product, position, rotation, dimensions, texture } = record;
+    if (record.pose !== undefined) validatePose(product, record.pose);
     if (typeof type !== 'string' || !/^[A-Za-z]+$/.test(type))
       invalid('object type');
     for (const [label, values] of Object.entries({ position, rotation })) {
@@ -89,6 +97,7 @@ export function validateRecords(records) {
     if (type.includes('Desk') && !Object.hasOwn(deskOffsets, product))
       invalid('desk');
   }
+  if (!partial) validateDecks(records);
   return records;
 }
 
@@ -114,6 +123,42 @@ function encodeTexture({ texture, tabletop }) {
   );
 }
 
+// Retired products have no replacement with the same origin or dimensions.
+const retired = new Set([
+  'alexDesk61',
+  'alexDesk67',
+  'alexDesk79',
+  'regularBook',
+  'basicLamp',
+  'modernLamp',
+]);
+export function migrateRecords(records) {
+  if (records.length > limits.objects) invalid('too many objects');
+  const retained = [];
+  const indices = new Map();
+  for (const [index, record] of records.entries()) {
+    if (retired.has(record?.product) && record.type !== 'ImportedModel')
+      continue;
+    indices.set(index, retained.length);
+    retained.push(migrateModel(record));
+  }
+  if (retained.length === records.length) return retained;
+  // Standing desk attachments are indexes in the original array. Drop retired
+  // accessories without accidentally attaching the next object in their place.
+  return retained.map((record) => {
+    const deck = record?.pose?.deck;
+    if (!Array.isArray(deck)) return record;
+    const remapped = [];
+    for (const [slot, index] of deck.entries()) {
+      if (!Number.isInteger(index) || index < 0 || index >= records.length)
+        invalid('articulation');
+      if (indices.has(index)) remapped.push(indices.get(index));
+      else if (slot === 0) invalid('articulation');
+    }
+    return { ...record, pose: { ...record.pose, deck: remapped } };
+  });
+}
+
 export function decodeSetup(input) {
   if (typeof input !== 'string' || input.length > limits.characters)
     invalid('length');
@@ -130,8 +175,10 @@ export function decodeSetup(input) {
       token = token.slice(1, -1);
     }
     const fields = token.split('|');
-    if (fields.pop() !== '' || fields.length !== (marker ? 6 : 4))
-      invalid('fields');
+    if (fields.pop() !== '') invalid('fields');
+    const pose =
+      !marker && fields.length === 5 ? { pose: decodePose(fields.pop()) } : {};
+    if (fields.length !== (marker ? 6 : 4)) invalid('fields');
     const [type, product, position, rotation, dimensions, texture] = fields;
     if (Boolean(marker) !== type.includes('Primitive'))
       invalid('primitive marker');
@@ -140,6 +187,7 @@ export function decodeSetup(input) {
       product,
       position: vector(position, 'position'),
       rotation: vector(rotation, 'rotation'),
+      ...pose,
       ...(marker
         ? {
             dimensions: vector(dimensions, 'dimensions'),
@@ -148,7 +196,7 @@ export function decodeSetup(input) {
         : {}),
     };
   });
-  return validateRecords(records);
+  return validateRecords(migrateRecords(records));
 }
 
 export function encodeSetup(records, marker = '^') {
@@ -161,7 +209,7 @@ export function encodeSetup(records, marker = '^') {
       const fields = `${type}|${product}|${vectorText(position)}${vectorText(rotation)}`;
       return dimensions
         ? `${marker}${fields}${vectorText(dimensions)}${encodeTexture(record)}|${marker}`
-        : fields;
+        : fields + encodePose(record.pose);
     })
     .join(' ')}${records.length ? ' ' : ''}]`;
   if (encoded.length > limits.characters) invalid('length');

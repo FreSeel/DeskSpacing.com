@@ -44,10 +44,6 @@ export const categories = [
     label: 'Computer Towers',
   },
   {
-    id: 'shapes',
-    label: 'Basic Shapes',
-  },
-  {
     id: 'chairs',
     label: 'Chairs',
   },
@@ -104,6 +100,24 @@ function deskSpacingOptionsCard(
 }
 
 export const cards = [
+  deskSpacingOptionsCard(
+    'monitors',
+    'LG DualUp 28MQ780-B',
+    'Ergo stand · 16:18 display',
+    [
+      [
+        'lgDualUp28mq780ErgoOff',
+        'Screen off',
+        'Model thumbnails/LG_DualUp_28MQ780_Ergo_Off.jpg',
+      ],
+      [
+        'lgDualUp28mq780ErgoOn',
+        'Screen on',
+        'Model thumbnails/LG_DualUp_28MQ780_Ergo_On.jpg',
+      ],
+    ],
+    'Screen',
+  ),
   deskSpacingOptionsCard(
     'monitors',
     'Alienware AW3926QW',
@@ -391,12 +405,12 @@ export const cards = [
     'blackStandingDeskFrame',
     'desks',
     'Black Standing Desk Frame',
-    '53.35" W × 25.59" D × 27.56" H',
+    '53.35" W × 25.59" D · 40–75 cm frame height (provisional)',
   ),
   deskSpacingOptionsCard(
     'desks',
     'Ergolutions Primus Schwerlast Frame',
-    '59.06" W × 31.50" D × 28.35" H',
+    '59.06" W × 31.50" D · 62–128 cm frame height',
     [
       ['ergolutionsPrimusSchwerlast', 'Original black'],
       ['ergolutionsPrimusSchwerlastMatteBlack', 'Matte black'],
@@ -424,48 +438,18 @@ export const cards = [
       ['asusPG32UCWMPanelCode', 'Panel only · Code workspace'],
       [
         'asusPG32UCWMLXPro',
-        'LX straight · Screen off',
+        'LX adjustable · Screen off',
         'Model thumbnails/pg32ucwm_lx_v4_off.jpg',
       ],
       [
         'asusPg32ucwmLxStraightOn',
-        'LX straight · Screen on',
+        'LX adjustable · Screen on',
         'Model thumbnails/pg32ucwm_lx_v4_on.jpg',
       ],
       [
         'asusPG32UCWMLXProCode',
-        'LX straight · Code workspace',
+        'LX adjustable · Code workspace',
         'Model thumbnails/pg32ucwm_lx_v4_code.jpg',
-      ],
-      [
-        'asusPg32ucwmLxGamingOff',
-        'LX gaming · Screen off',
-        'Model thumbnails/pg32ucwm_lx_gaming_off.jpg',
-      ],
-      [
-        'asusPg32ucwmLxGamingOn',
-        'LX gaming · Screen on',
-        'Model thumbnails/pg32ucwm_lx_gaming_on.jpg',
-      ],
-      [
-        'asusPg32ucwmLxGamingCode',
-        'LX gaming · Code workspace',
-        'Model thumbnails/pg32ucwm_lx_gaming_code.jpg',
-      ],
-      [
-        'asusPg32ucwmLxLowerOff',
-        'LX lower · Screen off',
-        'Model thumbnails/pg32ucwm_lx_lower_off.jpg',
-      ],
-      [
-        'asusPg32ucwmLxLowerOn',
-        'LX lower · Screen on',
-        'Model thumbnails/pg32ucwm_lx_lower_on.jpg',
-      ],
-      [
-        'asusPg32ucwmLxLowerCode',
-        'LX lower · Code workspace',
-        'Model thumbnails/pg32ucwm_lx_lower_code.jpg',
       ],
     ],
     'Configuration',
@@ -477,48 +461,18 @@ export const cards = [
     [
       [
         'asusPg27ucwmLxStraightOff',
-        'LX straight · Screen off',
+        'LX adjustable · Screen off',
         'Model thumbnails/pg27ucwm_lx_straight_off.jpg',
       ],
       [
         'asusPg27ucwmLxStraightOn',
-        'LX straight · Screen on',
+        'LX adjustable · Screen on',
         'Model thumbnails/pg27ucwm_lx_straight_on.jpg',
       ],
       [
         'asusPg27ucwmLxStraightCode',
-        'LX straight · Code workspace',
+        'LX adjustable · Code workspace',
         'Model thumbnails/pg27ucwm_lx_straight_code.jpg',
-      ],
-      [
-        'asusPg27ucwmLxGamingOff',
-        'LX gaming · Screen off',
-        'Model thumbnails/pg27ucwm_lx_gaming_off.jpg',
-      ],
-      [
-        'asusPg27ucwmLxGamingOn',
-        'LX gaming · Screen on',
-        'Model thumbnails/pg27ucwm_lx_gaming_on.jpg',
-      ],
-      [
-        'asusPg27ucwmLxGamingCode',
-        'LX gaming · Code workspace',
-        'Model thumbnails/pg27ucwm_lx_gaming_code.jpg',
-      ],
-      [
-        'asusPg27ucwmLxPortraitStraightOff',
-        'Portrait straight · Screen off',
-        'Model thumbnails/pg27ucwm_lx_portrait_straight_off.jpg',
-      ],
-      [
-        'asusPg27ucwmLxPortraitStraightOn',
-        'Portrait straight · Screen on',
-        'Model thumbnails/pg27ucwm_lx_portrait_straight_on.jpg',
-      ],
-      [
-        'asusPg27ucwmLxPortraitStraightCode',
-        'Portrait straight · Code workspace',
-        'Model thumbnails/pg27ucwm_lx_portrait_straight_code.jpg',
       ],
       [
         'asusPg27ucwmLxPortraitTiltedOff',
@@ -611,8 +565,7 @@ export const cards = [
     'HFTEK Triple Monitor Setup',
     '32" center · Two 27" side displays',
     [
-      ['hftekTriple10Deg', 'Single clamp · 10° inward'],
-      ['hftekTriple20Deg', 'Single clamp · 20° inward'],
+      ['hftekTriple20Deg', 'Single clamp · Adjustable'],
       ['hftekTripleMP230CN', 'MP230C-N dual clamp · 20° inward'],
       [
         'hftekTieFighter15Deg',
@@ -621,7 +574,7 @@ export const cards = [
       ],
       [
         'hftekTieFighter25Deg',
-        'TIE Fighter · 25° inward · Screens on',
+        'TIE Fighter · 25° inward · Extended heads · Screens on',
         'Model thumbnails/tie_fighter_32_27_25deg.jpg',
       ],
       [
@@ -866,32 +819,6 @@ export const cards = [
         {
           value: '59',
           label: '24" L x 59" W x 30.3" H',
-        },
-      ],
-    },
-    desk: true,
-  },
-  {
-    id: 'alexDesk',
-    family: 'alexDesk',
-    category: 'desks',
-    name: 'Alex Desk',
-    thumbnail: 'Model thumbnails/alex desk.jpg',
-    select: {
-      id: 'alexDeskForm',
-      label: 'Size (inches)',
-      options: [
-        {
-          value: '61',
-          label: '40" L x 61" W x 28.7" H',
-        },
-        {
-          value: '67',
-          label: '31" L x 67" W x 28.7" H',
-        },
-        {
-          value: '79',
-          label: '24" L x 79" W x 28.7" H',
         },
       ],
     },
@@ -1414,46 +1341,6 @@ export const cards = [
     desk: false,
   },
   {
-    id: 'referenceBox',
-    product: 'referenceBox',
-    category: 'shapes',
-    name: 'Box',
-    thumbnail: 'Model thumbnails/cube primitive.jpg',
-    fields: [
-      {
-        id: 'referenceBoxH',
-        label: 'Length',
-        value: '1',
-      },
-      {
-        id: 'referenceBoxL',
-        label: 'Width',
-        value: '1',
-      },
-      {
-        id: 'referenceBoxW',
-        label: 'Height',
-        value: '1',
-      },
-    ],
-    desk: false,
-  },
-  {
-    id: 'referenceSphere',
-    product: 'referenceSphere',
-    category: 'shapes',
-    name: 'Sphere',
-    thumbnail: 'Model thumbnails/primitive sphere.jpg',
-    fields: [
-      {
-        id: 'referenceSphereRadius',
-        label: 'Radius',
-        value: '1',
-      },
-    ],
-    desk: false,
-  },
-  {
     id: 'modernOfficeChair',
     product: 'modernOfficeChair',
     category: 'chairs',
@@ -1478,37 +1365,11 @@ export const cards = [
     desk: false,
   },
   {
-    id: 'regularBook',
-    product: 'regularBook',
-    category: 'miscellaneous',
-    name: 'Book',
-    thumbnail: 'Model thumbnails/book.jpg',
-    desk: false,
-  },
-  {
     id: 'coffeeCup',
     product: 'coffeeCup',
     category: 'miscellaneous',
     name: 'Coffee Cup',
     thumbnail: 'Model thumbnails/coffee cup.jpg',
-    desk: false,
-  },
-  {
-    id: 'basicLamp',
-    product: 'basicLamp',
-    category: 'miscellaneous',
-    name: 'Basic Lamp',
-    thumbnail: 'Model thumbnails/lamp 1.jpg',
-    description: '8" L x 5" W x 9.7" H',
-    desk: false,
-  },
-  {
-    id: 'modernLamp',
-    product: 'modernLamp',
-    category: 'miscellaneous',
-    name: 'Modern Lamp',
-    thumbnail: 'Model thumbnails/lamp 2.jpg',
-    description: '10.2" L x 4" W x 8.3" H',
     desk: false,
   },
 ];

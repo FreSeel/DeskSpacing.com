@@ -1,5 +1,5 @@
 const metersToInches = 1 / 0.0254;
-const desktopY = 31.2;
+export const desktopY = 31.2;
 const rearClampZ = -63.5;
 const floorY = 1;
 const gertonBottomY = floorY + 0.7 * metersToInches;
@@ -61,12 +61,15 @@ function desktopLaptop(filename, z = -54) {
   });
 }
 
-function magazinFrbTabletop(filename) {
-  return deskSpacingModel(filename, 'FurnitureDeskNoSelect', [
-    0,
-    gertonBottomY,
-    -53,
-  ]);
+function standaloneTabletop(filename) {
+  return {
+    ...deskSpacingModel(filename, 'FurnitureDeskNoSelect', [
+      0,
+      gertonBottomY,
+      -53,
+    ]),
+    standaloneTop: true,
+  };
 }
 
 function alexDrawerUnit(finish) {
@@ -88,6 +91,16 @@ function baloloCockpit(finish) {
 
 // Stable IDs, authored origins and asset paths are part of the legacy sharing contract.
 export const products = {
+  lgDualUp28mq780ErgoOff: deskSpacingRaisedClamp(
+    'LG_DualUp_28MQ780_Ergo_Off',
+    0,
+    0.012,
+  ),
+  lgDualUp28mq780ErgoOn: deskSpacingRaisedClamp(
+    'LG_DualUp_28MQ780_Ergo_On',
+    0,
+    0.012,
+  ),
   alienwareAw3926qwFactoryStandScreenOff: deskSpacingMonitor(
     'alienware_aw3926qw_factory_stand_screen_off',
     0,
@@ -197,35 +210,27 @@ export const products = {
     desktopY,
     -54,
   ),
-  magazinFrb160x80LightGrey: magazinFrbTabletop('magazin_frb_160x80_hellgrau'),
-  magazinFrb160x80MediumGrey: magazinFrbTabletop(
+  magazinFrb160x80LightGrey: standaloneTabletop('magazin_frb_160x80_hellgrau'),
+  magazinFrb160x80MediumGrey: standaloneTabletop(
     'magazin_frb_160x80_mittelgrau_v2',
   ),
-  magazinFrb160x80Charcoal: magazinFrbTabletop('magazin_frb_160x80_charcoal'),
-  magazinFrb180x80LightGrey: magazinFrbTabletop('magazin_frb_180x80_hellgrau'),
-  magazinFrb180x80MediumGrey: magazinFrbTabletop(
+  magazinFrb160x80Charcoal: standaloneTabletop('magazin_frb_160x80_charcoal'),
+  magazinFrb180x80LightGrey: standaloneTabletop('magazin_frb_180x80_hellgrau'),
+  magazinFrb180x80MediumGrey: standaloneTabletop(
     'magazin_frb_180x80_mittelgrau_v2',
   ),
-  magazinFrb180x80Charcoal: magazinFrbTabletop('magazin_frb_180x80_charcoal'),
-  linoleumTabletop160x80Mushroom: deskSpacingModel(
+  magazinFrb180x80Charcoal: standaloneTabletop('magazin_frb_180x80_charcoal'),
+  linoleumTabletop160x80Mushroom: standaloneTabletop(
     'linoleum_tabletop_160x80_mushroom',
-    'FurnitureDeskNoSelect',
-    [0, gertonBottomY, -53],
   ),
-  linoleumTabletop160x80Olive: deskSpacingModel(
+  linoleumTabletop160x80Olive: standaloneTabletop(
     'linoleum_tabletop_160x80_olive',
-    'FurnitureDeskNoSelect',
-    [0, gertonBottomY, -53],
   ),
-  linoleumTabletop180x80Mushroom: deskSpacingModel(
+  linoleumTabletop180x80Mushroom: standaloneTabletop(
     'linoleum_tabletop_180x80_mushroom',
-    'FurnitureDeskNoSelect',
-    [0, gertonBottomY, -53],
   ),
-  linoleumTabletop180x80PebbleGrey: deskSpacingModel(
+  linoleumTabletop180x80PebbleGrey: standaloneTabletop(
     'linoleum_tabletop_180x80_pebble_grey',
-    'FurnitureDeskNoSelect',
-    [0, gertonBottomY, -53],
   ),
   samsungOdysseyNeoG957HxLeftScreenOn: deskSpacingRaisedClamp(
     'samsung_odyssey_neo_g9_57_hx_left_screen_on',
@@ -255,11 +260,7 @@ export const products = {
     [19, desktopY, -52],
     { deskRelative: true },
   ),
-  ikeaGertonBeech: deskSpacingModel(
-    'ikea_gerton_beech_155x75',
-    'FurnitureDeskNoSelect',
-    [0, gertonBottomY, -53],
-  ),
+  ikeaGertonBeech: standaloneTabletop('ikea_gerton_beech_155x75'),
   blackStandingDeskFrame: deskSpacingModel(
     'standing_desk_frame_black',
     'Furniture',
@@ -305,27 +306,9 @@ export const products = {
   asusPG32UCWMLXPro: deskSpacingLxMonitor('pg32ucwm_lx_v4_off'),
   asusPg32ucwmLxStraightOn: deskSpacingLxMonitor('pg32ucwm_lx_v4_on'),
   asusPG32UCWMLXProCode: deskSpacingLxMonitor('pg32ucwm_lx_v4_code'),
-  asusPg32ucwmLxGamingOff: deskSpacingLxMonitor('pg32ucwm_lx_gaming_off'),
-  asusPg32ucwmLxGamingOn: deskSpacingLxMonitor('pg32ucwm_lx_gaming_on'),
-  asusPg32ucwmLxGamingCode: deskSpacingLxMonitor('pg32ucwm_lx_gaming_code'),
-  asusPg32ucwmLxLowerOff: deskSpacingLxMonitor('pg32ucwm_lx_lower_off'),
-  asusPg32ucwmLxLowerOn: deskSpacingLxMonitor('pg32ucwm_lx_lower_on'),
-  asusPg32ucwmLxLowerCode: deskSpacingLxMonitor('pg32ucwm_lx_lower_code'),
   asusPg27ucwmLxStraightOff: deskSpacingLxMonitor('pg27ucwm_lx_straight_off'),
   asusPg27ucwmLxStraightOn: deskSpacingLxMonitor('pg27ucwm_lx_straight_on'),
   asusPg27ucwmLxStraightCode: deskSpacingLxMonitor('pg27ucwm_lx_straight_code'),
-  asusPg27ucwmLxGamingOff: deskSpacingLxMonitor('pg27ucwm_lx_gaming_off'),
-  asusPg27ucwmLxGamingOn: deskSpacingLxMonitor('pg27ucwm_lx_gaming_on'),
-  asusPg27ucwmLxGamingCode: deskSpacingLxMonitor('pg27ucwm_lx_gaming_code'),
-  asusPg27ucwmLxPortraitStraightOff: deskSpacingLxMonitor(
-    'pg27ucwm_lx_portrait_straight_off',
-  ),
-  asusPg27ucwmLxPortraitStraightOn: deskSpacingLxMonitor(
-    'pg27ucwm_lx_portrait_straight_on',
-  ),
-  asusPg27ucwmLxPortraitStraightCode: deskSpacingLxMonitor(
-    'pg27ucwm_lx_portrait_straight_code',
-  ),
   asusPg27ucwmLxPortraitTiltedOff: deskSpacingLxMonitor(
     'pg27ucwm_lx_portrait_tilted_off',
   ),
@@ -412,11 +395,6 @@ export const products = {
   dualProDisplayXDRMacOSWorkspace: deskSpacingClamp(
     'dual_pro_display_xdr_ergotron_hx_dual_macos_workspace',
     -17.5,
-  ),
-  hftekTriple10Deg: deskSpacingClamp(
-    'hftek_triple_monitor_stand_v2_refined',
-    0,
-    0.035 * metersToInches,
   ),
   hftekTriple20Deg: deskSpacingClamp(
     'hftek_triple_monitor_stand_v3_20deg',
@@ -628,36 +606,6 @@ export const products = {
     position: [0, 31.2, -55],
     rotationY: 1.5707963267948966,
     modelPath: 'GLTFs/desks/linnmon desks/linnmon desk - 24Dx59Wx30.3H.glb',
-    dimensions: {
-      imperial: '',
-      metric: '',
-    },
-  },
-  alexDesk61: {
-    type: 'FurnitureDeskNoSelect',
-    position: [0, 29, -50],
-    rotationY: 4.71238898038469,
-    modelPath: 'GLTFs/desks/alex desks/alex desk - 40Dx61Wx28.7H.glb',
-    dimensions: {
-      imperial: '',
-      metric: '',
-    },
-  },
-  alexDesk67: {
-    type: 'FurnitureDeskNoSelect',
-    position: [0, 29, -50],
-    rotationY: 4.71238898038469,
-    modelPath: 'GLTFs/desks/alex desks/alex desk - 31Dx67Wx28.7H.glb',
-    dimensions: {
-      imperial: '',
-      metric: '',
-    },
-  },
-  alexDesk79: {
-    type: 'FurnitureDeskNoSelect',
-    position: [0, 29, -50],
-    rotationY: 4.71238898038469,
-    modelPath: 'GLTFs/desks/alex desks/alex desk - 24Dx79Wx28.7H.glb',
     dimensions: {
       imperial: '',
       metric: '',
@@ -1580,16 +1528,6 @@ export const products = {
       metric: '42cm L x 35cm W x 36cm ',
     },
   },
-  regularBook: {
-    type: 'Misc',
-    position: [-70, -22.58, -32],
-    rotationY: 3.141592653589793,
-    modelPath: 'GLTFs/YYadditional decorations/book.glb',
-    dimensions: {
-      imperial: '',
-      metric: '',
-    },
-  },
   coffeeCup: {
     type: 'Misc',
     position: [51, 31.39, -50],
@@ -1609,26 +1547,6 @@ export const products = {
     dimensions: {
       imperial: '7.1" L x 12.5" W x 1.5" H',
       metric: '18cm L x 32cm W x 4cm ',
-    },
-  },
-  basicLamp: {
-    type: 'Misc',
-    position: [30, 31.14, -50],
-    rotationY: 4.71238898038469,
-    modelPath: 'GLTFs/lamps/lamp 1 - 8Dx5Wx9.7H.glb',
-    dimensions: {
-      imperial: '8" L x 5" W x 9.7" H',
-      metric: '20cm L x 13cm W x 25cm ',
-    },
-  },
-  modernLamp: {
-    type: 'Misc',
-    position: [30, 31.150000000000002, -50],
-    rotationY: 4.71238898038469,
-    modelPath: 'GLTFs/lamps/lamp 2 - 10.2Dx4Wx8.3H.glb',
-    dimensions: {
-      imperial: '10.2" L x 4" W x 8.3" H',
-      metric: '26cm L x 10cm W x 21cm ',
     },
   },
   modernOfficeChair: {
@@ -1695,9 +1613,6 @@ export const deskOffsets = {
   linnmonDesk39: 0,
   linnmonDesk47: 0,
   linnmonDesk59: 0,
-  alexDesk61: -1.4,
-  alexDesk67: -1.4,
-  alexDesk79: -1.4,
   bekantLShapedLeft: -0.2,
   bekantLShapedRight: -0.2,
   customDesk: -0.5,

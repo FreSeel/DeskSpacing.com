@@ -1,3 +1,5 @@
+import { followFrame } from './deskActions.js';
+import { baseLocked } from '../models/articulation.js';
 import {
   createNumericalTransforms,
   localPositionFromWorld,
@@ -15,6 +17,7 @@ export function createTransformActions({
   invalidateScene,
   factory,
   history: sharedHistory,
+  desks,
 }) {
   const history =
     sharedHistory || createHistory({ state, factory, invalidateScene });
@@ -32,13 +35,14 @@ export function createTransformActions({
     const record = numerical.prepare(object, patch, options);
     const before = captureValues(object, factory);
     const after = {
-      config: before.config,
+      ...before,
       position: record.position,
       rotation: [...record.rotation, object.rotation.order],
       scale: record.scale || before.scale,
       dimensions: before.dimensions ? record.dimensions : null,
     };
     if (sameValues(before, after)) return false;
+    const follow = followFrame(object);
     return history.transaction('Transform object', () => {
       if (
         after.dimensions &&
@@ -46,6 +50,10 @@ export function createTransformActions({
       )
         factory.resizePrimitive(object, after.dimensions);
       applyTransformValues(object, after);
+      follow?.();
+      if (after.dimensions && object.userData.objectName === 'customDesk')
+        desks?.resize(object, after.dimensions[1] - before.dimensions[1]);
+      if (!sameArray(before.position, after.position)) desks?.placed(object);
       invalidateScene();
       return true;
     });
@@ -77,19 +85,35 @@ export function createTransformActions({
       return history.isPending && !history.isTransacting;
     },
     begin(object) {
-      if (disposed || history.isPending || !state.has(object)) return false;
+      if (
+        disposed ||
+        history.isPending ||
+        baseLocked(object) ||
+        !state.has(object)
+      )
+        return false;
       if (!history.begin('Transform object')) return false;
-      gesture = { object, parent: object.parent };
+      gesture = {
+        object,
+        parent: object.parent,
+        follow: followFrame(object),
+        start: object.position.clone(),
+      };
       return true;
     },
     // The snapping adapter owns begin/commit; restores never enter this path.
     moveWorldPosition(object, position) {
-      if (disposed || !state.has(object)) return false;
+      if (disposed || baseLocked(object) || !state.has(object)) return false;
       const local = localPositionFromWorld(object, position);
       if (object.position.equals(local)) return false;
       object.position.copy(local);
       invalidateScene();
       return true;
+    },
+    syncFollowers(surfaceId) {
+      if (!gesture) return;
+      gesture.surfaceId = surfaceId;
+      gesture.follow?.();
     },
     commit() {
       if (!gesture) return false;
@@ -99,6 +123,9 @@ export function createTransformActions({
         history.clear();
         return false;
       }
+      entry.follow?.();
+      if (entry.surfaceId || !entry.start.equals(entry.object.position))
+        desks?.placed(entry.object, entry.surfaceId);
       return history.commit();
     },
     cancel() {
